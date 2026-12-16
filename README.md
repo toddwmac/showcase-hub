@@ -203,7 +203,8 @@ A drafting layer for the site maintainer: **add, edit, and delete cards from the
 hub**, preview changes instantly, then export a JSON change set to be merged into the
 repo. It is deliberately hidden — no visible button — and completely local:
 
-- **Open it:** append `#editor` to the site URL, or press **Ctrl+Alt+E** anywhere on the page.
+- **Open it:** append `#editor` to the site URL, press **Ctrl+Alt+E** anywhere on the page,
+  or click the small **✎ pencil icon** in the foot of the My Notes pane.
 - **Where drafts live:** `localStorage` key `edu-hub.editor.v1` — an ops list
   (`upsert` entries carrying the full artifact, `delete` entries by id). The hub renders
   a merged catalog (published manifest + drafts), so search, filters, tags, and stats

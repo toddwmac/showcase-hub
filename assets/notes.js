@@ -240,6 +240,10 @@
           '<button class="text-btn" type="button" data-action="import">Import JSON backup</button>' +
           "<span aria-hidden=\"true\">·</span>" +
           '<button class="text-btn" type="button" data-action="json">Download JSON backup</button>' +
+          "<span aria-hidden=\"true\">·</span>" +
+          '<button class="notes-edit-launch" type="button" data-action="curator" title="Open the card editor (Curator Mode)" aria-label="Open card editor">' +
+            '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>' +
+          "</button>" +
         "</div>" +
         '<p class="curator-hint">Exports are readable documents you can keep, print, or share. ' +
         "The JSON backup exists only for moving your notes between browsers.</p>" +
@@ -253,6 +257,10 @@
       b.addEventListener("click", () => doExport(b.dataset.export)));
     drawerEl.querySelector('[data-action="import"]').addEventListener("click", () => fileInput.click());
     drawerEl.querySelector('[data-action="json"]').addEventListener("click", exportJsonBackup);
+    drawerEl.querySelector('[data-action="curator"]').addEventListener("click", () => {
+      const c = window.EDUHubCurator;
+      if (c && c.open) c.open(); // curator's open() closes this pane
+    });
   }
 
   function refreshStats() {

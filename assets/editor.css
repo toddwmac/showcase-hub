@@ -392,6 +392,20 @@
   font-size: .76rem;
   color: var(--muted);
 }
+.notes-edit-launch {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: .2rem .3rem;
+  border-radius: 6px;
+  line-height: 0;
+  transition: color .15s, background .15s;
+}
+.notes-edit-launch:hover {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
 .notes-empty {
   text-align: center;
   padding: 2.2rem 1.2rem;
