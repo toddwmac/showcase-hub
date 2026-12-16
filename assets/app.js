@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json?v=6";
+const DATA_URL = "data/artifacts.json?v=7";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 
@@ -232,6 +232,23 @@ function visibleArtifacts() {
 
 /* ---------- Rendering ---------- */
 
+/* Amber flag above the grid while local (unsynced) card drafts are active */
+function updateLocalFlag() {
+  const flag = document.getElementById("localFlag");
+  if (!flag) return;
+  const active = typeof window.EDUHubLocalDraftsActive === "function"
+    ? window.EDUHubLocalDraftsActive()
+    : 0;
+  flag.hidden = !active;
+  if (active) {
+    const t = document.getElementById("localFlagText");
+    if (t) {
+      t.textContent = "Viewing local card details — " + active + " change" + (active === 1 ? "" : "s") +
+        " not yet synced to the server. Export the change set to publish.";
+    }
+  }
+}
+
 function buildCard(a) {
   const tpl = $("#cardTemplate");
   const card = tpl.content.firstElementChild.cloneNode(true);
@@ -363,6 +380,7 @@ function formatStamp(ms) {
 }
 
 function render() {
+  updateLocalFlag();
   const grid = $("#grid");
   const empty = $("#empty");
   grid.replaceChildren();

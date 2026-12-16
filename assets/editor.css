@@ -295,6 +295,44 @@
   border-radius: 4px;
 }
 
+/* ---------- Unsynced-details flag (above the card grid) ---------- */
+.local-flag {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: var(--accent-soft);
+  border: 1px solid #ecd9b0;
+  color: var(--accent-ink);
+  border-radius: 10px;
+  padding: .55rem .9rem;
+  font-size: .84rem;
+  line-height: 1.45;
+  margin-bottom: .9rem;
+}
+.local-flag[hidden] { display: none; }
+.local-flag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.local-flag-btn {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid #ecd9b0;
+  border-radius: 8px;
+  padding: .3rem .7rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.local-flag-btn:hover { background: #fff; border-color: var(--accent); }
+
 /* ---------- My Notes pane (assets/notes.js) ---------- */
 
 .my-notes-btn { margin-left: auto; }

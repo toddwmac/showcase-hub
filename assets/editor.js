@@ -600,5 +600,11 @@
   /* small API for power users and testing */
   window.EDUHubCurator = { open: openDrawer, close: closeDrawer, toggle: toggleDrawer, reconcile, readDrafts };
 
+  /* used by app.js to show the "unsynced local details" flag above the grid */
+  window.EDUHubLocalDraftsActive = () => readDrafts().ops.length;
+
+  const flagBtn = document.getElementById("localFlagOpen");
+  if (flagBtn) flagBtn.addEventListener("click", () => openDrawer());
+
   init();
 })();
