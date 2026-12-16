@@ -400,7 +400,7 @@
     const fTitle = ce("input"); fTitle.id = "c-title"; fTitle.type = "text"; fTitle.value = artifact ? artifact.title : ""; fTitle.placeholder = "Resource title";
     const fDesc = ce("textarea"); fDesc.id = "c-desc"; fDesc.rows = 4; fDesc.value = artifact ? artifact.description : ""; fDesc.placeholder = "The intro paragraph shown on the card — 1–2 sentences.";
     const fType = ce("select"); fType.id = "c-type";
-    for (const [v, t] of [["page", "Hub Page (hosted in repo)"], ["link", "External Link"]]) {
+    for (const [v, t] of [["page", "Internal Link (hosted in repo)"], ["link", "External Link"]]) {
       const o = ce("option", null, t); o.value = v; if (artifact && artifact.type === v) o.selected = true; fType.append(o);
     }
     if (!artifact) fType.value = "page";
@@ -438,7 +438,7 @@
       fieldRow("Title *", fTitle),
       fieldRow("Description (card intro) *", fDesc),
       fieldRow("Type", fType),
-      fieldRow("URL *", fUrl, "Repo-relative for Hub Pages (works from /edu-hub/); absolute https:// for external links."),
+      fieldRow("URL *", fUrl, "Repo-relative for internal links (works from /edu-hub/); absolute https:// for external links."),
       fieldRow("Source", fSource),
       fieldRow("Tags (comma-separated)", fTags),
       fieldRow("Added date", fAdded, "Defaults to today — change it to any date you want, or clear it to leave the card undated."),

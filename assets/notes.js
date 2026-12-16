@@ -43,7 +43,7 @@
     const r = Math.max(0, Math.min(5, rating | 0));
     return "★".repeat(r) + "☆".repeat(5 - r);
   }
-  const typeLabel = (t) => (t === "link" ? "External Link" : "Hub Page");
+  const typeLabel = (t) => (t === "link" ? "External Link" : "Internal Link");
 
   /* ---------- entries ---------- */
 

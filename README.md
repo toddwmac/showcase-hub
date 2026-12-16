@@ -6,7 +6,7 @@ A polished, static launch hub that organizes AI learning artifacts for higher-ed
 faculty and staff. Each artifact appears as a card where visitors can **take personal
 notes** and **rate the content** (1–5 stars). Cards cover two kinds of artifacts:
 
-- **Hub Pages** — HTML explainers/briefings hosted in this repository
+- **Internal Links** — HTML explainers/briefings hosted in this repository
 - **External Links** — resources hosted anywhere on the web
 
 The site is pure HTML/CSS/JavaScript with **no build step and no external
@@ -66,7 +66,7 @@ edu-hub/
 ├── data/
 │   ├── artifacts.json      # ★ THE MANIFEST — single source of truth for cards
 │   └── schema.json         # JSON Schema for validating manifest entries
-├── *.html                  # Hub Pages (the artifacts themselves)
+├── *.html                  # Internal pages (the artifacts themselves)
 ├── .nojekyll               # Serves repo files as-is on GitHub Pages
 └── README.md
 ```
@@ -78,7 +78,7 @@ The entire UI is **data-driven**: `index.html` renders whatever
 
 ## Update process (adding content)
 
-### A. Add a new Hub Page (hosted in this repo)
+### A. Add a new Internal Link (hosted page)
 
 1. Create your artifact file, e.g. `my-new-explainer.html`, anywhere in the repo
    (root or a subfolder such as `pages/`).

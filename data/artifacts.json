@@ -32,7 +32,7 @@
       "type": "page",
       "url": "lma-haiku-edu-ai-hub-staff.html",
       "source": "Claude (Haiku)",
-      "tags": ["Higher Ed", "Nursing Education", "Teaching", "Prompting"],
+      "tags": ["Faculty & Staff"],
       "added": "2025-12-15"
     },
     {
@@ -42,7 +42,7 @@
       "type": "page",
       "url": "lma-usu-staff-briefer.html",
       "source": "LMA",
-      "tags": ["Nursing & Health Sciences", "Practical Skills", "Human-Centered"],
+      "tags": ["Faculty & Staff"],
       "added": "2025-12-15"
     }
   ]

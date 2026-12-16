@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json?v=7";
+const DATA_URL = "data/artifacts.json?v=8";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 
@@ -259,12 +259,12 @@ function buildCard(a) {
     badge.textContent = "External Link";
     badge.classList.add("badge-link");
   } else {
-    badge.textContent = "Hub Page";
+    badge.textContent = "Internal Link";
     badge.classList.add("badge-page");
   }
   badge.title = a.type === "link"
     ? "Opens an external resource in a new tab"
-    : "Page hosted in this repository";
+    : "Internal page hosted in this repository";
 
   $(".card-added", card).textContent = a.added ? "Added " + formatDate(a.added) : "";
 
@@ -421,7 +421,7 @@ function renderChips() {
   typeWrap.replaceChildren();
   [
     ["all", "All"],
-    ["page", "Hub Pages"],
+    ["page", "Internal Links"],
     ["link", "External Links"],
   ].forEach(([value, label]) => {
     const b = el("button", "chip" + (state.type === value ? " active" : ""), label);
