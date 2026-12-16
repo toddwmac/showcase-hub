@@ -146,6 +146,14 @@ The `.nojekyll` file tells GitHub Pages to serve everything as-is, no Jekyll pro
 Every push to `main` is published automatically within a minute or two — no build or
 release step required.
 
+### Cache busting
+
+Static assets are loaded with version query strings (`assets/app.js?v=4`, etc.). When
+you modify any JS/CSS, bump every `?v=` value in `index.html` (and the matching
+`DATA_URL` in `assets/app.js`) so returning visitors' browsers fetch the fresh files
+instead of serving stale cached copies, which can otherwise cause version mismatches
+between the HTML and the scripts.
+
 ### Local preview
 
 Because the manifest is fetched with `fetch()`, open the site over HTTP rather than via

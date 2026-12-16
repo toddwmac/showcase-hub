@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json";
+const DATA_URL = "data/artifacts.json?v=4";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 
@@ -435,39 +435,48 @@ function renderChips() {
 }
 
 function wireToolbar() {
-  $("#searchInput").addEventListener("input", (e) => {
+  /* Defensive wiring: elements are looked up by id and skipped if absent, so a
+     stale cached script can never crash rendering after a redesign. */
+  const on = (id, evt, fn) => {
+    const n = document.getElementById(id);
+    if (n) n.addEventListener(evt, fn);
+  };
+
+  on("searchInput", "input", (e) => {
     state.search = e.target.value;
     render();
   });
 
-  $("#sortSelect").addEventListener("change", (e) => {
+  on("sortSelect", "change", (e) => {
     state.sort = e.target.value;
     render();
   });
 
-  $("#clearFiltersBtn").addEventListener("click", () => {
+  on("clearFiltersBtn", "click", () => {
     state.search = "";
     state.type = "all";
     state.tag = null;
-    $("#searchInput").value = "";
+    const input = document.getElementById("searchInput");
+    if (input) input.value = "";
     renderChips();
     render();
   });
 
   // "/" focuses search; Escape clears it
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+    const active = document.activeElement;
+    const typing = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+    if (e.key === "/" && !typing) {
       e.preventDefault();
-      $("#searchInput").focus();
-    } else if (e.key === "Escape" && document.activeElement === $("#searchInput")) {
-      $("#searchInput").value = "";
+      const input = document.getElementById("searchInput");
+      if (input) input.focus();
+    } else if (e.key === "Escape" && active && active.id === "searchInput") {
+      active.value = "";
       state.search = "";
       render();
-      $("#searchInput").blur();
+      active.blur();
     }
   });
-
-  // Export/import of personal data lives in the My Notes pane (assets/notes.js).
 }
 
 /* ---------- Boot ---------- */
@@ -482,8 +491,8 @@ async function loadArtifacts() {
 }
 
 async function boot() {
-  wireToolbar();
   try {
+    wireToolbar();
     publishedArtifacts = await loadArtifacts();
     publishedLoaded = true;
     refreshCatalog();

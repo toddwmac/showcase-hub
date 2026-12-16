@@ -387,8 +387,10 @@
   function init() {
     const h = hub();
     if (!h) return; // app.js missing — stay inert
+    const btn = document.getElementById("myNotesBtn");
+    if (!btn || !root || !fileInput) return; // stale HTML — stay inert rather than crash
 
-    document.getElementById("myNotesBtn").addEventListener("click", toggle);
+    btn.addEventListener("click", toggle);
 
     fileInput.addEventListener("change", () => {
       const file = fileInput.files && fileInput.files[0];
