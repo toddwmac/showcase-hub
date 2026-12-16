@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<!-- Origin: LMA, Haiku, Agent 12/26 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Horizons | Higher Education Faculty &amp; Staff AI Hub</title>
+<meta name="description" content="An AI awareness and understanding hub for higher education faculty and staff, with a bias toward nursing and medical education.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  .fade-in { animation: fadeIn .35s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
+  .bar { transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+  .tab-active { background:#0b3b6f; color:#fff; }
+  details summary { cursor: pointer; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade-in { animation: none; }
+    .bar, .chev { transition: none; }
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="bg-[#0b3b6f] text-white sticky top-0 z-40 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="#home" class="flex items-center gap-3">
+      <span class="grid place-items-center w-10 h-10 rounded-lg bg-amber-400 text-[#0b3b6f] font-black">AI</span>
+      <span class="leading-tight">
+        <span class="block font-bold text-lg">AI Horizons – 2026</span>
+        <span class="block text-xs text-blue-200">Higher Education · Faculty &amp; Staff Hub</span>
+      </span>
+    </a>
+    <button id="menuBtn" class="xl:hidden px-3 py-2 rounded bg-white/10 hover:bg-white/20" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav id="mainNav" class="hidden xl:flex flex-wrap gap-1 text-sm" aria-label="Primary">
+      <a data-link="home" href="#home" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Home</a>
+      <a data-link="pace" href="#pace" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Pace</a>
+      <a data-link="power" href="#power" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Capabilities</a>
+      <a data-link="technology" href="#technology" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Technology</a>
+      <a data-link="higher-ed" href="#higher-ed" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Higher Ed</a>
+      <a data-link="health" href="#health" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Nursing &amp; Medicine</a>
+      <a data-link="responsible" href="#responsible" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Responsible Use</a>
+      <a data-link="skills" href="#skills" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Skills</a>
+      <a data-link="library" href="#library" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">Library</a>
+      <a data-link="about" href="#about" class="nav-link px-2.5 py-2 rounded hover:bg-white/10">About</a>
+    </nav>
+  </div>
+  <div id="mobileNav" class="hidden xl:hidden border-t border-white/10 px-4 py-2 flex flex-col gap-1 text-sm">
+    <a data-link="home" href="#home" class="nav-link px-3 py-2 rounded hover:bg-white/10">Home</a>
+    <a data-link="pace" href="#pace" class="nav-link px-3 py-2 rounded hover:bg-white/10">Rate of Change</a>
+    <a data-link="power" href="#power" class="nav-link px-3 py-2 rounded hover:bg-white/10">Power &amp; Breadth</a>
+    <a data-link="technology" href="#technology" class="nav-link px-3 py-2 rounded hover:bg-white/10">Technology</a>
+    <a data-link="higher-ed" href="#higher-ed" class="nav-link px-3 py-2 rounded hover:bg-white/10">Higher Ed</a>
+    <a data-link="health" href="#health" class="nav-link px-3 py-2 rounded hover:bg-white/10">Nursing &amp; Medicine</a>
+    <a data-link="responsible" href="#responsible" class="nav-link px-3 py-2 rounded hover:bg-white/10">Responsible Use</a>
+    <a data-link="skills" href="#skills" class="nav-link px-3 py-2 rounded hover:bg-white/10">Skill Pathways</a>
+    <a data-link="library" href="#library" class="nav-link px-3 py-2 rounded hover:bg-white/10">Reference Library</a>
+    <a data-link="about" href="#about" class="nav-link px-3 py-2 rounded hover:bg-white/10">About</a>
+  </div>
+</header>
+
+<main class="flex-1">
+
+<!-- ============ HOME ============ -->
+<section data-view="home" class="view">
+  <div class="bg-gradient-to-br from-[#0b3b6f] via-[#124f8f] to-[#1d6fb8] text-white">
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <p class="inline-block text-xs font-semibold tracking-widest uppercase bg-amber-400 text-[#0b3b6f] px-3 py-1 rounded-full">2026 Faculty &amp; Staff Edition</p>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mt-5">The AI Epoch Has Arrived in Higher Education</h1>
+        <p class="mt-5 text-lg text-blue-100">AI is no longer a future topic. It is changing how we teach, how we assess, how our graduates practice, and how our research is produced. This hub gives every faculty and staff member a shared, grounded understanding of what AI is, how fast it is moving, and what it means for nursing, medicine, and the health professions.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#pace" class="px-5 py-3 rounded-lg bg-amber-400 text-[#0b3b6f] font-semibold hover:bg-amber-300">Start with the Rate of Change</a>
+          <a href="#health" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">Nursing &amp; Medicine Focus</a>
+        </div>
+      </div>
+      <div class="fade-in grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="1000" data-suffix="+">0</p><p class="text-sm text-blue-100 mt-1">FDA-listed AI-enabled medical devices authorized</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="100" data-suffix="M+">0</p><p class="text-sm text-blue-100 mt-1">ChatGPT monthly users within two months of launch (2023), one of the fastest consumer adoption curves on record</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="14" data-suffix="%">0</p><p class="text-sm text-blue-100 mt-1">Average productivity gain for customer-support agents using generative AI (Brynjolfsson, Li &amp; Raymond, 2023)</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold">Every</p><p class="text-sm text-blue-100 mt-1">Discipline on campus is affected, not only computer science</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-6">
+    <a href="#pace" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">⏱️</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">1. How fast is it changing?</h3>
+      <p class="text-slate-600 mt-2 text-sm">A timeline of breakthroughs from 2017 to today, and why a tool you learned last year may already be outdated.</p>
+    </a>
+    <a href="#power" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">⚡</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">2. What can it do?</h3>
+      <p class="text-slate-600 mt-2 text-sm">Explore AI's power and breadth across language, vision, prediction, and autonomous action.</p>
+    </a>
+    <a href="#technology" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">🧠</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">3. How does it work?</h3>
+      <p class="text-slate-600 mt-2 text-sm">A plain-language technology primer and searchable glossary for non-specialists.</p>
+    </a>
+    <a href="#higher-ed" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">🎓</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">4. Why it matters to higher ed</h3>
+      <p class="text-slate-600 mt-2 text-sm">How AI is reshaping teaching, assessment, research, student support, and the academic workforce.</p>
+    </a>
+    <a href="#health" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">🩺</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">5. Nursing &amp; medicine</h3>
+      <p class="text-slate-600 mt-2 text-sm">Clinical AI, documentation, simulation, and the competencies our graduates need at the bedside.</p>
+    </a>
+    <a href="#skills" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
+      <div class="text-3xl mb-3" aria-hidden="true">🧭</div>
+      <h3 class="font-bold text-lg text-[#0b3b6f]">6. Build your skills</h3>
+      <p class="text-slate-600 mt-2 text-sm">Self-paced skill pathways you can dip into at any time. Track your own progress; nothing is graded.</p>
+    </a>
+  </div>
+
+  <div class="bg-amber-50 border-y border-amber-200">
+    <div class="max-w-4xl mx-auto px-4 py-10 text-center">
+      <h2 class="text-2xl font-bold text-[#0b3b6f]">Why this matters now</h2>
+      <p class="mt-3 text-slate-700">Our students will enter workplaces where AI is already embedded in electronic health records, imaging, triage, scheduling, and clinical documentation. Our faculty will be asked to assess work that AI can draft in seconds. Our staff will be asked to run services that depend on tools they did not choose. Awareness is no longer optional; it is part of professional competence and institutional stewardship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RATE OF CHANGE ============ -->
+<section data-view="pace" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 1</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">The Rate of Change</h1>
+    <p class="mt-4 text-lg text-slate-600">AI capability has moved faster than most institutional planning cycles. Compare the timeline below with your curriculum review calendar, accreditation cycle, or the length of a typical tenure clock.</p>
+  </header>
+  <div class="max-w-5xl mx-auto px-4 pb-16">
+    <ol class="relative border-l-4 border-[#1d6fb8] ml-3 space-y-8" id="timeline"></ol>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-lg text-[#0b3b6f]">Why the pace matters for us</h3>
+        <ul class="mt-3 space-y-2 text-slate-700 text-sm list-disc pl-5">
+          <li>Policies written in 2023 often assumed text-only tools; today's systems process images, audio, video, and code.</li>
+          <li>Curriculum built on a tool's current interface can become obsolete within a single academic year.</li>
+          <li>Students adopt tools faster than institutions can evaluate them, creating equity and integrity gaps.</li>
+          <li>Durable skills (clinical reasoning, verification, ethical judgment) matter more than any single product.</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-lg text-[#0b3b6f]">Try this reflection</h3>
+        <p class="mt-3 text-sm text-slate-700">Pick one course or service you own. List the assignments, workflows, or decisions that would change if a capable AI assistant were available to every student tomorrow. Which parts would still be valuable? Those are the parts to protect and strengthen.</p>
+        <p class="mt-3 text-xs text-slate-500">Timeline entries are summarized from public sources listed in the Reference Library. Verify specifics before citing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POWER & BREADTH ============ -->
+<section data-view="power" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 2</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Power &amp; Breadth</h1>
+    <p class="mt-4 text-lg text-slate-600">AI is not one tool. It is a family of capabilities applied across nearly every profession. Select a capability area to see what it does, where it already appears in health care and higher education, and what risks come with it.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16">
+    <div id="capTabs" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="capPanel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 fade-in"></div>
+
+    <h2 class="text-2xl font-bold text-[#0b3b6f] mt-14 mb-4">Breadth: where AI already touches our mission</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="breadthGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TECHNOLOGY ============ -->
+<section data-view="technology" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 3</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">The Technology, in Plain Language</h1>
+    <p class="mt-4 text-lg text-slate-600">You do not need to build models to make sound decisions about them. You do need a working vocabulary and a mental model of how these systems produce their outputs, including where they fail.</p>
+  </header>
+  <div class="max-w-5xl mx-auto px-4 pb-16 space-y-10">
+
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-xl font-bold text-[#0b3b6f]">A simple mental model</h2>
+      <div class="mt-5 grid md:grid-cols-4 gap-3 text-center text-sm">
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">1. Data</p><p class="text-slate-600 mt-1">Text, images, records, and signals collected at massive scale</p></div>
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">2. Training</p><p class="text-slate-600 mt-1">Model adjusts billions of parameters to predict patterns</p></div>
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">3. Inference</p><p class="text-slate-600 mt-1">Given a prompt, it generates the most probable useful output</p></div>
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">4. Context</p><p class="text-slate-600 mt-1">Tools, documents, and retrieval shape what it knows right now</p></div>
+      </div>
+      <p class="mt-5 text-slate-700 text-sm"><strong>Key insight:</strong> Generative models are optimized to produce plausible output, not to guarantee truth. Fluency is not accuracy. This is the single most important idea for academics to internalize.</p>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold text-[#0b3b6f] mb-4">Glossary (searchable)</h2>
+      <input id="glossSearch" type="search" placeholder="Search terms, e.g. hallucination, RAG, bias..." class="w-full md:w-96 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1d6fb8]">
+      <div id="glossary" class="mt-5 grid md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-xl font-bold text-[#0b3b6f]">Known limitations every user should expect</h2>
+      <div class="mt-4 grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+        <details class="bg-slate-50 rounded-lg p-4" open><summary class="font-semibold flex justify-between">Hallucination <span class="chev">▼</span></summary><p class="mt-2">Confident, fluent, false statements, including invented citations and drug doses. Always verify against primary sources.</p></details>
+        <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Bias and representativeness <span class="chev">▼</span></summary><p class="mt-2">Outputs reflect the data they learned from. Clinical datasets often under-represent certain populations, which can propagate inequity.</p></details>
+        <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Knowledge cutoffs and drift <span class="chev">▼</span></summary><p class="mt-2">Models have a training cutoff and may not reflect current guidelines. Clinical performance can also degrade as patient populations and practices change.</p></details>
+        <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Privacy and data handling <span class="chev">▼</span></summary><p class="mt-2">Entering student, patient, or unpublished research data into public tools may violate FERPA, HIPAA, or contracts. Know what your approved tools do with inputs.</p></details>
+        <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Sensitivity to prompts <span class="chev">▼</span></summary><p class="mt-2">Small wording changes can alter outputs. Reproducibility requires documenting prompts, model version, and settings.</p></details>
+        <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Opacity <span class="chev">▼</span></summary><p class="mt-2">Many models cannot explain their reasoning in verifiable ways. Explanations offered by a model are themselves generated text.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGHER ED ============ -->
+<section data-view="higher-ed" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Context</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">How AI Is Changing the Face of Higher Education</h1>
+    <p class="mt-4 text-lg text-slate-600">AI touches the whole university enterprise. The question is no longer whether it will change our work, but which changes we shape deliberately and which we absorb by default.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16 grid md:grid-cols-2 gap-6">
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Teaching &amp; learning</h3>
+      <p class="mt-2 text-sm text-slate-700">Students use AI for drafting, explanation, tutoring, translation, and coding. The pedagogical shift is from producing text to evaluating, revising, and justifying it. Assignments that test only final output lose diagnostic value.</p>
+    </article>
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Assessment &amp; academic integrity</h3>
+      <p class="mt-2 text-sm text-slate-700">AI detectors are unreliable and can produce false accusations. Stronger approaches include process evidence, oral defense, in-class application, clearly stated AI-use policies per assignment, and authentic performance tasks.</p>
+    </article>
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Research &amp; scholarship</h3>
+      <p class="mt-2 text-sm text-slate-700">AI accelerates literature review, coding of qualitative data, and analysis. It also raises concerns about fabricated references, authorship, reproducibility, and peer-review confidentiality. Journals and funders are issuing disclosure rules.</p>
+    </article>
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Student success &amp; access</h3>
+      <p class="mt-2 text-sm text-slate-700">Always-available tutoring, advising chatbots, and early-alert analytics can widen access. They can also deepen inequity if access to premium tools, digital literacy, or human contact is uneven.</p>
+    </article>
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Administration &amp; operations</h3>
+      <p class="mt-2 text-sm text-slate-700">Admissions, finance, HR, facilities, and IT are adopting AI for routing, forecasting, and document work. Human oversight, auditability, and clear accountability are essential when decisions affect people.</p>
+    </article>
+    <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-[#0b3b6f]">Workforce &amp; the value of expertise</h3>
+      <p class="mt-2 text-sm text-slate-700">Routine information tasks are being automated; judgment, mentorship, ethical reasoning, and contextual expertise become more valuable. Our graduates must be able to supervise, verify, and improve AI output in their fields.</p>
+    </article>
+    <div class="md:col-span-2 bg-[#0b3b6f] text-white rounded-xl p-6">
+      <h3 class="text-lg font-bold">Why faculty and staff must build skills now</h3>
+      <ul class="mt-3 grid md:grid-cols-2 gap-2 text-sm text-blue-50 list-disc pl-5">
+        <li>To set clear, defensible AI-use expectations in courses and programs</li>
+        <li>To assess student work that AI can generate fluently</li>
+        <li>To evaluate vendor claims and approve tools responsibly</li>
+        <li>To model verification habits that students will carry into practice</li>
+        <li>To protect data privacy and academic and clinical integrity</li>
+        <li>To participate in shared governance decisions about AI with informed judgment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NURSING & MEDICINE ============ -->
+<section data-view="health" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Priority Focus</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">AI in Nursing &amp; Medicine</h1>
+    <p class="mt-4 text-lg text-slate-600">Health professions education carries the highest stakes for AI literacy. Our graduates will work alongside systems that inform diagnosis, dosing, documentation, and triage. They must know when to trust, when to question, and when to escalate.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16 space-y-10">
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-xl p-6 border-t-4 border-[#1d6fb8] shadow-sm">
+        <h3 class="font-bold text-[#0b3b6f]">Clinical AI in practice</h3>
+        <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
+          <li>Imaging triage and detection (radiology, pathology, dermatology, ophthalmology)</li>
+          <li>Sepsis and deterioration early-warning models embedded in EHRs</li>
+          <li>Ambient scribes that draft clinical notes from conversation</li>
+          <li>Patient-message drafting and triage in patient portals</li>
+          <li>Clinical decision support and medication safety alerts</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-xl p-6 border-t-4 border-amber-400 shadow-sm">
+        <h3 class="font-bold text-[#0b3b6f]">Nursing-specific concerns</h3>
+        <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
+          <li>Alert fatigue from predictive tools and its effect on vigilance</li>
+          <li>Documentation accuracy when AI drafts assessments</li>
+          <li>Deskilling risk if clinical reasoning is outsourced</li>
+          <li>Patient communication, consent, and trust</li>
+          <li>Workflow redesign and whether tools reduce or add burden</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-xl p-6 border-t-4 border-emerald-500 shadow-sm">
+        <h3 class="font-bold text-[#0b3b6f]">Medical education applications</h3>
+        <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
+          <li>Simulated patients and virtual clinical cases</li>
+          <li>Feedback on clinical reasoning and communication</li>
+          <li>Question generation and exam-readiness tools</li>
+          <li>Evidence synthesis for clinical questions</li>
+          <li>Teaching evaluation of AI-generated differentials</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-xl font-bold text-[#0b3b6f]">Teaching the verification habit</h2>
+      <p class="mt-2 text-sm text-slate-700">A practical classroom exercise: give students an AI-generated care plan or differential that contains deliberate errors. Ask them to identify unsafe content, cite the evidence for each claim, and rewrite the plan. This builds the skill most relevant to safe practice: <em>interrogating</em> machine output rather than accepting it.</p>
+      <div class="mt-5 grid md:grid-cols-4 gap-3 text-center text-sm">
+        <div class="bg-slate-50 rounded p-3"><p class="font-semibold">Verify</p><p class="text-slate-600 text-xs">Check facts against primary sources</p></div>
+        <div class="bg-slate-50 rounded p-3"><p class="font-semibold">Contextualize</p><p class="text-slate-600 text-xs">Does it fit this patient or population?</p></div>
+        <div class="bg-slate-50 rounded p-3"><p class="font-semibold">Decide</p><p class="text-slate-600 text-xs">Own the final clinical judgment</p></div>
+        <div class="bg-slate-50 rounded p-3"><p class="font-semibold">Document</p><p class="text-slate-600 text-xs">Record AI involvement and rationale</p></div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-bold text-[#0b3b6f]">Evidence milestones to know</h3>
+        <ul class="mt-3 text-sm text-slate-700 space-y-2">
+          <li><strong>2019:</strong> Machine learning's emerging role in medicine is synthesized for clinicians (Rajkomar, Dean &amp; Kohane, NEJM).</li>
+          <li><strong>2023:</strong> General-purpose LLMs reach passing-level performance on USMLE-style questions (Kung et al., PLOS Digital Health).</li>
+          <li><strong>2023:</strong> Domain-tuned models report high medical QA scores, raising questions about what benchmarks actually measure (Singhal et al., Nature).</li>
+          <li><strong>2024:</strong> WHO issues guidance on large multimodal models for health, emphasizing governance, transparency, and risk.</li>
+        </ul>
+      </div>
+      <div class="bg-amber-50 rounded-xl border border-amber-200 p-6">
+        <h3 class="font-bold text-[#0b3b6f]">Caution: benchmarks are not bedside performance</h3>
+        <p class="mt-3 text-sm text-slate-700">Passing an exam or scoring well on a QA benchmark does not establish safety in real clinical workflows. Prospective evaluation, subgroup performance, monitoring for drift, and human factors testing are what determine whether a tool is fit for use. Our graduates should ask those questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPONSIBLE USE ============ -->
+<section data-view="responsible" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Governance</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Responsible Use &amp; Institutional Expectations</h1>
+    <p class="mt-4 text-lg text-slate-600">Responsible use is a shared responsibility across faculty, staff, students, and leadership. These principles offer a common baseline. Institutional policy governs specifics; check with the appropriate office before adopting any tool.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">1. Protect data</h3><p class="text-sm text-slate-700 mt-2">Never enter identifiable student, patient, personnel, or unpublished research data into tools that are not approved for that data class.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">2. Keep humans accountable</h3><p class="text-sm text-slate-700 mt-2">A person remains responsible for every grade, clinical decision, publication, and administrative action, regardless of AI assistance.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">3. Verify before you rely</h3><p class="text-sm text-slate-700 mt-2">Treat AI output as an unverified draft until checked against authoritative sources. Verify every citation exists.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">4. Disclose transparently</h3><p class="text-sm text-slate-700 mt-2">State when and how AI was used in teaching materials, scholarship, and institutional documents, consistent with venue and policy requirements.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">5. Be equitable</h3><p class="text-sm text-slate-700 mt-2">Consider who has access, who is harmed when a tool fails, and whether policies place burdens unevenly on students with fewer resources.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">6. Be transparent with students</h3><p class="text-sm text-slate-700 mt-2">Publish clear, assignment-level AI expectations. Ambiguity harms honest students most.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">7. Evaluate before adopting</h3><p class="text-sm text-slate-700 mt-2">Ask about intended use, validation evidence, data handling, bias testing, update practices, and exit options before any pilot.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">8. Monitor over time</h3><p class="text-sm text-slate-700 mt-2">Models change. Re-check performance and policy fit on a regular schedule, not just at purchase.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">9. Protect professional identity</h3><p class="text-sm text-slate-700 mt-2">Keep the development of judgment, writing, and reasoning central. Use AI to extend expertise, not to replace the process that builds it.</p></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-bold text-[#0b3b6f] text-lg">Frameworks that shape policy</h2>
+      <ul class="mt-4 grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm text-slate-700">
+        <li><strong class="text-[#0b3b6f]">NIST AI Risk Management Framework (2023, U.S.)</strong> — voluntary framework organized around Govern, Map, Measure, and Manage; the most common structure for institutional AI reviews.</li>
+        <li><strong class="text-[#0b3b6f]">UNESCO Guidance for Generative AI in Education and Research (2023)</strong> — global guidance for institutional policies on teaching, research, and student use.</li>
+        <li><strong class="text-[#0b3b6f]">WHO Ethics and Governance of AI for Health (2021) and LMM guidance (2024)</strong> — health-specific principles on autonomy, safety, transparency, and equity.</li>
+        <li><strong class="text-[#0b3b6f]">EU AI Act (2024)</strong> — risk-based regulation that affects vendors and partners serving EU students, sites, or data subjects.</li>
+        <li><strong class="text-[#0b3b6f]">U.S. Department of Education AI report (2023)</strong> — federal recommendations for human-centered AI in teaching and learning.</li>
+        <li><strong class="text-[#0b3b6f]">ANA and AMA guidance (2022, 2024)</strong> — professional-association principles for nursing and physician practice with AI.</li>
+      </ul>
+      <p class="text-sm text-slate-600 mt-4">Full citations and links are in the <a href="#library" class="text-[#1d6fb8] underline">Reference Library</a>. Consult the Office of General Counsel, Information Security, the Institutional Review Board, and the relevant accreditation or licensure bodies for binding requirements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILL PATHWAYS ============ -->
+<section data-view="skills" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Build Your Skills</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Skill Pathways</h1>
+    <p class="mt-4 text-lg text-slate-600">These are not courses and nothing here is graded. Each pathway is a set of capabilities to build at your own pace, in the time you have. Check items off as you go; progress is saved in this browser only.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm mb-8">
+      <div class="flex justify-between text-sm font-semibold"><span>Your overall progress</span><span id="overallPct">0%</span></div>
+      <div class="mt-2 h-3 bg-slate-200 rounded-full overflow-hidden"><div id="overallBar" class="bar h-full bg-amber-400" style="width:0%"></div></div>
+      <button id="resetProgress" class="mt-3 text-xs text-slate-500 underline">Reset my progress</button>
+    </div>
+    <div id="pathways" class="grid lg:grid-cols-2 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ REFERENCE LIBRARY ============ -->
+<section data-view="library" class="view hidden">
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Scholarly Resources</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Vetted Reference Library</h1>
+    <p class="mt-4 text-lg text-slate-600">Peer-reviewed work, national and international guidance, and authoritative regulatory sources. Each entry notes why it is included. Items are selected for rigor and institutional relevance; confirm current versions before citing, because guidance is revised frequently.</p>
+  </header>
+  <div class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="flex flex-col md:flex-row gap-3 mb-6">
+      <input id="libSearch" type="search" placeholder="Search title, author, topic..." class="flex-1 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1d6fb8]">
+      <select id="libType" class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
+        <option value="">All types</option>
+        <option value="Peer-reviewed">Peer-reviewed</option>
+        <option value="Report">Reports &amp; preprints</option>
+        <option value="Guidance">Guidance &amp; policy</option>
+        <option value="Framework">Frameworks &amp; standards</option>
+        <option value="Book">Books</option>
+        <option value="Data">Data &amp; reports</option>
+      </select>
+      <select id="libArea" class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
+        <option value="">All areas</option>
+        <option value="Health">Health &amp; clinical</option>
+        <option value="Nursing">Nursing</option>
+        <option value="Education">Higher education</option>
+        <option value="Governance">Governance &amp; ethics</option>
+        <option value="Technology">Technology &amp; foundations</option>
+      </select>
+    </div>
+    <p id="libCount" class="text-sm text-slate-500 mb-3"></p>
+    <div id="libList" class="space-y-4"></div>
+    <div class="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-slate-700">
+      <strong>Librarian note:</strong> Before citing any reference, confirm the publisher, version, and date at the source. Several entries are living documents. Suggestions for additions can be sent to the Library's research services team.
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-view="about" class="view hidden">
+  <header class="max-w-4xl mx-auto px-4 pt-12 pb-6">
+    <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">About this hub</p>
+    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">About AI Horizons</h1>
+  </header>
+  <div class="max-w-4xl mx-auto px-4 pb-16 space-y-6 text-slate-700">
+    <p>AI Horizons is the faculty and staff AI awareness and understanding hub for higher education from the Center For Applied AI (<a class="text-[#1d6fb8] underline" href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a>). It is designed for quick orientation, sustained reference, and reflection on how AI intersects with teaching, research, clinical education, and institutional operations.</p>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-bold text-[#0b3b6f] text-lg">Design principles</h2>
+      <ul class="list-disc pl-5 mt-3 space-y-1 text-sm">
+        <li>Browse freely; there is no sequence to complete.</li>
+        <li>Emphasis on nursing and medical education, where stakes are highest.</li>
+        <li>Evidence first: claims are tied to sources in the Reference Library.</li>
+        <li>Privacy by design: progress is stored only in your browser, and no personal data is collected.</li>
+      </ul>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-bold text-[#0b3b6f] text-lg">Maintenance</h2>
+      <p class="text-sm mt-2">Content is intended for periodic review by the Center For Applied AI, with input from teaching and learning, information technology, and health sciences faculty. Figures cited on the home page should be refreshed annually against the source reports.</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-bold text-[#0b3b6f] text-lg">Disclaimer</h2>
+      <p class="text-sm mt-2">This hub is educational and does not constitute legal, clinical, or policy advice. Institutional policies and applicable law take precedence.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-[#0b3b6f] text-blue-100 text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4">
+    <p>© 2026 Center For Applied AI. AI Horizons · Higher Education Faculty &amp; Staff Hub.</p>
+    <p><a class="underline hover:text-white" href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---------- Router ----------
+  const views = [...document.querySelectorAll('.view')];
+  const navLinks = [...document.querySelectorAll('.nav-link')];
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const mainNav = document.getElementById('mainNav');
+  const validViews = views.map(v => v.dataset.view);
+
+  function route() {
+    let name = location.hash.replace('#', '') || 'home';
+    if (!validViews.includes(name)) name = 'home';
+    views.forEach(v => {
+      const active = v.dataset.view === name;
+      v.classList.toggle('hidden', !active);
+      if (active) { v.classList.remove('fade-in'); void v.offsetWidth; v.classList.add('fade-in'); }
+    });
+    navLinks.forEach(a => {
+      const on = a.dataset.link === name;
+      a.classList.toggle('bg-white/20', on);
+      a.classList.toggle('font-semibold', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    mobileNav.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    const SITE = 'AI Horizons | Higher Education Faculty & Staff AI Hub';
+    document.title = (name === 'home' ? SITE : document.querySelector(`[data-view="${name}"] h1`)?.textContent + ' | AI Horizons');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (name === 'home') animateCounters();
+  }
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  window.addEventListener('hashchange', route);
+
+  // ---------- Counters ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let countersRun = false;
+  function animateCounters() {
+    if (countersRun) return; countersRun = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      if (reduceMotion) { el.textContent = target.toLocaleString() + suffix; return; }
+      const start = performance.now(), dur = 1400;
+      const step = now => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ---------- Timeline ----------
+  const timeline = [
+    { y: '2017', t: 'Transformer architecture', d: 'The "Attention Is All You Need" paper introduces the transformer, the foundation of nearly all modern large language models.' },
+    { y: '2018–2020', t: 'Pretrained language models scale', d: 'Large pretrained models (BERT, GPT-2, GPT-3) show that scale produces broadly useful language abilities.' },
+    { y: '2021', t: 'Foundation models named as a category', d: 'Researchers at Stanford CRFM describe "foundation models" and their opportunities and risks across domains, including medicine and education.' },
+    { y: '2022', t: 'Public release of generative AI', d: 'Image and chat-based generative tools reach the public, and AI becomes a mainstream campus topic almost overnight.' },
+    { y: '2023', t: 'Expert-level exam performance', d: 'Models approach or pass professional-style exams, including medical licensing benchmarks, prompting immediate questions about assessment validity.' },
+    { y: '2023', t: 'Federal and international policy responses', d: 'The U.S. Department of Education publishes its AI report; UNESCO issues guidance for generative AI in education and research; NIST releases its AI Risk Management Framework.' },
+    { y: '2024', t: 'Multimodal and agentic systems', d: 'Models process text, images, audio, and video together, and begin taking multi-step actions with tools. The EU AI Act is adopted, establishing a risk-based regulatory approach.' },
+    { y: '2025', t: 'Reasoning models and clinical deployment at scale', d: 'Models that deliberate before answering improve on complex tasks. Ambient clinical documentation and AI-enabled devices expand across health systems.' },
+    { y: '2026', t: 'Now: AI is infrastructure', d: 'AI is embedded in productivity suites, EHRs, learning platforms, and admissions and research workflows. The question is governance, competence, and judgment, not access.' }
+  ];
+  document.getElementById('timeline').innerHTML = timeline.map(e => `
+    <li class="ml-8 fade-in">
+      <span class="absolute -left-[11px] mt-2 w-5 h-5 rounded-full bg-amber-400 border-4 border-white shadow"></span>
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs font-bold text-[#1d6fb8] tracking-wider">${e.y}</p>
+        <h3 class="font-bold text-[#0b3b6f] text-lg mt-1">${e.t}</h3>
+        <p class="text-sm text-slate-600 mt-1">${e.d}</p>
+      </div>
+    </li>`).join('');
+
+  // ---------- Capabilities ----------
+  const capabilities = [
+    { name: 'Language', icon: '💬', what: 'Understands, summarizes, translates, drafts, and explains text in many languages and registers.',
+      edu: 'Drafting support, tutoring, feedback on writing, plain-language patient education materials.',
+      health: 'Discharge instructions, patient messaging drafts, clinical note summarization (with review).',
+      risk: 'Fluent but incorrect content; undetectable drafting; over-reliance on generated explanation.' },
+    { name: 'Vision', icon: '👁️', what: 'Interprets images, documents, charts, and video frames.',
+      edu: 'Reading scanned documents, analyzing diagrams, accessibility descriptions for images.',
+      health: 'Radiology and pathology triage, dermatology screening, wound photo assessment in research settings.',
+      risk: 'Demographic performance gaps, device-specific drift, false reassurance on subtle findings.' },
+    { name: 'Prediction', icon: '📈', what: 'Forecasts outcomes from structured data such as records, enrollment, or sensor signals.',
+      edu: 'Early-alert systems for student retention, enrollment forecasting, resource planning.',
+      health: 'Sepsis and deterioration early warning, readmission risk, no-show prediction.',
+      risk: 'Feedback loops, self-fulfilling labels, alert fatigue, and inequitable proxies for need.' },
+    { name: 'Generation & Simulation', icon: '🎭', what: 'Creates realistic text, images, dialogue, and synthetic data for practice and analysis.',
+      edu: 'Role-play partners, branching scenarios, synthetic datasets for method training.',
+      health: 'Standardized and simulated patients, virtual clinical cases, synthetic records for research (with privacy review).',
+      risk: 'Synthetic data can leak or mislead; simulations can embed stereotypes; overconfidence in virtual practice.' },
+    { name: 'Agents & Automation', icon: '🤖', what: 'Chains steps, uses software tools, and completes multi-step tasks with limited supervision.',
+      edu: 'Scheduling, routine advising workflows, research data pipelines, IT ticket routing.',
+      health: 'Prior authorization workflows, scheduling, coding support, inbox triage.',
+      risk: 'Errors compound across steps; unclear accountability; permissions and audit trails become critical.' },
+    { name: 'Search & Retrieval', icon: '🔎', what: 'Grounds AI answers in specific documents, databases, or knowledge bases.',
+      edu: 'Policy and handbook assistants, course-material question answering, library research support.',
+      health: 'Clinical guideline assistants, formulary and protocol lookup, evidence summaries.',
+      risk: 'Retrieves the wrong or outdated document; answers can still misstate what the source says.' }
+  ];
+  const capTabs = document.getElementById('capTabs');
+  const capPanel = document.getElementById('capPanel');
+  capTabs.setAttribute('role', 'tablist');
+  capTabs.setAttribute('aria-label', 'AI capability areas');
+  capPanel.setAttribute('role', 'tabpanel');
+  function renderCap(i) {
+    const c = capabilities[i];
+    [...capTabs.children].forEach((b, idx) => {
+      const on = idx === i;
+      b.classList.toggle('tab-active', on);
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    capPanel.setAttribute('aria-labelledby', 'cap-tab-' + i);
+    capPanel.classList.remove('fade-in'); void capPanel.offsetWidth; capPanel.classList.add('fade-in');
+    capPanel.innerHTML = `
+      <div class="flex items-center gap-3"><span class="text-4xl" aria-hidden="true">${c.icon}</span><h2 class="text-2xl font-bold text-[#0b3b6f]">${c.name}</h2></div>
+      <p class="mt-4 text-slate-700">${c.what}</p>
+      <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold text-[#0b3b6f]">In higher education</p><p class="mt-1 text-slate-700">${c.edu}</p></div>
+        <div class="bg-emerald-50 rounded-lg p-4"><p class="font-semibold text-emerald-800">In nursing &amp; medicine</p><p class="mt-1 text-slate-700">${c.health}</p></div>
+        <div class="bg-rose-50 rounded-lg p-4"><p class="font-semibold text-rose-800">Key risks to manage</p><p class="mt-1 text-slate-700">${c.risk}</p></div>
+      </div>`;
+  }
+  capabilities.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'cap-tab-' + i;
+    b.className = 'px-4 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-sm font-medium';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', 'false');
+    b.setAttribute('aria-controls', 'capPanel');
+    b.tabIndex = -1;
+    b.textContent = c.name;
+    b.addEventListener('click', () => renderCap(i));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + capabilities.length) % capabilities.length;
+      capTabs.children[next].focus(); renderCap(next);
+    });
+    capTabs.appendChild(b);
+  });
+  renderCap(0);
+
+  const breadth = [
+    ['Research', '🔬', 'Literature synthesis, coding of qualitative data, imaging analysis, and hypothesis generation.'],
+    ['Clinical care', '🏥', 'Diagnostic support, documentation, triage, monitoring, and care coordination.'],
+    ['Learning', '📚', 'Tutoring, assessment design, simulation, accessibility, and feedback.'],
+    ['Operations', '🏛️', 'Admissions, advising, finance, facilities, HR, and IT service management.'],
+    ['Workforce', '👩‍⚕️', 'Changing job tasks, new roles, upskilling needs, and professional identity.'],
+    ['Public health', '🌍', 'Surveillance, outbreak modeling, health communication, and access disparities.'],
+    ['Community', '🤝', 'Outreach, patient and community education, and language access.'],
+    ['Ethics & law', '⚖️', 'Privacy, consent, IP, accountability, and evolving regulatory requirements.']
+  ];
+  document.getElementById('breadthGrid').innerHTML = breadth.map(([t, i, d]) => `
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <div class="text-2xl" aria-hidden="true">${i}</div><h3 class="font-bold text-[#0b3b6f] mt-2">${t}</h3><p class="text-sm text-slate-600 mt-1">${d}</p>
+    </div>`).join('');
+
+  // ---------- Glossary ----------
+  const glossary = [
+    ['Artificial intelligence (AI)', 'Broad field of systems that perform tasks associated with human intelligence, such as perception, language, and decision-making.'],
+    ['Machine learning (ML)', 'Methods where systems learn patterns from data rather than following hand-written rules.'],
+    ['Deep learning', 'ML using multi-layer neural networks to learn representations from large datasets.'],
+    ['Large language model (LLM)', 'A large neural network trained on vast text to predict and generate language.'],
+    ['Foundation model', 'A large model trained on broad data that can be adapted to many downstream tasks.'],
+    ['Multimodal model', 'A model that accepts and/or produces more than one data type, such as text and images.'],
+    ['Transformer', 'The neural architecture that uses attention mechanisms; basis for most modern LLMs.'],
+    ['Token', 'A unit of text (word fragment or character group) that a model processes.'],
+    ['Prompt', 'The input instructions and context provided to a generative model.'],
+    ['Hallucination', 'Output that is fluent and confident but factually wrong or unsupported by sources.'],
+    ['Fine-tuning', 'Further training a pretrained model on a narrower dataset to adapt its behavior.'],
+    ['Retrieval-augmented generation (RAG)', 'Pairing a model with a search over trusted documents so answers draw on specified sources.'],
+    ['Agent (agentic AI)', 'A system that plans and executes multi-step tasks, often by calling external tools.'],
+    ['Inference', 'Using a trained model to generate outputs for new inputs.'],
+    ['Training data', 'Information used to teach a model; its quality and representativeness shape outputs.'],
+    ['Bias (algorithmic)', 'Systematic errors that disadvantage groups, often arising from data or design choices.'],
+    ['Overfitting', 'When a model learns training-specific noise and performs poorly on new data.'],
+    ['Model drift', 'Degradation in performance over time as data or practice patterns change.'],
+    ['Explainability', 'Methods to make model behavior understandable to users and auditors.'],
+    ['Calibration', 'How well a model\'s stated confidence matches how often it is correct.'],
+    ['Sensitivity & specificity', 'Measures of how often a test correctly identifies positives and negatives; central to clinical AI evaluation.'],
+    ['Human-in-the-loop', 'Design in which a person reviews or controls AI decisions before they take effect.'],
+    ['Synthetic data', 'Artificially generated data that mimics real datasets; useful for privacy-preserving research with caveats.'],
+    ['Ambient AI scribe', 'Tool that listens to clinical encounters and drafts documentation for clinician review.'],
+    ['AI detector', 'Tool claiming to identify AI-generated text; reliability is limited and false positives are documented.']
+  ];
+  const gl = document.getElementById('glossary');
+  const gs = document.getElementById('glossSearch');
+  function renderGloss() {
+    const q = gs.value.trim().toLowerCase();
+    const items = glossary.filter(([t, d]) => !q || (t + ' ' + d).toLowerCase().includes(q));
+    gl.innerHTML = items.length ? items.map(([t, d]) => `
+      <div class="bg-white rounded-lg border border-slate-200 p-4"><p class="font-semibold text-[#0b3b6f]">${t}</p><p class="text-sm text-slate-600 mt-1">${d}</p></div>`).join('')
+      : '<p class="text-slate-500 text-sm">No matching terms. Try a broader search.</p>';
+  }
+  gs.addEventListener('input', renderGloss);
+  renderGloss();
+
+  // ---------- Skill Pathways (local progress) ----------
+  const pathways = [
+    { id: 'p1', title: 'Foundations: Understanding AI', icon: '🧭', desc: 'Build a grounded mental model of how AI systems work and fail.', items: [
+      'Explain the difference between AI, machine learning, and generative AI',
+      'Describe how a language model produces an answer',
+      'Identify three common failure modes, including hallucination',
+      'Know the approved AI tools available at your institution and their data rules'] },
+    { id: 'p2', title: 'Verification & Critical Use', icon: '🔍', desc: 'Interrogate AI output the way a careful clinician or scholar would.', items: [
+      'Verify a generated citation against its original source',
+      'Check a generated summary against the primary document',
+      'Design a prompt that requests sources and uncertainty',
+      'Apply a verify-contextualize-decide-document routine'] },
+    { id: 'p3', title: 'Teaching with AI Responsibly', icon: '🎓', desc: 'Design learning experiences that build skill and integrity.', items: [
+      'Write an assignment-level AI-use statement',
+      'Redesign one assessment to require process evidence',
+      'Build a classroom activity that critiques AI output',
+      'Review accessibility and equity implications of a tool'] },
+    { id: 'p4', title: 'Health Professions Application', icon: '🩺', desc: 'Prepare learners for clinical AI in nursing and medicine.', items: [
+      'Describe three categories of clinical AI and their risks',
+      'Explain how to evaluate a clinical AI tool for subgroup performance',
+      'Teach alert-fatigue and deskilling as safety issues',
+      'Integrate an AI verification exercise into a clinical course or placement'] },
+    { id: 'p5', title: 'Research & Scholarship', icon: '📑', desc: 'Use AI in research while protecting rigor, privacy, and authorship.', items: [
+      'Document AI use in methods and disclosure statements',
+      'Check journal and funder AI policies before submission',
+      'Protect confidential data and peer-review material from public tools',
+      'Assess reproducibility of an AI-assisted analysis'] },
+    { id: 'p6', title: 'Governance, Ethics & Leadership', icon: '⚖️', desc: 'Contribute informed judgment to institutional decisions about AI.', items: [
+      'Apply a risk framework (for example, NIST AI RMF) to a proposed tool',
+      'Ask the vendor questions on validation, data use, and updates',
+      'Identify who is accountable for an AI-assisted decision',
+      'Participate in a shared governance discussion on AI policy']}
+  ];
+  const KEY = 'ai-horizons-progress-v1';
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { progress = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} };
+  const pw = document.getElementById('pathways');
+  pw.innerHTML = pathways.map(p => `
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex items-start gap-3"><span class="text-3xl" aria-hidden="true">${p.icon}</span>
+        <div class="flex-1"><h3 class="font-bold text-lg text-[#0b3b6f]">${p.title}</h3><p class="text-sm text-slate-600">${p.desc}</p></div></div>
+      <div class="mt-4 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="${p.id}-bar" class="bar h-full bg-[#1d6fb8]" style="width:0%"></div></div>
+      <p id="${p.id}-label" class="text-xs text-slate-500 mt-1"></p>
+      <ul class="mt-4 space-y-2">
+        ${p.items.map((it, i) => `
+          <li><label class="flex gap-3 items-start text-sm cursor-pointer">
+            <input type="checkbox" data-pw="${p.id}" data-idx="${i}" class="mt-1 h-4 w-4 accent-[#0b3b6f]">
+            <span>${it}</span></label></li>`).join('')}
+      </ul>
+    </div>`).join('');
+
+  function refreshProgress() {
+    let totalDone = 0, total = 0;
+    pathways.forEach(p => {
+      const done = (progress[p.id] || []).length;
+      totalDone += done; total += p.items.length;
+      document.getElementById(p.id + '-bar').style.width = (done / p.items.length * 100) + '%';
+      document.getElementById(p.id + '-label').textContent = `${done} of ${p.items.length} complete`;
+    });
+    const pct = total ? Math.round(totalDone / total * 100) : 0;
+    document.getElementById('overallPct').textContent = pct + '%';
+    document.getElementById('overallBar').style.width = pct + '%';
+  }
+  pw.addEventListener('change', e => {
+    const { pw: id, idx } = e.target.dataset;
+    if (!id) return;
+    const set = new Set(progress[id] || []);
+    e.target.checked ? set.add(+idx) : set.delete(+idx);
+    progress[id] = [...set];
+    save(); refreshProgress();
+  });
+  function syncChecks() {
+    document.querySelectorAll('[data-pw]').forEach(cb => {
+      cb.checked = (progress[cb.dataset.pw] || []).includes(+cb.dataset.idx);
+    });
+  }
+  document.getElementById('resetProgress').addEventListener('click', () => {
+    if (!confirm('Reset all pathway progress in this browser?')) return;
+    progress = {}; save(); syncChecks(); refreshProgress();
+  });
+  syncChecks(); refreshProgress();
+
+  // ---------- Reference Library ----------
+  // Each entry: title, authors/org, year, type, area, source URL, note on relevance.
+  const refs = [
+    { t: 'Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models', a: 'World Health Organization', y: 2024, type: 'Guidance', area: ['Health', 'Governance'], url: 'https://www.who.int/publications/i/item/9789240084759', n: 'Core international guidance on risks, transparency, and governance of LMMs in health settings.' },
+    { t: 'Ethics and governance of artificial intelligence for health', a: 'World Health Organization', y: 2021, type: 'Guidance', area: ['Health', 'Governance'], url: 'https://www.who.int/publications/i/item/9789240029200', n: 'Foundational six principles for AI in health, including autonomy, safety, and equity.' },
+    { t: 'Guidance for generative AI in education and research', a: 'UNESCO', y: 2023, type: 'Guidance', area: ['Education', 'Governance'], url: 'https://unesdoc.unesco.org/ark:/48223/pf0000386693', n: 'Global guidance for institutions on governing and using generative AI in teaching and research.' },
+    { t: 'Artificial Intelligence and the Future of Teaching and Learning: Insights and Recommendations', a: 'U.S. Department of Education, Office of Educational Technology', y: 2023, type: 'Guidance', area: ['Education', 'Governance'], url: 'https://www.ed.gov/sites/ed/files/documents/ai-report/ai-report.pdf', n: 'U.S. federal perspective on AI in learning, with recommendations on human-centered design.' },
+    { t: 'Artificial Intelligence Risk Management Framework (AI RMF 1.0)', a: 'National Institute of Standards and Technology (NIST)', y: 2023, type: 'Framework', area: ['Governance', 'Technology'], url: 'https://www.nist.gov/itl/ai-risk-management-framework', n: 'Voluntary U.S. framework for mapping, measuring, and managing AI risk; widely used in institutional review.' },
+    { t: 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (EU AI Act)', a: 'European Union', y: 2024, type: 'Framework', area: ['Governance'], url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', n: 'Risk-based regulation of AI; relevant to international partnerships and vendors serving EU students or sites.' },
+    { t: 'AI-Enabled Medical Devices: list of FDA-authorized devices', a: 'U.S. Food and Drug Administration', y: 2025, type: 'Data', area: ['Health'], url: 'https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices', n: 'Authoritative, regularly updated inventory of AI-enabled devices authorized for U.S. clinical use.' },
+    { t: 'Artificial Intelligence Index Report', a: 'Stanford Institute for Human-Centered AI (HAI)', y: 2025, type: 'Data', area: ['Technology', 'Governance'], url: 'https://hai.stanford.edu/ai-index', n: 'Annual, data-driven overview of AI capability, investment, adoption, and policy. Update yearly.' },
+    { t: 'On the Opportunities and Risks of Foundation Models', a: 'Bommasani, R., et al. (Stanford CRFM)', y: 2021, type: 'Report', area: ['Technology', 'Governance'], url: 'https://arxiv.org/abs/2108.07258', n: 'Comprehensive treatment of foundation models across domains, including health and education.' },
+    { t: 'Attention Is All You Need', a: 'Vaswani, A., et al.', y: 2017, type: 'Peer-reviewed', area: ['Technology'], url: 'https://arxiv.org/abs/1706.03762', n: 'Original transformer paper underpinning modern large language models.' },
+    { t: 'GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models', a: 'Eloundou, T., Manning, S., Mishkin, P., & Rock, D.', y: 2023, type: 'Report', area: ['Governance', 'Technology'], url: 'https://arxiv.org/abs/2303.10130', n: 'Task-level analysis of which occupations are most exposed to LLM capabilities; useful for workforce planning.' },
+    { t: 'Generative AI at Work', a: 'Brynjolfsson, E., Li, D., & Raymond, L.', y: 2023, type: 'Report', area: ['Education', 'Technology'], url: 'https://www.nber.org/papers/w31161', n: 'NBER working paper; field evidence on productivity effects of generative AI, including heterogeneity across workers.' },
+    { t: 'Machine Learning in Medicine', a: 'Rajkomar, A., Dean, J., & Kohane, I.', y: 2019, type: 'Peer-reviewed', area: ['Health'], url: 'https://www.nejm.org/doi/full/10.1056/NEJMra1814259', n: 'Clear clinical-audience introduction to machine learning in medicine, including its limitations.' },
+    { t: 'Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models', a: 'Kung, T. H., et al.', y: 2023, type: 'Peer-reviewed', area: ['Health', 'Education'], url: 'https://doi.org/10.1371/journal.pdig.0000198', n: 'Early evidence on LLM performance on licensing-style questions and implications for medical education.' },
+    { t: 'Large language models encode clinical knowledge', a: 'Singhal, K., et al.', y: 2023, type: 'Peer-reviewed', area: ['Health', 'Technology'], url: 'https://www.nature.com/articles/s41586-023-06291-2', n: 'Introduces medical QA benchmarks and discusses the gap between benchmark and clinical performance.' },
+    { t: 'The Ethical Use of Artificial Intelligence in Nursing Practice', a: 'American Nurses Association (ANA)', y: 2022, type: 'Guidance', area: ['Nursing', 'Governance'], url: 'https://www.nursingworld.org/practice-policy/nursing-excellence/ethics/', n: 'Professional ethics perspective for nurses on AI use; verify current version at source.' },
+    { t: 'Augmented Intelligence in Health Care (AMA policy)', a: 'American Medical Association', y: 2024, type: 'Guidance', area: ['Health', 'Governance'], url: 'https://www.ama-assn.org/practice-management/digital-health/augmented-intelligence-medicine', n: 'Physician-association policy and principles for development, deployment, and use of augmented intelligence.' },
+    { t: 'Coalition for Health AI (CHAI): Blueprint for Trustworthy AI', a: 'Coalition for Health AI', y: 2023, type: 'Framework', area: ['Health', 'Governance'], url: 'https://www.coalitionforhealthai.org/', n: 'Industry-academic-health system framework for assurance, validation, and monitoring of health AI.' },
+    // TODO: add the adopting institution's own AI-use policy / approved-tool list here once the URL is confirmed, e.g.
+    // { t: '...', a: '[Institution name]', y: 2026, type: 'Guidance', area: ['Education', 'Governance'], url: 'https://www.example.edu/...', n: 'Local institutional guidance.' },
+    { t: 'Deep Medicine: How Artificial Intelligence Can Make Healthcare Human Again', a: 'Topol, E.', y: 2019, type: 'Book', area: ['Health', 'Nursing'], url: 'https://www.basicbooks.com/titles/eric-topol/deep-medicine/9781541644632/', n: 'Accessible, evidence-informed argument for how AI could return time to the clinician-patient relationship.' },
+    { t: 'The AI Revolution in Medicine: GPT-4 and Beyond', a: 'Lee, P., Goldberg, C., & Kohane, I.', y: 2023, type: 'Book', area: ['Health', 'Technology'], url: 'https://www.pearson.com/en-us/subject-catalog/p/ai-revolution-in-medicine-the-gpt-4-and-beyond/P200000009510', n: 'Clinician-authored overview of early large-model capabilities and clinical implications.' },
+    { t: 'Artificial Intelligence Resources (higher education policy, security, and governance)', a: 'EDUCAUSE', y: 2024, type: 'Guidance', area: ['Education', 'Governance'], url: 'https://www.educause.edu/focus-areas-and-initiatives/policy-and-security/cybersecurity-initiative/resources/artificial-intelligence', n: 'Living resource page on AI strategy, policy, and governance for higher education IT and academic leaders; verify current version at source.' }
+  ];
+  const libList = document.getElementById('libList');
+  const libSearch = document.getElementById('libSearch');
+  const libType = document.getElementById('libType');
+  const libArea = document.getElementById('libArea');
+  function renderLib() {
+    const q = libSearch.value.trim().toLowerCase();
+    const type = libType.value, area = libArea.value;
+    const items = refs.filter(r =>
+      (!q || (r.t + ' ' + r.a + ' ' + r.n).toLowerCase().includes(q)) &&
+      (!type || r.type === type) &&
+      (!area || r.area.includes(area))
+    ).sort((a, b) => b.y - a.y);
+    document.getElementById('libCount').textContent = `${items.length} resource${items.length === 1 ? '' : 's'} shown`;
+    libList.innerHTML = items.length ? items.map(r => `
+      <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap gap-2 text-xs mb-2">
+          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#0b3b6f] font-semibold">${r.type}</span>
+          ${r.area.map(a => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${a}</span>`).join('')}
+          <span class="px-2 py-0.5 text-slate-500">${r.y}</span>
+        </div>
+        <h3 class="font-bold text-[#0b3b6f]"><a href="${r.url}" target="_blank" rel="noopener" class="hover:underline">${r.t}</a></h3>
+        <p class="text-sm text-slate-600 mt-1">${r.a}</p>
+        <p class="text-sm text-slate-700 mt-2"><span class="font-semibold">Why it's here:</span> ${r.n}</p>
+      </article>`).join('')
+      : '<p class="text-slate-500">No resources match these filters.</p>';
+  }
+  [libSearch, libType, libArea].forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderLib));
+  renderLib();
+
+  // ---------- Init ----------
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "$schema": "./schema.json",
+  "site": {
+    "title": "EDU AI Hub",
+    "subtitle": "A Project by Center For Applied AI"
+  },
+  "artifacts": [
+    {
+      "id": "usu-ai-awareness-hub-2026",
+      "title": "AI Awareness & Understanding Hub",
+      "description": "Foundational AI literacy for United States University faculty and staff — what the technology is, how it is reshaping higher education and healthcare, and how to work with it responsibly.",
+      "type": "page",
+      "url": "chatgpt-USU_AI_Awareness_Hub_2026.html",
+      "source": "ChatGPT",
+      "tags": ["AI Literacy", "Responsible Use", "Higher Ed", "Healthcare"],
+      "added": "2025-12-15"
+    },
+    {
+      "id": "usu-faculty-staff-ai-observatory",
+      "title": "USU Faculty & Staff AI Observatory",
+      "description": "A panoramic 2026 observatory of the AI landscape for faculty and staff — trends, tools, policy signals, and practical guidance for staying current as AI evolves.",
+      "type": "page",
+      "url": "gemini-usu_faculty_staff_ai_observatory.html",
+      "source": "Gemini",
+      "tags": ["Trends", "2026 Outlook", "Tools", "Policy"],
+      "added": "2025-12-15"
+    },
+    {
+      "id": "ai-horizons-staff-hub",
+      "title": "AI Horizons — Higher Education AI Hub",
+      "description": "A higher-education AI hub for faculty and staff with a bias toward nursing and medical education — from prompt craft to academic integrity and classroom practice.",
+      "type": "page",
+      "url": "lma-haiku-edu-ai-hub-staff.html",
+      "source": "Claude (Haiku)",
+      "tags": ["Higher Ed", "Nursing Education", "Teaching", "Prompting"],
+      "added": "2025-12-15"
+    },
+    {
+      "id": "ai-human-first-usu-learning-hub",
+      "title": "AI, Human First — USU Learning Hub",
+      "description": "An open, practical AI awareness and understanding hub for United States University faculty and staff, centered on nursing and health sciences, that puts human judgment first.",
+      "type": "page",
+      "url": "lma-usu-staff-briefer.html",
+      "source": "LMA",
+      "tags": ["Nursing & Health Sciences", "Practical Skills", "Human-Centered"],
+      "added": "2025-12-15"
+    }
+  ]
+}

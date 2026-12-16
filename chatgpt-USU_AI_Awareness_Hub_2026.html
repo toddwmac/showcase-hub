@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="An AI awareness and understanding hub for United States University faculty and staff. Explore the technology, its impact on higher education and health, and responsible ways to work with it.">
+<title>AI Awareness & Understanding Hub | United States University</title>
+<style>
+:root{
+  /* BRAND PLACEHOLDERS: replace these tokens with USU-approved brand colors. */
+  --brand-900:#102a43; --brand-800:#173f5f; --brand-700:#1d5d78;
+  --brand-500:#2f8295; --accent:#e5a33d; --ink:#172b3a; --muted:#5d7180;
+  --paper:#f4f7f9; --surface:#fff; --line:#dce5ea; --soft:#eaf2f5;
+  --good:#2e725e; --warn:#9a651a; --danger:#a44747;
+  --shadow:0 12px 34px rgba(16,42,67,.09); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+a{color:var(--brand-700);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--brand-900)}
+button{cursor:pointer}
+.skip{position:absolute;left:-9999px;top:8px;background:white;padding:10px;z-index:99}.skip:focus{left:8px}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--brand-900);color:#e9f1f5;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brandmark{width:40px;height:40px;border:1px dashed rgba(255,255,255,.65);border-radius:11px;display:grid;place-items:center;font-size:10px;letter-spacing:.06em;color:#dce8ed}
+.brandname{font-size:13px;line-height:1.25;font-weight:750;letter-spacing:.02em}.brandname small{display:block;color:#b6cbd5;font-size:10px;font-weight:500;letter-spacing:.12em;margin-top:4px}
+.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#9eb6c3;margin:24px 10px 8px}
+.nav{display:grid;gap:4px}
+.nav button{border:0;background:transparent;color:#d5e2e8;text-align:left;padding:10px 11px;border-radius:10px;display:flex;gap:11px;align-items:center;font-size:13px;transition:.18s}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.12);color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--accent)}
+.nav .ico{width:19px;text-align:center;opacity:.9;font-size:15px}
+.side-note{margin-top:auto;border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:13px;font-size:11px;color:#bfd0d8;line-height:1.5}
+.side-note strong{color:#fff;display:block;margin-bottom:4px}
+.main{min-width:0}
+.topbar{height:66px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px);position:sticky;top:0;z-index:15}
+.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.searchbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:white;width:min(290px,34vw)}
+.searchbox input{border:0;outline:0;width:100%;min-width:0;font-size:12px;color:var(--ink)}
+.searchbox span{color:var(--muted)}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:7px 10px;color:var(--ink)}
+.content{max-width:1240px;margin:auto;padding:38px clamp(18px,4vw,56px) 70px}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--brand-700);text-transform:uppercase;font-size:10px;letter-spacing:.16em;font-weight:800}
+h1,h2,h3,h4{line-height:1.2;color:var(--brand-900);letter-spacing:-.025em}
+h1{font-size:clamp(34px,5vw,58px);max-width:850px;margin:13px 0 17px}
+h2{font-size:clamp(25px,3vw,34px);margin:8px 0 12px}
+h3{font-size:19px;margin:0 0 8px}
+h4{font-size:15px;margin:0 0 7px}
+p{margin:0 0 13px}
+.lead{font-size:18px;line-height:1.6;color:#405767;max-width:810px}
+.sublead{color:var(--muted);max-width:780px}
+.hero{background:linear-gradient(120deg,#102a43 0%,#174c68 68%,#277b89 100%);border-radius:24px;padding:clamp(25px,4vw,48px);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-90px;top:-160px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.hero .eyebrow{color:#b7d8df}.hero h1{color:#fff;max-width:800px}.hero p{color:#dbe9ee;max-width:760px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px;position:relative;z-index:1}
+.btn{border:1px solid transparent;border-radius:999px;padding:10px 16px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:.18s}
+.btn.primary{background:var(--accent);color:#172b3a}.btn.primary:hover{background:#f1bd68}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:white;background:transparent}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.light{background:var(--soft);color:var(--brand-900)}.btn.light:hover{background:#dcebef}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:35px 0 17px}
+.section-head p{color:var(--muted);max-width:600px;margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 4px 14px rgba(16,42,67,.035)}
+.card p{color:#536978;font-size:13px}.card .tag{display:inline-flex;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--brand-700);background:var(--soft);padding:4px 8px;border-radius:999px;margin-bottom:12px}
+.card-link{display:block;text-decoration:none;color:inherit;height:100%}.card-link:hover h3{color:var(--brand-500)}
+.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.iconbox{width:39px;height:39px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--brand-800);font-size:18px;margin-bottom:14px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
+.stat{border-top:1px solid rgba(255,255,255,.25);padding-top:13px}.stat strong{display:block;color:#fff;font-size:24px;line-height:1.2}.stat span{font-size:11px;color:#c8dce4}
+.callout{border-left:4px solid var(--accent);background:#fff9ef;padding:16px 18px;border-radius:0 12px 12px 0;margin:18px 0;color:#584a35;font-size:13px}
+.callout.blue{border-color:var(--brand-500);background:#edf5f7;color:#345361}
+.callout.red{border-color:#bd7770;background:#fff4f2;color:#70413c}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pillrow{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;color:#526776}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.step{background:white;border:1px solid var(--line);border-radius:13px;padding:14px}.step b{display:block;color:var(--brand-700);font-size:11px;margin-bottom:6px}.step p{font-size:12px;color:var(--muted);margin:0}
+.accordion{border:1px solid var(--line);border-radius:13px;background:#fff;margin:9px 0;overflow:hidden}
+.accordion summary{padding:14px 16px;cursor:pointer;font-weight:700;color:var(--brand-900);list-style:none;display:flex;justify-content:space-between;gap:15px}
+.accordion summary::-webkit-details-marker{display:none}.accordion summary:after{content:"＋";color:var(--brand-500);font-size:18px}.accordion[open] summary:after{content:"−"}
+.accordion .inside{padding:0 16px 16px;color:#536978;font-size:13px}
+.bullet{padding-left:18px;color:#526776;font-size:13px}.bullet li{margin:6px 0}
+.compare{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;background:white;border-radius:12px;overflow:hidden}
+.compare th,.compare td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{background:var(--soft);color:var(--brand-900);font-weight:800}.compare td{color:#536978}
+.reference-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px;color:#526776;font-size:11px}
+.filter.active{background:var(--brand-900);color:#fff;border-color:var(--brand-900)}
+.refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.refcard{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.refcard h3{font-size:15px;margin:0}.refcard p{font-size:12px;color:var(--muted);margin:0}.refmeta{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--brand-700);font-weight:800}
+.refcard a{font-size:12px;font-weight:750;margin-top:auto;padding-top:7px}
+.search-results{display:none;position:absolute;right:clamp(18px,4vw,54px);top:58px;width:min(460px,calc(100vw - 32px));background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:40}
+.search-results.show{display:block}.result{display:block;padding:10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:12px}.result:hover{background:var(--soft)}
+.no-results{padding:14px;color:var(--muted);font-size:12px}
+.progressline{height:5px;background:#e5edf0;border-radius:99px;overflow:hidden;margin:12px 0}.progressline span{display:block;height:100%;width:0;background:var(--brand-500);transition:width .2s}
+.checklist{display:grid;gap:10px}.checkrow{display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid var(--line);padding:12px;border-radius:11px;font-size:12px;color:#526776}.checkrow input{margin-top:3px;accent-color:var(--brand-700)}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}
+.smallcaps{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.notice{font-size:11px;color:var(--muted);margin-top:18px}
+.mobile-overlay{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;left:-285px;width:268px;transition:left .22s;height:100vh}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:rgba(8,25,38,.45);z-index:18}.menu-btn{display:inline-block}.topbar{padding:0 16px}.content{padding:26px 18px 55px}.span-4{grid-column:span 6}.span-8{grid-column:span 12}}
+@media(max-width:620px){.searchbox{width:42vw}.span-4,.span-6,.span-8,.span-12{grid-column:span 12}.two-col{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.refgrid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:8px}.footer{display:block}.footer span{display:block;margin:5px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mobile-overlay" id="overlay"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="brand">
+    <div class="brandmark" aria-label="Logo placeholder">USU<br>LOGO</div>
+    <div class="brandname">UNITED STATES UNIVERSITY<small>AI AWARENESS HUB</small></div>
+  </div>
+  <div class="navlabel">Explore the landscape</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+    <button data-page="why"><span class="ico">◉</span>Why this moment matters</button>
+    <button data-page="foundations"><span class="ico">⌘</span>How AI works</button>
+    <button data-page="highered"><span class="ico">▤</span>Higher education is changing</button>
+    <button data-page="teaching"><span class="ico">✎</span>Teaching & assessment</button>
+    <button data-page="clinical"><span class="ico">＋</span>Nursing & health sciences</button>
+    <button data-page="research"><span class="ico">⌕</span>Research & scholarship</button>
+    <button data-page="work"><span class="ico">↗</span>AI in everyday work</button>
+    <button data-page="responsible"><span class="ico">◇</span>Responsible use & judgment</button>
+  </nav>
+  <div class="navlabel">Keep exploring</div>
+  <nav class="nav">
+    <button data-page="references"><span class="ico">▣</span>Academic reference library</button>
+    <button data-page="fieldguide"><span class="ico">☷</span>Personal field guide</button>
+  </nav>
+  <div class="side-note"><strong>A human-centered starting point</strong>AI is a capability to understand, question, and direct. Professional judgment, care, and accountability remain human responsibilities.</div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div class="crumb">Faculty & Staff / <strong id="crumb">Overview</strong></div>
+  </div>
+  <div class="top-actions">
+    <label class="searchbox"><span>⌕</span><input id="siteSearch" type="search" placeholder="Search the hub…" aria-label="Search the hub"></label>
+  </div>
+  <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+</header>
+
+<main class="content" id="main">
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="eyebrow">United States University · Faculty & Staff · 2026</div>
+    <h1>AI is changing the work of education. Let's understand the change.</h1>
+    <p>Artificial intelligence is becoming part of how people learn, teach, research, practice healthcare, and get work done. This hub is a practical space to build awareness, develop sound judgment, and explore what responsible use can make possible at USU.</p>
+    <div class="hero-actions">
+      <button class="btn primary" data-go="why">Start with the big picture <span>→</span></button>
+      <button class="btn ghost" data-go="references">Explore academic references</button>
+    </div>
+    <div class="statrow">
+      <div class="stat"><strong>88%</strong><span>of organizations surveyed used AI in at least one function in 2025¹</span></div>
+      <div class="stat"><strong>4 in 5</strong><span>university students now use generative AI, according to Stanford's 2026 AI Index²</span></div>
+      <div class="stat"><strong>1,700+</strong><span>AI-enabled medical devices authorized by FDA as of September 2026³</span></div>
+    </div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">A map, not a course</div><h2>Choose the question you have today.</h2></div><p>No sequence, quizzes, badges, or completion pressure. Browse what matters to your role, follow a question, and return when the landscape changes.</p></div>
+  <div class="grid">
+    <div class="span-4 card"><a class="card-link" href="#" data-go="why"><div class="iconbox">◉</div><span class="tag">Context</span><h3>Why is this happening so fast?</h3><p>Understand the acceleration, the economics, and why AI literacy is becoming part of professional readiness.</p></a></div>
+    <div class="span-4 card"><a class="card-link" href="#" data-go="foundations"><div class="iconbox">⌘</div><span class="tag">Technology</span><h3>What is actually happening inside AI?</h3><p>Build a useful mental model of models, training, tokens, prompts, context, retrieval, and agents.</p></a></div>
+    <div class="span-4 card"><a class="card-link" href="#" data-go="highered"><div class="iconbox">▤</div><span class="tag">Institution</span><h3>What changes in higher education?</h3><p>Explore implications for teaching, assessment, student support, academic integrity, and institutional work.</p></a></div>
+    <div class="span-4 card"><a class="card-link" href="#" data-go="teaching"><div class="iconbox">✎</div><span class="tag">Faculty practice</span><h3>How do I adapt my teaching?</h3><p>Reconsider assignments, feedback, assessment design, and the capabilities students need to demonstrate.</p></a></div>
+    <div class="span-4 card"><a class="card-link" href="#" data-go="clinical"><div class="iconbox">＋</div><span class="tag">Health sciences</span><h3>What does this mean for nursing?</h3><p>Connect AI literacy to clinical judgment, informatics, patient safety, simulation, and the future care team.</p></a></div>
+    <div class="span-4 card"><a class="card-link" href="#" data-go="responsible"><div class="iconbox">◇</div><span class="tag">Judgment</span><h3>How do I use AI responsibly?</h3><p>Apply practical guardrails for privacy, accuracy, bias, disclosure, accountability, and human oversight.</p></a></div>
+  </div>
+  <div class="callout blue"><strong>USU's stated direction:</strong> its published AI position statement frames AI as a means to support student success, academic quality, workforce readiness, and institutional effectiveness, while preserving human judgment, trust, and the relationships central to education. This hub is designed to help faculty and staff translate that position into informed practice. <a href="https://www.usuniversity.edu/about/usu-position-statement-on-artificial-intelligence" target="_blank" rel="noopener">Read the USU position statement</a>.</div>
+  <p class="notice">Snapshot: December 15, 2026. AI capabilities, product features, policy, and evidence change quickly. Treat this as a curated orientation, not a live inventory or a substitute for current USU policy.</p>
+</section>
+
+<section class="page" id="page-why">
+  <div class="eyebrow">01 · The moment</div><h1>Why this moment matters</h1>
+  <p class="lead">AI is not one new application. It is a general-purpose capability spreading across software, devices, workflows, and professional practice. The shift is consequential because capability is improving while access is getting easier and cheaper.</p>
+  <div class="grid" style="margin-top:24px">
+    <div class="span-4 card"><span class="tag">Speed</span><h3>Progress compounds</h3><p>New models, tools, and interfaces arrive rapidly. The frontier is moving faster than most institutional policy cycles and traditional professional development calendars.</p></div>
+    <div class="span-4 card"><span class="tag">Reach</span><h3>AI is becoming ambient</h3><p>AI is being embedded into search, office software, learning platforms, clinical systems, analytics, coding, and customer support. People may use AI without opening a standalone chatbot.</p></div>
+    <div class="span-4 card"><span class="tag">Economics</span><h3>Capability is democratizing</h3><p>Smaller models and lower inference costs make advanced capabilities accessible to more organizations, educators, students, and developers.</p></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">A few signals</div><h2>What the evidence is telling us</h2></div></div>
+  <div class="two-col">
+    <div class="card"><h3>Adoption is moving quickly</h3><p>Stanford's 2026 AI Index reports that generative AI reached roughly 53% population-level adoption within three years, and organizational AI adoption reached 88% in its 2025 survey. It also reports that four in five university students use generative AI. These are broad indicators, not USU-specific measures.</p><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Explore the 2026 AI Index →</a></div>
+    <div class="card"><h3>The cost curve is shifting</h3><p>Stanford's 2025 AI Index documented a more than 280-fold fall in the cost of querying a model at a GPT-3.5-equivalent benchmark level between late 2022 and October 2024. Falling costs make experimentation and integration more accessible.</p><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development" target="_blank" rel="noopener">Read the technical trends →</a></div>
+    <div class="card"><h3>Healthcare already uses AI</h3><p>AI is present in imaging, signal analysis, risk prediction, workflow support, documentation, and decision support. FDA's public list is a useful window into authorized AI-enabled medical devices, but it explicitly is not comprehensive.</p><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">Explore FDA's device list →</a></div>
+    <div class="card"><h3>Higher education is adapting unevenly</h3><p>EDUCAUSE's 2025 AI Landscape Study examines institutional strategy, policies, use cases, workforce experience, and the digital divide. It is a strong institutional-level companion to individual experimentation.</p><a href="https://library.educause.edu/resources/2025/2/2025-educause-ai-landscape-study" target="_blank" rel="noopener">Explore the EDUCAUSE study →</a></div>
+  </div>
+  <div class="callout"><strong>The practical implication:</strong> faculty and staff do not need to become machine-learning engineers. They do need enough fluency to recognize AI in their environment, assess when it is useful, challenge its outputs, protect people and information, and help students prepare for AI-enabled professions.</div>
+  <h2 style="margin-top:32px">The cost of waiting is not just missed productivity.</h2>
+  <p class="sublead">If educators do not help shape AI use, students will still encounter it. They may learn habits from consumer tools, social media, employers, or peers instead of developing disciplined professional judgment. The institution risks teaching yesterday's workflows while graduates enter workplaces reorganized around AI.</p>
+</section>
+
+<section class="page" id="page-foundations">
+  <div class="eyebrow">02 · The technology</div><h1>How AI works, in useful terms</h1>
+  <p class="lead">You can use AI thoughtfully without knowing every mathematical detail. A good working model is enough to ask better questions, understand failure modes, and know when a human expert must take over.</p>
+  <div class="card" style="margin-top:22px">
+    <h3>A simplified picture of modern generative AI</h3>
+    <div class="steps">
+      <div class="step"><b>01 · LEARN</b><p>A model is trained on large collections of examples and adjusts internal parameters to capture patterns.</p></div>
+      <div class="step"><b>02 · REPRESENT</b><p>Text, images, audio, and other inputs are converted into numerical representations the model can process.</p></div>
+      <div class="step"><b>03 · GENERATE</b><p>Given a prompt and context, a language model predicts likely next tokens, building a response step by step.</p></div>
+      <div class="step"><b>04 · USE TOOLS</b><p>Some systems can retrieve sources, call software, analyze files, or take bounded actions with permission.</p></div>
+    </div>
+    <p class="notice">This is a conceptual model, not a complete account of every architecture or training stage.</p>
+  </div>
+  <div class="two-col" style="margin-top:16px">
+    <div>
+      <h3>Key terms without the jargon fog</h3>
+      <details class="accordion"><summary>Machine learning</summary><div class="inside">A family of methods in which systems learn patterns from data to make predictions, classifications, recommendations, or generate outputs.</div></details>
+      <details class="accordion"><summary>Neural networks and deep learning</summary><div class="inside">Computational systems made of connected mathematical operations whose parameters are adjusted during training. Deep learning uses networks with many layers to learn complex representations.</div></details>
+      <details class="accordion"><summary>Large language model (LLM)</summary><div class="inside">A model trained to process and generate language. It can summarize, explain, draft, translate, reason through some tasks, and interact with tools, but it does not guarantee truth or understanding in the human sense.</div></details>
+      <details class="accordion"><summary>Tokens and context window</summary><div class="inside">Tokens are pieces of text or other data the model processes. The context window is the amount of information it can consider at one time. Long context does not guarantee that every detail will be used correctly.</div></details>
+      <details class="accordion"><summary>Multimodal AI</summary><div class="inside">Models that work across more than one type of input or output, such as text, images, audio, video, and structured data. This matters for medical images, recorded conversations, simulations, and visual learning materials.</div></details>
+      <details class="accordion"><summary>Retrieval-augmented generation (RAG)</summary><div class="inside">A system retrieves relevant information from a selected source collection and supplies it to a generative model. This can ground answers in approved materials, but retrieval quality, source currency, and citation verification still matter.</div></details>
+      <details class="accordion"><summary>AI agents</summary><div class="inside">Systems that can plan and execute multi-step tasks using tools. They may search, write, analyze, and interact with software. Their autonomy creates new value and new risks, so scope, permissions, monitoring, and human approval matter.</div></details>
+    </div>
+    <div>
+      <h3>Different AI families do different jobs</h3>
+      <div class="card" style="margin-bottom:10px"><span class="tag">Predictive AI</span><h4>What is likely to happen?</h4><p>Forecasts, risk scores, triage support, fraud detection, and early-warning signals.</p></div>
+      <div class="card" style="margin-bottom:10px"><span class="tag">Generative AI</span><h4>What can be created or transformed?</h4><p>Text, explanations, lesson plans, code, images, audio, synthetic cases, and drafts.</p></div>
+      <div class="card" style="margin-bottom:10px"><span class="tag">Perception AI</span><h4>What is in this signal?</h4><p>Image recognition, speech-to-text, medical imaging support, and pattern detection in sensor data.</p></div>
+      <div class="card"><span class="tag">Agentic systems</span><h4>What steps can be carried out?</h4><p>Coordinated tasks across tools and systems, from research workflows to administrative processes.</p></div>
+    </div>
+  </div>
+  <h2 style="margin-top:30px">The essential mental model: fluent is not the same as correct.</h2>
+  <div class="grid">
+    <div class="span-6 card"><h3>Why AI can be impressive</h3><p>It detects statistical patterns at scale, combines information quickly, adapts outputs to context, and can make complex interfaces feel conversational.</p></div>
+    <div class="span-6 card"><h3>Why AI can still fail</h3><p>It may fabricate sources, miss context, reproduce bias, misread a prompt, use outdated information, or express uncertainty with unwarranted confidence.</p></div>
+  </div>
+  <div class="callout red"><strong>Never outsource verification.</strong> A plausible answer is not evidence. Check important claims against authoritative sources, original research, current policy, and domain expertise.</div>
+</section>
+
+<section class="page" id="page-highered">
+  <div class="eyebrow">03 · The institution</div><h1>Higher education is changing</h1>
+  <p class="lead">AI is challenging inherited assumptions about what students can produce, how learning is demonstrated, how faculty spend time, and what graduates need to know. The opportunity is to redesign around deeper learning and stronger human contribution.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="span-6 card"><span class="tag">Learning experience</span><h3>More responsive support</h3><p>AI can explain concepts in multiple ways, generate practice questions, provide formative feedback, support language access, and help students prepare for faculty conversations. It should complement, not replace, meaningful human support.</p></div>
+    <div class="span-6 card"><span class="tag">Assessment</span><h3>Evidence of learning must evolve</h3><p>When a polished essay or discussion post can be generated quickly, educators need more ways to observe reasoning, application, reflection, performance, and transfer into authentic contexts.</p></div>
+    <div class="span-6 card"><span class="tag">Faculty work</span><h3>More time for high-value teaching</h3><p>AI can assist with first drafts, rubrics, examples, feedback organization, course mapping, and routine communication. Faculty expertise remains necessary to set standards and validate the result.</p></div>
+    <div class="span-6 card"><span class="tag">Institutional operations</span><h3>Services can become more connected</h3><p>AI may support advising, student services, knowledge search, accessibility, scheduling, compliance workflows, and analytics. High-impact decisions require safeguards and accountable human review.</p></div>
+  </div>
+  <h2 style="margin-top:32px">A shift in the educational contract</h2>
+  <table class="compare">
+    <thead><tr><th>From inherited assumptions</th><th>Toward stronger practice</th></tr></thead>
+    <tbody>
+      <tr><td>Students primarily demonstrate learning by producing a finished artifact.</td><td>Students demonstrate how they reason, verify, apply, revise, and defend work, including when AI is involved.</td></tr>
+      <tr><td>AI use is treated as a binary question of allowed or forbidden.</td><td>Expectations are explicit and task-specific: what is permitted, what must be disclosed, and what capability must remain the student's own.</td></tr>
+      <tr><td>Digital fluency means operating common software.</td><td>AI literacy includes evaluating outputs, data, limitations, provenance, bias, privacy, and automation.</td></tr>
+      <tr><td>Technology is an add-on to existing workflows.</td><td>Teams redesign workflows around better outcomes, with people accountable for consequential decisions.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout blue"><strong>USU alignment:</strong> the university's AI position statement explicitly supports AI literacy for students, faculty, staff, and leaders, and calls for faculty authority over course-level expectations consistent with academic policy, program outcomes, accreditation expectations, and learning goals. Use the statement as the institutional anchor, then confirm current operational policies with the appropriate USU office.</div>
+  <h2 style="margin-top:30px">What changes for an online, student-centered university?</h2>
+  <ul class="bullet">
+    <li><strong>Presence and connection:</strong> use AI to improve response time and access while preserving authentic faculty-student relationships.</li>
+    <li><strong>Personalization:</strong> create more ways for students to practice and get explanations, without allowing automated systems to make consequential judgments alone.</li>
+    <li><strong>Consistency:</strong> support clear, repeatable communication and course quality while keeping room for professional discretion.</li>
+    <li><strong>Workforce relevance:</strong> prepare graduates to work alongside AI, question it, communicate about it, and recognize when not to use it.</li>
+  </ul>
+</section>
+
+<section class="page" id="page-teaching">
+  <div class="eyebrow">04 · Faculty practice</div><h1>Teaching and assessment in the AI era</h1>
+  <p class="lead">The central question is not simply whether students used AI. It is whether the learning design makes the intended knowledge, skill, and professional judgment visible.</p>
+  <div class="section-head"><div><div class="eyebrow">A design lens</div><h2>Start with the learning outcome.</h2></div><p>Choose an assessment based on what students must know and be able to do, then decide what role AI may play.</p></div>
+  <div class="two-col">
+    <div class="card"><span class="tag">If the outcome is knowledge</span><h3>Check understanding directly</h3><p>Use short explanations, oral follow-ups, retrieval practice, concept maps, or low-stakes quizzes. AI can help generate varied practice, but students should be able to explain core ideas independently.</p></div>
+    <div class="card"><span class="tag">If the outcome is clinical reasoning</span><h3>Make the reasoning observable</h3><p>Use case progression, prioritization, handoff rationale, simulation debriefs, and explain-your-decision prompts. Ask students to identify what evidence changed their judgment.</p></div>
+    <div class="card"><span class="tag">If the outcome is communication</span><h3>Assess audience and judgment</h3><p>Allow AI-supported drafting where appropriate, then assess accuracy, empathy, clarity, ethical judgment, adaptation, and the student's ability to explain revisions.</p></div>
+    <div class="card"><span class="tag">If the outcome is research</span><h3>Assess method and provenance</h3><p>Require traceable sources, reproducible methods, search logs where appropriate, limitations, and the ability to defend interpretations.</p></div>
+  </div>
+  <h2 style="margin-top:32px">Four practical assessment patterns</h2>
+  <details class="accordion"><summary>1. AI-transparent assignment</summary><div class="inside">Students may use specified AI tools and must briefly document the tool, purpose, and meaningful contribution. Grade the quality of the student's decisions, source verification, revisions, and reflection, not just surface polish.</div></details>
+  <details class="accordion"><summary>2. Process plus product</summary><div class="inside">Collect an initial plan, selected evidence, draft checkpoints, feedback response, and final work. This makes thinking and development visible without assuming that every use of AI is misconduct.</div></details>
+  <details class="accordion"><summary>3. Authentic performance</summary><div class="inside">Use a simulation, demonstration, oral defense, live problem-solving session, patient education explanation, or scenario-based response where students apply knowledge in context.</div></details>
+  <details class="accordion"><summary>4. Critique the AI output</summary><div class="inside">Provide a flawed AI-generated explanation, care plan draft, literature summary, or patient communication. Ask students to identify errors, missing context, bias, unsupported claims, and necessary corrections.</div></details>
+  <div class="callout"><strong>Academic integrity principle:</strong> make expectations visible before the work begins. Specify permitted uses, prohibited uses, disclosure expectations, and what students must be able to demonstrate without AI. Apply existing USU academic policies and seek guidance where policy interpretation is unclear.</div>
+  <h2 style="margin-top:30px">A simple assignment redesign example</h2>
+  <table class="compare">
+    <thead><tr><th>Traditional prompt</th><th>AI-aware redesign</th></tr></thead>
+    <tbody><tr><td>Write a 1,500-word paper explaining a chronic condition.</td><td>Develop a patient-facing explanation for a defined audience. Students submit the source trail, a draft, a critique of one AI-generated explanation, revisions, and a short rationale defending clinical accuracy and health-literacy choices.</td></tr></tbody>
+  </table>
+  <p class="sublead">The redesign does not ban AI. It makes the student's professional reasoning, evidence use, and communication decisions more visible.</p>
+</section>
+
+<section class="page" id="page-clinical">
+  <div class="eyebrow">05 · Nursing & health sciences</div><h1>AI is becoming part of the care environment</h1>
+  <p class="lead">Nursing and health-sciences graduates will enter environments where AI may influence what clinicians see, what they prioritize, how care is documented, and how patients understand their health. They need informed skepticism as well as practical fluency.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="span-4 card"><div class="iconbox">⌁</div><span class="tag">Clinical signals</span><h3>Detect and predict</h3><p>Models can analyze imaging, waveforms, vital signs, and longitudinal data to flag patterns or estimate risk. Performance depends on the population, data quality, setting, and intended use.</p></div>
+    <div class="span-4 card"><div class="iconbox">▤</div><span class="tag">Clinical workflow</span><h3>Document and coordinate</h3><p>Ambient documentation, summarization, coding support, and workflow automation may reduce clerical burden. Clinicians still need to review accuracy, completeness, and appropriateness.</p></div>
+    <div class="span-4 card"><div class="iconbox">◎</div><span class="tag">Decision support</span><h3>Inform, not decide</h3><p>AI may surface risks, options, or evidence. It does not know the whole patient, replace therapeutic relationships, or assume professional accountability.</p></div>
+    <div class="span-4 card"><div class="iconbox">▧</div><span class="tag">Education</span><h3>Practice and simulation</h3><p>AI can generate cases, vary patient scenarios, support debriefing, and offer practice explanations. Faculty must validate clinical realism and prevent fabricated or unsafe teaching content.</p></div>
+    <div class="span-4 card"><div class="iconbox">⌕</div><span class="tag">Patient engagement</span><h3>Explain and translate</h3><p>Conversational tools can help explain health information and support access. They can also misunderstand symptoms, miss red flags, or give overconfident advice.</p></div>
+    <div class="span-4 card"><div class="iconbox">✚</div><span class="tag">Population health</span><h3>Find patterns at scale</h3><p>AI can help identify trends and allocate attention, but biased or incomplete data can produce inequitable predictions and interventions.</p></div>
+  </div>
+  <h2 style="margin-top:32px">What nursing faculty should help students practice</h2>
+  <div class="checklist">
+    <label class="checkrow"><input type="checkbox"> <span><strong>Recognize AI in the workflow.</strong> Identify where algorithms or generative tools influence clinical information, documentation, prioritization, and patient-facing communication.</span></label>
+    <label class="checkrow"><input type="checkbox"> <span><strong>Interrogate the output.</strong> Ask what data and population support the output, what the system is designed to do, what its limitations are, and whether the result fits the patient in front of them.</span></label>
+    <label class="checkrow"><input type="checkbox"> <span><strong>Preserve clinical judgment.</strong> Treat AI as one input among many. Escalate disagreement, uncertainty, or safety concerns through appropriate clinical channels.</span></label>
+    <label class="checkrow"><input type="checkbox"> <span><strong>Protect patient information.</strong> Never place identifiable patient data or confidential clinical material into unapproved tools. Follow institutional, clinical-site, and applicable privacy requirements.</span></label>
+    <label class="checkrow"><input type="checkbox"> <span><strong>Explain AI to patients.</strong> Communicate what a tool does, what it does not do, and how a human clinician remains involved.</span></label>
+    <label class="checkrow"><input type="checkbox"> <span><strong>Notice equity and access.</strong> Consider who is represented in training data, who may be misclassified, whose language or context is missing, and who benefits or bears risk.</span></label>
+  </div>
+  <div class="callout blue"><strong>Curriculum connection:</strong> the 2026 edition of the AACN Essentials identifies Domain 8 as Informatics and Healthcare Technologies. Its descriptor emphasizes technology and informatics processes used to gather data, form information, support decisions, and improve safe, high-quality care. AI literacy belongs within this broader informatics conversation, not as a disconnected gadget topic.</div>
+  <div class="two-col">
+    <div class="card"><h3>Use these professional anchors</h3><ul class="bullet"><li>AACN Essentials, especially Domain 8.</li><li>American Nurses Association's ethical guidance on AI in nursing practice.</li><li>National Academy of Medicine's AI Code of Conduct for Health and Medicine.</li><li>WHO guidance on ethics and governance of multimodal models in health.</li></ul></div>
+    <div class="card"><h3>Keep the boundary clear</h3><p>Educational examples in this hub are not clinical protocols or medical advice. Real clinical AI use must follow the relevant employer, clinical-site, device, regulatory, and professional requirements.</p><a href="https://www.aacnnursing.org/our-initiatives/education-practice/ai-in-nursing-education" target="_blank" rel="noopener">AACN AI in Nursing Education →</a></div>
+  </div>
+</section>
+
+<section class="page" id="page-research">
+  <div class="eyebrow">06 · Scholarship</div><h1>Research and scholarship: new leverage, new obligations</h1>
+  <p class="lead">AI can accelerate parts of the research lifecycle, but it can also create plausible errors at scale. The scholarly standard remains unchanged: transparent methods, traceable evidence, reproducibility, and accountable authorship.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="span-6 card"><h3>Literature discovery</h3><p>Use AI to brainstorm search terms, map concepts, summarize papers for orientation, and identify possible gaps. Verify every citation, quote, result, and interpretation against the original source.</p></div>
+    <div class="span-6 card"><h3>Data and analysis</h3><p>AI can help explain methods, write or debug code, inspect data, and draft analysis plans. Researchers must independently validate code, assumptions, transformations, and statistical conclusions.</p></div>
+    <div class="span-6 card"><h3>Writing and communication</h3><p>AI can assist with outlining, editing, translation, plain-language summaries, and grant drafts. Follow journal, funder, IRB, and institutional disclosure requirements.</p></div>
+    <div class="span-6 card"><h3>Research design and ideation</h3><p>AI can generate hypotheses, survey items, simulated cases, or alternative framings. Human researchers must assess novelty, validity, ethics, feasibility, and the provenance of claims.</p></div>
+  </div>
+  <h2 style="margin-top:32px">A minimum research integrity checklist</h2>
+  <ul class="bullet">
+    <li>Verify sources in the original publication or authoritative database. Do not cite a reference just because a model supplied it.</li>
+    <li>Disclose AI assistance when required by the journal, funder, IRB, or university policy. Requirements vary and continue to evolve.</li>
+    <li>Do not upload identifiable, confidential, proprietary, unpublished, or restricted research data to unapproved systems.</li>
+    <li>Keep human responsibility for study design, analysis, interpretation, and conclusions.</li>
+    <li>Document material AI use sufficiently to support transparency and reproducibility.</li>
+    <li>Evaluate whether AI use introduces bias, data leakage, privacy concerns, or inequitable effects.</li>
+  </ul>
+  <div class="callout"><strong>Important distinction:</strong> AI may be used as a research instrument, a writing assistant, a coding assistant, or the object of study itself. Each use has different methodological and ethical implications. The correct disclosure and review pathway depends on the project.</div>
+</section>
+
+<section class="page" id="page-work">
+  <div class="eyebrow">07 · Everyday practice</div><h1>AI in everyday faculty and staff work</h1>
+  <p class="lead">The most useful first experiments are usually small, reversible, low-risk, and easy to evaluate. Start with work that consumes time but does not require an AI system to make a consequential decision.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="span-4 card"><span class="tag">Faculty</span><h3>Prepare and improve</h3><p>Draft learning objectives, generate alternative explanations, create practice questions, adapt reading levels, organize feedback themes, and critique a rubric.</p></div>
+    <div class="span-4 card"><span class="tag">Advising & student support</span><h3>Clarify and respond</h3><p>Draft plain-language explanations, create response templates, summarize approved policy documents, and prepare for complex student conversations.</p></div>
+    <div class="span-4 card"><span class="tag">Operations</span><h3>Reduce friction</h3><p>Summarize non-confidential meeting notes, draft standard operating procedures, map workflows, classify public information, and create first-pass communications.</p></div>
+  </div>
+  <h2 style="margin-top:32px">A prompt pattern that improves the work</h2>
+  <div class="card">
+    <div class="smallcaps">The CLEAR pattern</div>
+    <div class="steps">
+      <div class="step"><b>C · CONTEXT</b><p>What is the situation and audience?</p></div>
+      <div class="step"><b>L · LIMITS</b><p>What must it not do or assume?</p></div>
+      <div class="step"><b>E · EXPECTATION</b><p>What output and quality standard do you need?</p></div>
+      <div class="step"><b>A/R · ASSESS & REFINE</b><p>Check the result, then improve it with evidence and feedback.</p></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">Example: "I teach graduate nursing students. Create three short case-based practice questions about [topic]. Align each to [learning outcome]. Include the rationale, common misconception, and a note about what requires faculty verification. Do not invent clinical guidelines or citations. Use the supplied course material only."</p>
+  </div>
+  <h2 style="margin-top:30px">A safe first experiment</h2>
+  <ol class="bullet">
+    <li>Choose a repetitive task that uses public or non-sensitive information.</li>
+    <li>Define what a good result looks like before using AI.</li>
+    <li>Ask the tool to produce a draft or structured first pass.</li>
+    <li>Check factual accuracy, tone, completeness, accessibility, and possible bias.</li>
+    <li>Record what saved time, what needed correction, and whether quality improved.</li>
+    <li>Do not scale the workflow until privacy, security, policy, and ownership questions are resolved.</li>
+  </ol>
+  <div class="callout red"><strong>Data boundary:</strong> do not enter student education records, protected health information, employee records, credentials, confidential business information, or unpublished research into a public AI service unless the specific tool and use have been approved through the appropriate USU process.</div>
+</section>
+
+<section class="page" id="page-responsible">
+  <div class="eyebrow">08 · Trust and judgment</div><h1>Responsible use is a professional skill</h1>
+  <p class="lead">AI literacy is not enthusiasm for tools. It is the ability to understand the system, judge its fit, challenge its output, protect people, and remain accountable for decisions.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="span-6 card"><h3>Accuracy and evidence</h3><p>AI can invent facts, citations, policies, and clinical details. Verify high-stakes information at the source and make uncertainty visible.</p></div>
+    <div class="span-6 card"><h3>Privacy and security</h3><p>Data submitted to a tool may be stored, reviewed, or processed under vendor terms. Use only approved tools and approved data classes.</p></div>
+    <div class="span-6 card"><h3>Bias and fairness</h3><p>Data and design choices can disadvantage populations. Ask who was represented, who was excluded, and whether performance differs across groups.</p></div>
+    <div class="span-6 card"><h3>Human accountability</h3><p>People remain responsible for teaching, assessment, clinical practice, student support, and institutional decisions. AI assistance does not transfer accountability.</p></div>
+    <div class="span-6 card"><h3>Transparency and disclosure</h3><p>Be clear when AI materially contributes to work where disclosure is expected. Preserve the ability to explain how an output was created and checked.</p></div>
+    <div class="span-6 card"><h3>Accessibility and inclusion</h3><p>AI may improve access through translation, alternative formats, and personalization. It may also create barriers through inaccessible interfaces or uneven performance.</p></div>
+  </div>
+  <h2 style="margin-top:32px">A quick decision test before using AI</h2>
+  <div class="checklist">
+    <label class="checkrow"><input type="checkbox"><span><strong>Purpose:</strong> Is the task appropriate for AI, and is there a clear benefit?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Permission:</strong> Does USU policy, the relevant clinical/research setting, and the tool's approved use permit this?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Data:</strong> Am I sharing only information that is approved for this tool?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Evidence:</strong> Can I independently verify important facts and sources?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Fairness:</strong> Could this output disadvantage a person or group, or obscure an important context?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Human review:</strong> Is a qualified person reviewing the result before it affects a student, patient, employee, or other individual?</span></label>
+    <label class="checkrow"><input type="checkbox"><span><strong>Accountability:</strong> Can I explain and stand behind the final decision or work product?</span></label>
+  </div>
+  <div class="callout blue"><strong>USU's published guardrails:</strong> the university states that AI should not be the sole basis for decisions materially affecting academic standing, progression, financial status, enrollment, access to services, accommodations, or student conduct. It also emphasizes human review, escalation, privacy, security, fairness, and purposeful, measurable adoption. Always consult the current official statement and applicable policies.</div>
+  <h2 style="margin-top:30px">The human-in-the-loop principle</h2>
+  <p class="sublead">For low-risk drafting, review may be lightweight. For consequential academic, clinical, employment, financial, or student-support decisions, review must be meaningful, competent, documented where appropriate, and supported by a real ability to override or escalate.</p>
+</section>
+
+<section class="page" id="page-references">
+  <div class="eyebrow">09 · Curated scholarship</div><h1>Academic reference library</h1>
+  <p class="lead">A deliberately selective collection of primary institutional guidance, professional standards, peer-reviewed or academy-level work, and research observatories. Start with the sources closest to your question, then follow their bibliographies.</p>
+  <div class="reference-toolbar" id="refFilters">
+    <button class="filter active" data-filter="all">All references</button>
+    <button class="filter" data-filter="higher-ed">Higher education</button>
+    <button class="filter" data-filter="nursing">Nursing & health</button>
+    <button class="filter" data-filter="governance">Governance & ethics</button>
+    <button class="filter" data-filter="research">Research & evidence</button>
+    <button class="filter" data-filter="usu">USU</button>
+  </div>
+  <div class="refgrid" id="refGrid">
+    <article class="refcard" data-cat="usu governance"><div class="refmeta">Institutional primary source · USU</div><h3>USU Position Statement on Artificial Intelligence</h3><p>USU's own commitments on student success, human judgment, academic integrity, faculty and staff empowerment, privacy, fairness, governance, and AI literacy. The best starting point for interpreting this hub in the university context.</p><a href="https://www.usuniversity.edu/about/usu-position-statement-on-artificial-intelligence" target="_blank" rel="noopener">Read the USU statement ↗</a></article>
+    <article class="refcard" data-cat="nursing"><div class="refmeta">Professional education framework · AACN · 2026</div><h3>The Essentials: Core Competencies for Professional Nursing Education</h3><p>The 2026 edition's Domain 8, Informatics and Healthcare Technologies, provides a durable competency frame for understanding AI in technology-rich care environments.</p><a href="https://www.aacnnursing.org/essentials" target="_blank" rel="noopener">Explore AACN Essentials ↗</a></article>
+    <article class="refcard" data-cat="nursing"><div class="refmeta">Professional resource hub · AACN</div><h3>AI in Nursing Education</h3><p>AACN's evolving collection of seminars, faculty perspectives, curriculum resources, and discussion of AI in the classroom, nursing research, and clinical practice.</p><a href="https://www.aacnnursing.org/our-initiatives/education-practice/ai-in-nursing-education" target="_blank" rel="noopener">Explore AACN resources ↗</a></article>
+    <article class="refcard" data-cat="nursing governance"><div class="refmeta">Professional position statement · ANA</div><h3>The Ethical Use of Artificial Intelligence in Nursing Practice</h3><p>Ethical guidance emphasizing that AI should support nursing practice without compromising human relationships, professional judgment, caring, and patient safety.</p><a href="https://www.nursingworld.org/practice-policy/AI/" target="_blank" rel="noopener">Read ANA AI resources ↗</a></article>
+    <article class="refcard" data-cat="nursing governance"><div class="refmeta">National academy publication · 2025</div><h3>An Artificial Intelligence Code of Conduct for Health and Medicine</h3><p>National Academy of Medicine framework for responsible, equitable, human-centered AI across health, healthcare, and biomedical science. Particularly valuable for institutional governance and clinical leadership.</p><a href="https://www.ncbi.nlm.nih.gov/books/NBK616173/" target="_blank" rel="noopener">Read free NCBI Bookshelf edition ↗</a></article>
+    <article class="refcard" data-cat="nursing governance"><div class="refmeta">International health guidance · WHO</div><h3>Ethics and Governance of AI for Health: Large Multi-Modal Models</h3><p>WHO guidance on the opportunities and risks of multimodal generative models in healthcare, research, public health, and drug development.</p><a href="https://www.who.int/publications/i/item/9789240084759" target="_blank" rel="noopener">Read WHO guidance ↗</a></article>
+    <article class="refcard" data-cat="higher-ed"><div class="refmeta">Sector research · EDUCAUSE · 2025</div><h3>2025 EDUCAUSE AI Landscape Study</h3><p>Institutional perspectives on AI strategy, leadership, policy, use cases, workforce experiences, and the digital divide in higher education.</p><a href="https://library.educause.edu/resources/2025/2/2025-educause-ai-landscape-study" target="_blank" rel="noopener">Explore the study ↗</a></article>
+    <article class="refcard" data-cat="higher-ed"><div class="refmeta">Competency framework · UNESCO · 2024</div><h3>AI Competency Framework for Teachers</h3><p>Defines teacher competencies across human-centered mindset, ethics, AI foundations and applications, AI pedagogy, and AI for professional learning.</p><a href="https://www.unesco.org/en/articles/ai-competency-framework-teachers" target="_blank" rel="noopener">Read UNESCO framework ↗</a></article>
+    <article class="refcard" data-cat="research higher-ed"><div class="refmeta">Research observatory · Stanford HAI · 2026</div><h3>AI Index Report 2026</h3><p>Data-driven annual overview of AI technical progress, investment, adoption, education, public opinion, policy, and societal impact. Useful for understanding the pace and breadth of change.</p><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Explore the 2026 report ↗</a></article>
+    <article class="refcard" data-cat="governance research"><div class="refmeta">Standards and risk management · NIST</div><h3>AI Risk Management Framework</h3><p>A cross-sector framework for managing risks across AI design, development, deployment, and use. The Generative AI Profile adds risks specific to generative systems.</p><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">Explore NIST AI RMF ↗</a></article>
+    <article class="refcard" data-cat="nursing research"><div class="refmeta">Regulatory resource · U.S. FDA</div><h3>Artificial Intelligence-Enabled Medical Devices</h3><p>FDA's public list of AI-enabled devices authorized for marketing in the United States, with links to relevant regulatory records. FDA notes that the list is not comprehensive.</p><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">Search the FDA list ↗</a></article>
+    <article class="refcard" data-cat="research governance"><div class="refmeta">Medical publishing standards · ICMJE · January 2026</div><h3>Recommendations: Use of Artificial Intelligence in Publishing</h3><p>Current recommendations for authors, reviewers, editors, and publishers. Addresses disclosure, human responsibility, confidentiality, accuracy, and why AI tools cannot be listed as authors.</p><a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/" target="_blank" rel="noopener">Read ICMJE recommendations ↗</a></article>
+  </div>
+  <p class="notice">Curation standard: prioritize original frameworks and professional bodies, government and intergovernmental guidance, national academies, and established research observatories. This is an orientation bibliography, not a systematic review. Before citing a source in scholarly work, check its publication details, version, date, and original text.</p>
+</section>
+
+<section class="page" id="page-fieldguide">
+  <div class="eyebrow">10 · Your next conversation</div><h1>Build your personal AI field guide</h1>
+  <p class="lead">A lightweight reflection tool, not a test. Use it to identify where to focus your attention and to make one practical commitment you can revisit.</p>
+  <div class="two-col" style="margin-top:22px">
+    <div class="card">
+      <h3>My current AI questions</h3>
+      <p>Choose the areas you want to understand better. Your selections stay in this browser session only and are not sent anywhere.</p>
+      <div class="checklist" id="focusList">
+        <label class="checkrow"><input type="checkbox" value="AI foundations"><span>How AI systems work and why they fail</span></label>
+        <label class="checkrow"><input type="checkbox" value="Teaching"><span>Teaching, assessment, and academic integrity</span></label>
+        <label class="checkrow"><input type="checkbox" value="Clinical practice"><span>AI in nursing, healthcare, and clinical judgment</span></label>
+        <label class="checkrow"><input type="checkbox" value="Research"><span>Research methods, scholarship, and disclosure</span></label>
+        <label class="checkrow"><input type="checkbox" value="Productivity"><span>Practical use in my day-to-day work</span></label>
+        <label class="checkrow"><input type="checkbox" value="Governance"><span>Privacy, bias, security, and institutional policy</span></label>
+      </div>
+    </div>
+    <div class="card">
+      <h3>One experiment I can run</h3>
+      <p>Describe a small, low-risk task where AI might help. Do not include confidential or personal information.</p>
+      <textarea id="experiment" rows="5" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical" placeholder="Example: Use an approved AI tool to create three alternative explanations of a difficult concept, then check each against the course text."></textarea>
+      <h4 style="margin-top:18px">How will I judge whether it helped?</h4>
+      <textarea id="measure" rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical" placeholder="Accuracy, time saved, clarity, student usefulness, accessibility…"></textarea>
+      <button class="btn light" id="makeGuide" style="margin-top:12px">Create my field guide summary</button>
+    </div>
+  </div>
+  <div class="card" id="guideOutput" style="margin-top:16px;display:none">
+    <div class="smallcaps">My AI field guide</div><div id="guideText" style="white-space:pre-wrap;margin:10px 0 14px;font-size:13px"></div>
+    <button class="btn light" id="copyGuide">Copy summary</button>
+  </div>
+  <div class="callout blue"><strong>A useful next step:</strong> compare your experiment with current USU policy and ask a colleague to review the result. Shared practice builds institutional fluency faster than isolated tool enthusiasm.</div>
+</section>
+
+<footer class="footer"><span>United States University · AI Awareness & Understanding Hub</span><span>Static resource · Snapshot: December 15, 2026 · Verify current policy and references</span></footer>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
+  const sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+  const crumb=document.getElementById('crumb');
+  const names={home:'Overview',why:'Why this moment matters',foundations:'How AI works',highered:'Higher education is changing',teaching:'Teaching & assessment',clinical:'Nursing & health sciences',research:'Research & scholarship',work:'AI in everyday work',responsible:'Responsible use & judgment',references:'Academic reference library',fieldguide:'Personal field guide'};
+  function showPage(id){
+    if(!names[id]) return;
+    pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+    nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+    crumb.textContent=names[id]; sidebar.classList.remove('open');overlay.classList.remove('show');
+    document.getElementById('searchResults').classList.remove('show');
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    history.replaceState(null,'','#'+id);
+  }
+  nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showPage(el.dataset.go)}));
+  document.getElementById('menuBtn').addEventListener('click',()=>{sidebar.classList.add('open');overlay.classList.add('show')});
+  overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show')});
+  const search=document.getElementById('siteSearch'), results=document.getElementById('searchResults');
+  const index=[
+    ['Why this moment matters','why','Acceleration, adoption, cost, AI Index, EDUCAUSE'],
+    ['How AI works','foundations','machine learning, LLM, tokens, multimodal, RAG, agents'],
+    ['Higher education is changing','highered','student success, policy, assessment, workforce'],
+    ['Teaching and assessment','teaching','assignments, academic integrity, feedback, learning outcomes'],
+    ['Nursing and health sciences','clinical','AACN, clinical judgment, patient safety, Domain 8'],
+    ['Research and scholarship','research','literature, methods, citation, research integrity'],
+    ['AI in everyday work','work','prompting, productivity, workflow, faculty, staff'],
+    ['Responsible use and judgment','responsible','privacy, bias, human oversight, security, ethics'],
+    ['Academic reference library','references','USU, AACN, ANA, WHO, NIST, UNESCO, FDA, Stanford'],
+    ['Personal field guide','fieldguide','reflection, experiment, next step']
+  ];
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();
+    if(!q){results.classList.remove('show');results.innerHTML='';return}
+    const found=index.filter(x=>(x.join(' ')+' '+document.getElementById('page-'+x[1]).innerText).toLowerCase().includes(q)).slice(0,7);
+    results.innerHTML=found.length?found.map(x=>`<a class="result" href="#${x[1]}" data-result="${x[1]}"><strong>${x[0]}</strong><br><span style="color:#70828d">${x[2]}</span></a>`).join(''):'<div class="no-results">No matching section. Try a broader term.</div>';
+    results.classList.add('show');
+    results.querySelectorAll('[data-result]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.result);search.value=''}));
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.top-actions')&&!e.target.closest('.search-results'))results.classList.remove('show')});
+  const filterBtns=[...document.querySelectorAll('#refFilters .filter')], refCards=[...document.querySelectorAll('.refcard')];
+  filterBtns.forEach(btn=>btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.toggle('active',b===btn));
+    const f=btn.dataset.filter;
+    refCards.forEach(card=>card.style.display=(f==='all'||card.dataset.cat.split(' ').includes(f))?'flex':'none');
+  }));
+  document.getElementById('makeGuide').addEventListener('click',()=>{
+    const picks=[...document.querySelectorAll('#focusList input:checked')].map(x=>x.value);
+    const exp=document.getElementById('experiment').value.trim()||'Not yet defined';
+    const measure=document.getElementById('measure').value.trim()||'Not yet defined';
+    const textOut='MY AI FIELD GUIDE\\n\\nAreas I want to explore: '+(picks.length?picks.join(', '):'Not selected')+'\\n\\nMy low-risk experiment: '+exp+'\\n\\nHow I will judge it: '+measure+'\\n\\nBefore proceeding: check current USU policy, use only approved tools and data, verify important outputs, and retain human accountability.';
+    document.getElementById('guideText').textContent=textOut;
+    document.getElementById('guideOutput').style.display='block';
+  });
+  document.getElementById('copyGuide').addEventListener('click',async()=>{
+    const t=document.getElementById('guideText').textContent, b=document.getElementById('copyGuide');
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1600)}
+    catch(e){b.textContent='Select and copy the summary above'}
+  });
+  const initial=location.hash.replace('#','');if(names[initial])showPage(initial);
+})();
+</script>
+</body>
+</html>

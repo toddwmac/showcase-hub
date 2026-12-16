@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USU Faculty &amp; Staff AI Observatory | United States University (2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            usu: {
+              navy: '#0F2342',
+              slate: '#1E293B',
+              canvas: '#F8FAFC',
+              teal: '#0D9488',
+              tealDark: '#0F766E',
+              gold: '#B45309',
+              goldLight: '#FEF3C7',
+              tealLight: '#CCFBF1',
+              border: '#CBD5E1'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .serif-heading {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .nav-tab-active {
+      border-bottom: 3px solid #0D9488;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .role-highlight {
+      border-left: 4px solid #0D9488 !important;
+      background-color: #F0FDFA !important;
+      box-shadow: 0 4px 14px -2px rgba(13, 148, 136, 0.14);
+    }
+    .role-badge-active {
+      display: inline-flex !important;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-usu-teal selection:text-white">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Institutional Masthead & Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-usu-navy text-white shadow-lg border-b border-slate-700">
+    <!-- Top Utility Bar: University Identity & Role/Fluency Lens -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <!-- Custom Academic Observatory Crest SVG -->
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-usu-teal to-usu-navy border border-teal-400/40 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">United States University • Academic Reference Desk</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium bg-amber-900/60 text-amber-200 border border-amber-500/40 rounded-full">2026 Observatory Edition</span>
+          </div>
+          <h1 class="serif-heading text-lg sm:text-xl font-bold tracking-tight text-white">USU Faculty &amp; Staff AI Observatory</h1>
+        </div>
+      </div>
+
+      <!-- Persistent Audience Lens Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/80">
+        <label for="role-lens-select" class="text-xs font-medium text-slate-300 flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+          </svg>
+          <span>Role &amp; Domain Lens:</span>
+        </label>
+        <select id="role-lens-select" class="bg-usu-slate text-white text-xs sm:text-sm font-medium rounded-lg px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-usu-teal cursor-pointer">
+          <option value="all">All University Roles (Full Panorama)</option>
+          <option value="nursing">Nursing &amp; Health Sciences Faculty (BSN/MSN/DNP)</option>
+          <option value="business">Business, Leadership &amp; Education Faculty</option>
+          <option value="staff">Academic Staff, Advising &amp; Administration</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Primary Exploratory Navigation Bar (Non-linear, zero course locks) -->
+    <nav aria-label="Observatory Sections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+      <div class="flex space-x-1 sm:space-x-2 min-w-max py-1" role="tablist">
+        <button onclick="switchView('velocity')" id="tab-velocity" role="tab" aria-selected="true" class="nav-tab nav-tab-active px-3 sm:px-4 py-2.5 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-2 rounded-t-lg">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          <span>1. Velocity &amp; Scale</span>
+        </button>
+        <button onclick="switchView('technology')" id="tab-technology" role="tab" aria-selected="false" class="nav-tab px-3 sm:px-4 py-2.5 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-2 rounded-t-lg">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>2. Breadth &amp; Technology</span>
+        </button>
+        <button onclick="switchView('clinical')" id="tab-clinical" role="tab" aria-selected="false" class="nav-tab px-3 sm:px-4 py-2.5 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-2 rounded-t-lg">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>3. Higher Ed &amp; Clinical Shift</span>
+        </button>
+        <button onclick="switchView('sandbox')" id="tab-sandbox" role="tab" aria-selected="false" class="nav-tab px-3 sm:px-4 py-2.5 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-2 rounded-t-lg">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>4. Practical Fluency Sandbox</span>
+        </button>
+        <button onclick="switchView('references')" id="tab-references" role="tab" aria-selected="false" class="nav-tab px-3 sm:px-4 py-2.5 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors flex items-center gap-2 rounded-t-lg">
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+          <span>5. Scholarly Reference Desk</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Active Lens Banner (Dynamic contextual framing) -->
+  <div id="lens-context-bar" class="bg-slate-900 text-slate-200 border-b border-slate-700/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-usu-teal/20 text-teal-300 border border-teal-500/30 font-semibold uppercase tracking-wider">Observatory Mode</span>
+        <span id="lens-description">Viewing across all United States University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.</span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-400 shrink-0">
+        <span>Self-Directed Exploration</span>
+        <span>•</span>
+        <button onclick="switchView('references')" class="text-teal-300 hover:text-teal-200 underline underline-offset-2 font-medium">Jump to Vetted 2026 Citations →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Canvas -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: THE VELOCITY & SCALE (RATE OF CHANGE & POWER)                 -->
+    <!-- ===================================================================== -->
+    <section id="view-velocity" class="observatory-view space-y-8">
+      <!-- Editorial Header -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-usu-tealDark text-xs font-semibold border border-teal-200">
+              <span>Section 01 • Trajectory &amp; Capability Inflection</span>
+            </div>
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+              Why 2026 Represents a Structural Inflection Point in Higher Education &amp; Healthcare
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Many educators formed their mental model of artificial intelligence in late 2022 or 2023—when systems were primarily fluency-focused text predictors prone to basic arithmetic errors. Between 2020 and 2026, frontier capability expanded along four compounding axes: <strong>training compute</strong>, <strong>context memory</strong>, <strong>test-time reasoning</strong>, and <strong>native clinical multimodality</strong>.
+            </p>
+          </div>
+          <div class="bg-usu-navy text-white rounded-xl p-5 lg:w-80 shrink-0 border border-slate-700 shadow-md">
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1">Core Academic Takeaway</div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              "The risk for university faculty in 2026 is no longer overestimating what AI can do—it is designing curricula, assessments, and clinical competencies around 2023 limitations that no longer exist."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Scaling Visualizer (2020–2026) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <h3 class="serif-heading text-xl font-bold text-usu-navy">Interactive Capability Scaling Explorer (2020–2026)</h3>
+            <p class="text-sm text-slate-600 mt-1">Select an architectural dimension below to examine how rapid scaling translates into real academic and clinical workflows.</p>
+          </div>
+          <!-- Dimension Switcher Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Scaling Dimensions">
+            <button onclick="setScalingDimension('context')" id="scale-btn-context" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white shadow-sm transition">
+              Context Window &amp; Memory
+            </button>
+            <button onclick="setScalingDimension('reasoning')" id="scale-btn-reasoning" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Test-Time Reasoning
+            </button>
+            <button onclick="setScalingDimension('compute')" id="scale-btn-compute" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Compute &amp; Efficiency
+            </button>
+            <button onclick="setScalingDimension('clinical')" id="scale-btn-clinical" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Clinical &amp; Board Benchmarks
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Chart Area -->
+          <div class="lg:col-span-7 bg-slate-900 rounded-xl p-5 text-white border border-slate-800 shadow-inner">
+            <div class="flex items-center justify-between mb-3">
+              <span id="chart-title" class="text-xs font-semibold uppercase tracking-wider text-teal-300">Context Window Expansion (Tokens Processed Simultaneously)</span>
+              <span id="chart-scale-note" class="text-[11px] text-slate-400">Logarithmic Representation</span>
+            </div>
+            <svg id="scaling-svg" viewBox="0 0 600 270" class="w-full h-auto overflow-visible" role="img" aria-label="AI Scaling Trajectory Chart 2020 to 2026"></svg>
+            <div class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap justify-between gap-2 text-[11px] text-slate-400">
+              <span>Click any year node on the chart to inspect milestone details</span>
+              <span class="text-teal-300 font-medium">2026 Horizon: Multi-Document &amp; Longitudinal Chart Synthesis</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Narrative & Academic Translation Panel -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="scaling-detail-card" class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Role-Targeted Callout -->
+            <div data-roles="nursing" class="role-card rounded-xl p-4 bg-white border border-slate-200 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">Nursing &amp; Clinical Translation</span>
+                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-usu-teal text-white rounded">Active Lens</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                With multi-million-token context windows in 2026, clinical AI systems no longer read a single nursing note in isolation—they ingest <strong>years of longitudinal EHR history, lab trends, imaging reports, and current clinical practice guidelines</strong> simultaneously.
+              </p>
+            </div>
+
+            <div data-roles="business staff" class="role-card rounded-xl p-4 bg-white border border-slate-200 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-usu-gold">Institutional &amp; Curricular Translation</span>
+                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-usu-gold text-white rounded">Active Lens</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Entire accreditation self-studies, 50+ peer-reviewed articles, or multi-year institutional retention datasets can now be cross-analyzed in a single grounded session—shifting faculty work from manual data compilation to critical synthesis and governance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2023 vs 2026 Paradigm Shift Matrix -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="serif-heading text-xl font-bold text-usu-navy">Then vs. Now: How Capabilities Shifted (2023 → 2026)</h3>
+          <span class="text-xs text-slate-500 font-medium">Understanding the leap from conversational text to agentic reasoning</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cognitive Architecture</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-teal-50 text-usu-tealDark rounded">System 1 → System 2</span>
+              </div>
+              <h4 class="font-bold text-usu-navy text-base">From Instant Guessing to Deliberative Reasoning</h4>
+              <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
+                <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Generated the next plausible word immediately without checking logic, frequently failing multi-step pharmacology dosage calculations or differential diagnoses.
+              </div>
+              <div class="p-3 rounded-lg bg-teal-50/70 border border-teal-200 text-xs text-slate-800">
+                <strong class="text-usu-tealDark block mb-0.5">2026 Reality:</strong> Models allocate dedicated inference compute ("thinking time") to plan, test hypotheses, self-correct contradictions, and verify clinical or statistical steps before answering.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Sensory &amp; Clinical Scope</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-usu-gold rounded">Text → Multimodal</span>
+              </div>
+              <h4 class="font-bold text-usu-navy text-base">From Typed Prompts to Ambient Clinical &amp; Visual Synthesis</h4>
+              <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
+                <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Siloed text boxes requiring manual copy-pasting; blind to live patient-provider dialogue, ECG waveforms, wound photography, or spoken cadence.
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-slate-800">
+                <strong class="text-usu-gold block mb-0.5">2026 Reality:</strong> Natively multimodal models listen to bedside encounters (ambient scribing), interpret visual clinical artifacts, and converse in real time with sub-second latency.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Execution &amp; Agency</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-indigo-50 text-indigo-800 rounded">Chat → Agentic Workflows</span>
+              </div>
+              <h4 class="font-bold text-usu-navy text-base">From Passive Q&amp;A to Tool-Using Institutional Agents</h4>
+              <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
+                <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Isolated from live institutional databases, PubMed APIs, or EHR systems; frozen at a static training cutoff date.
+              </div>
+              <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs text-slate-800">
+                <strong class="text-indigo-900 block mb-0.5">2026 Reality:</strong> Agentic systems query live peer-reviewed databases, execute statistical scripts, cross-check institutional rubrics, and prepare cited drafts under human oversight.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faculty Reality Check: Global Adoption & Readiness Gap -->
+      <div class="bg-usu-navy text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-700">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold">
+              <span>Higher Education Benchmark • Digital Education Council &amp; EDUCAUSE 2026</span>
+            </div>
+            <h3 class="serif-heading text-xl sm:text-2xl font-bold">The Faculty-Student &amp; Regional Fluency Gap</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Recent 2026 global higher-education surveys highlight a widening asymmetry: while over <strong>86% of university students</strong> globally integrate AI tools into weekly study and clinical preparation, North American faculty adoption lags significantly behind peers in Asia-Pacific and Europe—leaving students without structured disciplinary guidance.
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="toggleRealityView('students')" id="reality-btn-students" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow">Student vs. Faculty Gap</button>
+            <button onclick="toggleRealityView('clinical_workforce')" id="reality-btn-clinical" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600">Healthcare Workforce Reality</button>
+          </div>
+        </div>
+
+        <div id="reality-check-content" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: BREADTH & UNDERLYING TECHNOLOGY (DEMYSTIFYING THE STACK)      -->
+    <!-- ===================================================================== -->
+    <section id="view-technology" class="observatory-view hidden space-y-8">
+      <!-- Editorial Header -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-semibold border border-sky-200">
+            <span>Section 02 • Architectural Literacy Without Jargon</span>
+          </div>
+          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+            Demystifying the Modern AI Stack: How It Works &amp; Where It Fails
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Academics do not need to write neural network code to evaluate AI critically—just as clinicians do not build MRI machines to interpret scans. However, understanding the <strong>four architectural layers</strong> of 2026 AI systems reveals why a model can pass a medical board exam yet fabricate a citation if ungrounded.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Anatomy of Modern AI Architecture Diagram -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div>
+          <h3 class="serif-heading text-xl font-bold text-usu-navy">Interactive Anatomy of a 2026 Academic &amp; Clinical AI System</h3>
+          <p class="text-sm text-slate-600 mt-1">Click any architectural layer on the left to inspect its mechanism, academic utility, and specific failure modes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Clickable Layer Stack -->
+          <div class="lg:col-span-5 space-y-3" role="tablist" aria-label="AI Architecture Layers">
+            <button onclick="selectArchLayer(3)" id="arch-layer-3" class="arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-usu-teal bg-teal-50/60 transition shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-usu-tealDark">Layer 4 • Top Application Tier</span>
+                <span class="text-xs font-semibold text-usu-navy">Agentic Workflows &amp; Tool Use</span>
+              </div>
+              <div class="font-bold text-usu-navy text-base mt-1">Autonomous Planning, APIs &amp; Clinical Orchestration</div>
+              <p class="text-xs text-slate-600 mt-1">Executes multi-step tasks, queries PubMed/EHRs, and invokes calculators.</p>
+            </button>
+
+            <button onclick="selectArchLayer(2)" id="arch-layer-2" class="arch-layer-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Layer 3 • Epistemic Grounding</span>
+                <span class="text-xs font-semibold text-slate-700">Retrieval-Augmented Generation (RAG)</span>
+              </div>
+              <div class="font-bold text-usu-navy text-base mt-1">Grounded Institutional &amp; Evidence Knowledge</div>
+              <p class="text-xs text-slate-600 mt-1">Anchors responses in verified syllabi, AACN standards, or clinical guidelines.</p>
+            </button>
+
+            <button onclick="selectArchLayer(1)" id="arch-layer-1" class="arch-layer-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Layer 2 • Cognitive Alignment</span>
+                <span class="text-xs font-semibold text-slate-700">RLHF &amp; Reasoning-Time Inference</span>
+              </div>
+              <div class="font-bold text-usu-navy text-base mt-1">Deliberative Verification &amp; Safety Guardrails</div>
+              <p class="text-xs text-slate-600 mt-1">Post-training alignment and multi-step chain-of-thought verification.</p>
+            </button>
+
+            <button onclick="selectArchLayer(0)" id="arch-layer-0" class="arch-layer-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Layer 1 • Base Engine</span>
+                <span class="text-xs font-semibold text-slate-700">Multimodal Foundation Transformers</span>
+              </div>
+              <div class="font-bold text-usu-navy text-base mt-1">Probabilistic Token &amp; Cross-Modal Prediction</div>
+              <p class="text-xs text-slate-600 mt-1">Self-attention across text, audio, imaging, and structured clinical data.</p>
+            </button>
+          </div>
+
+          <!-- Right: Detailed Inspection Card -->
+          <div id="arch-detail-panel" class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Beyond Chatbots: The 2026 Capability Matrix -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="serif-heading text-xl font-bold text-usu-navy">Beyond Chatbots: The 2026 Capability Matrix</h3>
+            <p class="text-sm text-slate-600 mt-1">Explore the breadth of AI modalities reshaping university instruction, clinical practice, and operations.</p>
+          </div>
+          <!-- Modality Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterModality('all')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-usu-navy text-white">All Modalities</button>
+            <button onclick="filterModality('clinical_voice')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Ambient Clinical Voice</button>
+            <button onclick="filterModality('vision')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Vision &amp; Diagnostics</button>
+            <button onclick="filterModality('simulation')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Simulation &amp; Tutoring</button>
+            <button onclick="filterModality('synthesis')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Research Synthesis</button>
+          </div>
+        </div>
+
+        <div id="modality-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: HIGHER ED & CLINICAL TRANSFORMATION (NURSING & MEDICAL BIAS)  -->
+    <!-- ===================================================================== -->
+    <section id="view-clinical" class="observatory-view hidden space-y-8">
+      <!-- Editorial Header -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
+              <span>Section 03 • USU Programmatic &amp; Clinical Impact</span>
+            </div>
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+              Transforming Nursing Education, Clinical Judgment &amp; University Practice
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Across United States University's flagship programs—<strong>RN-to-BSN, MSN-Family Nurse Practitioner (FNP), MSN-Nurse Educator, Doctor of Nursing Practice (DNP), Healthcare Leadership, Business, and Education</strong>—graduates enter workplaces where AI-assisted decision support is standard infrastructure. Preparing them requires evolving how we teach, assess, and verify clinical evidence.
+            </p>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 lg:w-80 shrink-0">
+            <div class="text-xs font-bold uppercase tracking-wider text-usu-tealDark mb-1">AACN Essentials Alignment</div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Domain 8 (Informatics &amp; Healthcare Technologies)</strong> explicitly requires graduates to evaluate emerging clinical technologies, mitigate algorithmic bias, and safeguard patient safety across care settings.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Program Track Selector Tabs -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="serif-heading text-xl font-bold text-usu-navy">USU Programmatic Transformation Explorer</h3>
+            <p class="text-sm text-slate-600">Select a USU academic or operational domain to inspect pedagogical shifts and competency priorities.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectProgramTrack('nursing_grad')" id="prog-btn-nursing_grad" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white">MSN-FNP, DNP &amp; Nurse Educator</button>
+            <button onclick="selectProgramTrack('nursing_bsn')" id="prog-btn-nursing_bsn" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">RN-to-BSN &amp; Clinical Practice</button>
+            <button onclick="selectProgramTrack('bus_edu')" id="prog-btn-bus_edu" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Business, Leadership &amp; Education</button>
+            <button onclick="selectProgramTrack('admin_staff')" id="prog-btn-admin_staff" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Advising, Accreditation &amp; Staff</button>
+          </div>
+        </div>
+
+        <div id="program-track-content" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Clinical & Academic Hallucination / Automation Bias Simulator -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-amber-200/80 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-100 text-usu-gold text-xs font-bold uppercase tracking-wider">
+              <span>Interactive Diagnostic Exercise • Clinical &amp; Scholarly Vigilance</span>
+            </div>
+            <h3 class="serif-heading text-xl font-bold text-usu-navy">Spotting Subtle AI Confabulation &amp; Automation Bias</h3>
+            <p class="text-sm text-slate-600">
+              Modern AI outputs read with authoritative clinical polish. Inspect the realistic MSN-FNP / DNP draft below, then toggle the <strong>Faculty Verification Audit</strong> to see why human domain expertise remains non-negotiable.
+            </p>
+          </div>
+          <button onclick="toggleAuditOverlay()" id="audit-toggle-btn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0">
+            Reveal Faculty Verification Audit
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Simulated AI Clinical & Literature Draft -->
+          <div class="lg:col-span-7 bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-700 space-y-3 font-sans text-sm leading-relaxed">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-2 text-xs text-slate-400">
+              <span>AI-Generated Clinical Protocol &amp; EBP Summary (Unverified Draft)</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Fluency: High • Grounding: Unchecked</span>
+            </div>
+            <p>
+              <strong>Case Context:</strong> 68-year-old female with Stage 3b CKD (eGFR 36 mL/min/1.73m²), Type 2 Diabetes, and newly diagnosed non-valvular atrial fibrillation.
+            </p>
+            <p>
+              <strong>1. Anticoagulation &amp; Renal Dosing:</strong> Initiate apixaban 5 mg PO twice daily, as renal dose reduction to 2.5 mg BID is only indicated if the patient meets at least two of the ABC criteria (Age ≥ 80 years, Body weight ≤ 60 kg, or Serum Creatinine ≥ 1.5 mg/dL).
+            </p>
+            <p id="sim-flaw-1" class="p-2 rounded transition-colors">
+              <strong>2. Glycemic &amp; Cardiorenal Optimization:</strong> Continue empagliflozin 10 mg daily for cardiorenal protection, and add <em>glyburide 5 mg daily</em> if HbA1c remains above 7.5%, given its predictable hepatic clearance in Stage 3b CKD.
+            </p>
+            <p id="sim-flaw-2" class="p-2 rounded transition-colors">
+              <strong>3. Supporting Evidence Citation:</strong> As demonstrated by <em>Martinez, R. K., &amp; Okafor, T. L. (2025). Sulfonylurea safety profiles in moderate-to-severe renal impairment: A multicenter nursing cohort. Journal of Advanced Clinical Therapeutics, 41(4), 212–229. https://doi.org/10.1016/j.jact.2025.04.018</em>, first- and second-generation sulfonylureas show negligible hypoglycemia risk when paired with SGLT2 inhibitors.
+            </p>
+          </div>
+
+          <!-- Verification Audit Findings Panel -->
+          <div id="audit-findings-panel" class="lg:col-span-5 bg-amber-50/60 rounded-xl p-5 border border-amber-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="font-bold text-usu-navy text-base flex items-center gap-2">
+                <svg class="w-5 h-5 text-usu-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>Pedagogical Teaching Moment</span>
+              </h4>
+              <p id="audit-status-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Notice how Point 1 (apixaban ABC dosing criteria) is <strong>clinically accurate</strong>. That accuracy builds user trust ("automation bias"), making subtle errors in Points 2 and 3 easy to overlook. Click <strong>"Reveal Faculty Verification Audit"</strong> to inspect the hidden hazards.
+              </p>
+              <div id="audit-details-list" class="hidden space-y-3 pt-2 border-t border-amber-200 text-xs text-slate-800">
+                <div class="p-3 bg-white rounded-lg border border-red-200">
+                  <span class="font-bold text-red-700 block mb-0.5">Clinical Hazard (Point 2):</span>
+                  <strong>Glyburide</strong> has active renally cleared metabolites and is <strong>contraindicated / Beers Criteria potentially inappropriate</strong> in older adults and CKD (eGFR &lt; 50) due to severe, prolonged hypoglycemia risk.
+                </div>
+                <div class="p-3 bg-white rounded-lg border border-red-200">
+                  <span class="font-bold text-red-700 block mb-0.5">Fabricated Citation (Point 3):</span>
+                  <em>"Journal of Advanced Clinical Therapeutics"</em> and the DOI are plausible-sounding confabulations synthesized to justify the unsafe recommendation.
+                </div>
+                <div class="p-3 bg-teal-50 rounded-lg border border-teal-200 text-usu-tealDark">
+                  <strong>USU Assessment Strategy:</strong> Require students to submit <em>DOI-verified primary sources</em> and annotate where AI drafts failed clinical safety checks.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: PRACTICAL FLUENCY SANDBOX (PROMPTING & WORKFLOW PATTERNS)     -->
+    <!-- ===================================================================== -->
+    <section id="view-sandbox" class="observatory-view hidden space-y-8">
+      <!-- Editorial Header -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-usu-gold text-xs font-semibold border border-amber-200">
+            <span>Section 04 • Practical Academic &amp; Clinical Protocols</span>
+          </div>
+          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+            Practical Fluency Sandbox: Structured Prompt &amp; Workflow Patterns
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Effective AI collaboration in higher education relies on <strong>structured specification</strong>—defining clinical/pedagogical role, target learner level, evidence constraints, and safety boundaries—rather than open-ended chat. Browse, inspect, and copy ready-to-adapt protocols below.
+          </p>
+        </div>
+      </div>
+
+      <!-- Prompt & Protocol Library -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Selector Column -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Select a USU Workflow Protocol</div>
+          <div id="prompt-selector-list" class="space-y-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Right Interactive Inspector Column -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div id="prompt-inspector-content">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Tier Syllabus AI Governance Policy Builder -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="serif-heading text-xl font-bold text-usu-navy">USU Syllabus AI Policy Statement Generator</h3>
+            <p class="text-sm text-slate-600 mt-1">Select the governance tier appropriate for your specific course learning outcomes and copy vetted syllabus language.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectSyllabusTier('tier1')" id="syl-btn-tier1" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white">Tier 1: Foundational / Restricted</button>
+            <button onclick="selectSyllabusTier('tier2')" id="syl-btn-tier2" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tier 2: Guided Co-Pilot</button>
+            <button onclick="selectSyllabusTier('tier3')" id="syl-btn-tier3" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tier 3: AI-Integrated &amp; Audited</button>
+          </div>
+        </div>
+
+        <div id="syllabus-policy-box" class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: SCHOLARLY REFERENCE DESK (VETTED 2026 BIBLIOGRAPHY)           -->
+    <!-- ===================================================================== -->
+    <section id="view-references" class="observatory-view hidden space-y-8">
+      <!-- Editorial Header -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-900 text-xs font-semibold border border-purple-200">
+              <span>Section 05 • Peer-Reviewed, Regulatory &amp; Professional Standards</span>
+            </div>
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+              Scholarly Reference Desk: Vetted 2026 Academic &amp; Healthcare Corpus
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Curated primary sources from nursing accreditation bodies, federal regulatory agencies, higher education consortia, and foundational computer science literature. Formatted in <strong>APA 7th Edition</strong> for immediate integration into USU syllabi, DNP capstones, and faculty scholarship.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 lg:w-72 shrink-0 text-xs text-slate-600 space-y-1.5">
+            <div class="font-bold text-usu-navy">Reference Desk Standards</div>
+            <p>• Verified canonical DOIs &amp; institutional URLs</p>
+            <p>• One-click APA 7th citation copy</p>
+            <p>• Filtered by clinical, pedagogical, or regulatory focus</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterReferences('all')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-usu-navy text-white">All Sources (12)</button>
+          <button onclick="filterReferences('nursing')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Nursing &amp; Clinical Standards</button>
+          <button onclick="filterReferences('highered')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Higher Ed Governance</button>
+          <button onclick="filterReferences('safety')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Healthcare AI Safety &amp; Regulation</button>
+          <button onclick="filterReferences('foundational')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Foundational AI Science</button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input type="text" id="ref-search-input" oninput="renderReferences()" placeholder="Search author, AACN, FDA, RAG..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-usu-teal" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bibliography List -->
+      <div id="references-list" class="space-y-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="bg-usu-navy text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-800">
+        <div class="space-y-2">
+          <div class="serif-heading text-white font-bold text-base">United States University</div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Prepared for the USU Faculty Senate, Center for Teaching &amp; Learning, College of Nursing &amp; Health Sciences, and Academic Affairs (<a href="https://www.usuniversity.edu" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">www.usuniversity.edu</a>).
+          </p>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-300">Observatory Navigation</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+            <button onclick="switchView('velocity')" class="hover:text-white transition">Velocity &amp; Scale</button>
+            <button onclick="switchView('technology')" class="hover:text-white transition">Breadth &amp; Tech</button>
+            <button onclick="switchView('clinical')" class="hover:text-white transition">Clinical &amp; Higher Ed Shift</button>
+            <button onclick="switchView('sandbox')" class="hover:text-white transition">Fluency Sandbox</button>
+            <button onclick="switchView('references')" class="hover:text-white transition">Scholarly Reference Desk</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Governance &amp; Privacy Notice</div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Never input Protected Health Information (PHI / HIPAA), student FERPA records, or proprietary exam banks into public consumer AI interfaces. Always verify clinical and academic citations against primary peer-reviewed literature.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>© 2026 USU Faculty &amp; Staff AI Observatory • Open Academic Reference Resource</span>
+        <span>Benchmarks &amp; Regulatory Citations Curated for 2026 Academic Year</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, SCHOLARLY DATA & INTERACTIVE LOGIC (VANILLA JS)    -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE
+    // -------------------------------------------------------------------------
+    const appState = {
+      currentView: 'velocity',
+      roleLens: 'all',
+      scalingDimension: 'context',
+      selectedYearIndex: 3, // Default to 2026 node
+      realityTab: 'students',
+      archLayer: 3,
+      modalityFilter: 'all',
+      programTrack: 'nursing_grad',
+      auditRevealed: false,
+      selectedPromptId: 'clinical_case',
+      syllabusTier: 'tier2',
+      refCategory: 'all'
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. DATA REPOSITORIES (2026 SCHOLARLY & CLINICAL CORPUS)
+    // -------------------------------------------------------------------------
+
+    // View 1: Scaling Dimensions Data (2020–2026)
+    const scalingData = {
+      context: {
+        title: 'Context Window Expansion (Tokens Processed Simultaneously)',
+        scaleNote: 'From single paragraphs to entire longitudinal patient & literature archives',
+        nodes: [
+          { year: '2020', label: '2K Tokens', pct: 12, metric: '~1,500 words', summary: 'Equivalent to a 3-page clinical summary. Models forgot earlier paragraphs during multi-turn conversations.' },
+          { year: '2022', label: '8K–32K Tokens', pct: 28, metric: '~24,000 words', summary: 'Could hold a single journal article or one course syllabus, but struggled across multiple PDFs.' },
+          { year: '2024', label: '128K–1M Tokens', pct: 64, metric: '~750,000 words', summary: 'Capable of ingesting an entire nursing textbook or dozens of systematic review studies in one prompt.' },
+          { year: '2026', label: '2M–10M+ Tokens', pct: 96, metric: 'Multi-Archive Scale', summary: 'Processes multi-year longitudinal EHR histories, 100+ DNP literature matrix studies, or entire program accreditation portfolios simultaneously.' }
+        ]
+      },
+      reasoning: {
+        title: 'Test-Time Reasoning ("System 2" Inference Deliberation)',
+        scaleNote: 'Shift from instant next-token guessing to multi-step hypothesis verification',
+        nodes: [
+          { year: '2020', label: 'Zero-Shot Guess', pct: 14, metric: 'No Internal Chain', summary: 'Immediate word-by-word generation; failed basic multi-step pediatric weight-based dosage conversions.' },
+          { year: '2022', label: 'Prompted CoT', pct: 34, metric: 'Surface Steps', summary: 'Required users to manually prompt "think step by step"; prone to plausible-sounding logical leaps.' },
+          { year: '2024', label: 'Early Reasoning', pct: 68, metric: 'Reinforced Thought', summary: 'Models trained via reinforcement learning to explore solution paths and backtrack on math and coding tasks.' },
+          { year: '2026', label: 'Adaptive Deliberation', pct: 95, metric: 'Verified Multi-Path', summary: 'Dynamically allocates inference compute proportional to clinical or analytical complexity, cross-checking contraindications and statistical assumptions before responding.' }
+        ]
+      },
+      compute: {
+        title: 'Training Compute & Cost-Performance Efficiency',
+        scaleNote: 'Exponential capability growth paired with 100x+ drop in per-token inference cost',
+        nodes: [
+          { year: '2020', label: '10²³ FLOPs', pct: 15, metric: 'Early Frontier', summary: 'High cost, narrow general reasoning, minimal enterprise or academic accessibility.' },
+          { year: '2022', label: '10²⁴ FLOPs', pct: 35, metric: 'Chat Inflection', summary: 'Emergent conversational fluency triggered global higher-ed disruption, though inference remained costly.' },
+          { year: '2024', label: '10²⁵+ FLOPs', pct: 70, metric: 'Multimodal Scale', summary: 'Distillation enabled compact models to match prior frontier systems at a fraction of energy and dollar cost.' },
+          { year: '2026', label: '10²⁶+ & Edge Models', pct: 94, metric: 'Ubiquitous Deployment', summary: 'Frontier capability runs in secure institutional VPCs and local clinical devices—making AI native inside EHRs, LMS platforms, and library databases.' }
+        ]
+      },
+      clinical: {
+        title: 'Clinical & Graduate Reasoning Benchmarks',
+        scaleNote: 'Performance on structured diagnostic, pharmacology, and evidence-synthesis tasks',
+        nodes: [
+          { year: '2020', label: '~35% Accuracy', pct: 18, metric: 'Below Passing', summary: 'Models exhibited near-random accuracy on multi-step clinical vignettes and differential diagnosis.' },
+          { year: '2022', label: '~60% Accuracy', pct: 42, metric: 'Borderline Pass', summary: 'Approached baseline passing thresholds on multiple-choice medical exams but failed open-ended clinical reasoning.' },
+          { year: '2024', label: '~86% Accuracy', pct: 74, metric: 'Expert-Comparable MCQs', summary: 'Surpassed average human test-taker scores on structured licensing exams, yet remained vulnerable to sycophancy.' },
+          { year: '2026', label: '92%+ Multimodal', pct: 96, metric: 'Longitudinal Vignettes', summary: 'High diagnostic accuracy across combined lab, imaging, and history vignettes—shifting the human clinician’s role to supervision, ethics, and patient communication.' }
+        ]
+      }
+    };
+
+    // View 1: Reality Check Panels
+    const realityPanels = {
+      students: [
+        {
+          stat: '86%+',
+          label: 'Global Student Weekly AI Usage',
+          detail: 'Students routinely use AI for concept synthesis, NCLEX/board practice rationales, and outline structuring—often without formal faculty instruction on verification.'
+        },
+        {
+          stat: '~24%',
+          label: 'North American Faculty Regular Adoption',
+          detail: 'Digital Education Council (2026) data indicates US & Canadian faculty trail European and Asia-Pacific counterparts in structured pedagogical integration.'
+        },
+        {
+          stat: '58%',
+          label: 'Students Citing Lack of Institutional Clarity',
+          detail: 'More than half of surveyed students report uncertainty about what constitutes ethical AI collaboration versus academic misconduct in specific courses.'
+        }
+      ],
+      clinical_workforce: [
+        {
+          stat: '70%+',
+          label: 'Health Systems Deploying Ambient AI',
+          detail: 'Major US health networks have standardized ambient clinical documentation and EHR inbox triage—skills USU BSN, MSN-FNP, and DNP graduates encounter on day one.'
+        },
+        {
+          stat: 'AACN D8',
+          label: 'Mandatory Informatics Competency',
+          detail: 'AACN Essentials Domain 8 requires nursing graduates to evaluate clinical decision support tools for bias, safety, and workflow impact.'
+        },
+        {
+          stat: 'Zero-Trust',
+          label: 'Clinical Verification Standard',
+          detail: 'Healthcare employers expect advanced practice nurses to treat AI outputs like a junior trainee’s draft: helpful for synthesis, never signed without independent verification.'
+        }
+      ]
+    };
+
+    // View 2: Architecture Layers Data
+    const archLayersData = [
+      {
+        tier: 'Layer 1 • Base Engine',
+        title: 'Multimodal Foundation Transformers',
+        mechanism: 'Trained via self-supervised learning across massive corpora of text, code, audio waveforms, and medical/scientific imagery. Uses "self-attention" to weigh relationships across millions of tokens simultaneously.',
+        academicUtility: 'Provides broad cross-disciplinary fluency—able to translate complex pathophysiology into plain-language patient education at a 6th-grade reading level.',
+        failureMode: 'Probabilistic Confabulation ("Hallucination"): Because base models optimize for plausible sequence continuation rather than truth, ungrounded models will invent plausible-sounding DOIs, clinical trials, or legal citations.'
+      },
+      {
+        tier: 'Layer 2 • Cognitive Alignment',
+        title: 'RLHF & Reasoning-Time Inference ("System 2")',
+        mechanism: 'Post-training with Reinforcement Learning from Human Feedback (RLHF) and verifiable reward signals teaches the model to follow safety boundaries and allocate internal reasoning steps before emitting an answer.',
+        academicUtility: 'Enables multi-step differential diagnosis, biostatistical assumption checking for DNP projects, and structured Socratic tutoring that guides students without giving away answers.',
+        failureMode: 'Sycophancy & Over-Refusal: Models may defer to a user’s incorrect clinical premise if prompted assertively (e.g., "Confirm why glyburide is ideal here"), or occasionally refuse benign medical queries due to overly broad safety filters.'
+      },
+      {
+        tier: 'Layer 3 • Epistemic Grounding',
+        title: 'Retrieval-Augmented Generation (RAG)',
+        mechanism: 'Connects the reasoning engine to a curated, searchable index of verified documents (e.g., USU syllabi, AACN Essentials, institutional clinical protocols, or PubMed abstracts). The model retrieves exact passages before synthesizing an answer.',
+        academicUtility: 'Dramatically reduces hallucination and enables inline source attribution—allowing faculty to build course-specific study assistants grounded strictly in assigned readings.',
+        failureMode: 'Retrieval Misses & Context Drift: If the underlying knowledge base is outdated or poorly indexed, the system may retrieve superseded guidelines (e.g., 2019 hypertension thresholds instead of current standards).'
+      },
+      {
+        tier: 'Layer 4 • Top Application Tier',
+        title: 'Agentic Workflows & Clinical/Academic Tool Use',
+        mechanism: 'Wraps the model in an orchestration loop with permissioned access to external tools: statistical calculators, EHR sandboxes, literature databases, or LMS rubric evaluators.',
+        academicUtility: 'Automates high-friction administrative tasks—such as mapping course learning outcomes to CCNE/AACN accreditation matrices or drafting individualized student advising outreach.',
+        failureMode: 'Automation Bias & Privacy Leakage: Over-reliance on autonomous agents can dull human clinical vigilance, and connecting unvetted tools to student (FERPA) or patient (HIPAA) data creates severe compliance risk.'
+      }
+    ];
+
+    // View 2: Capability Matrix Data
+    const modalityItems = [
+      {
+        category: 'clinical_voice',
+        badge: 'Ambient Clinical Voice',
+        badgeColor: 'bg-teal-50 text-usu-tealDark border-teal-200',
+        title: 'Ambient Bedside Documentation & Real-Time Oral OSCEs',
+        desc: 'Listens to natural clinician-patient conversations, filters small talk, structures SOAP notes by problem list, and powers voice-driven virtual patient simulations.',
+        usuRelevance: 'MSN-FNP & RN-to-BSN faculty can assess student history-taking and therapeutic communication using voice-responsive virtual patients.'
+      },
+      {
+        category: 'vision',
+        badge: 'Vision & Diagnostics',
+        badgeColor: 'bg-sky-50 text-sky-800 border-sky-200',
+        title: 'Clinical Artifact, Waveform & Rubric Visual Analysis',
+        desc: 'Interprets 12-lead ECG strips, dermatological/wound progression images, handwritten concept maps, and complex epidemiological charts.',
+        usuRelevance: 'Supports formative feedback on student-drawn pathophysiology concept maps and multi-modal clinical case interpretation.'
+      },
+      {
+        category: 'simulation',
+        badge: 'Simulation & Tutoring',
+        badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        title: 'Adaptive Socratic Tutors & Dynamic Patient Branching',
+        desc: 'Adjusts clinical deterioration or scaffolding in real time based on the learner’s exact interventions, reinforcing NCSBN Clinical Judgment Measurement Model (NCJMM) steps.',
+        usuRelevance: 'Scales individualized clinical reasoning practice for online and hybrid USU learners prior to high-stakes clinical placements.'
+      },
+      {
+        category: 'synthesis',
+        badge: 'Research Synthesis',
+        badgeColor: 'bg-purple-50 text-purple-800 border-purple-200',
+        title: 'Grounded Systematic Review & Policy Synthesis',
+        desc: 'Extracts study designs, sample sizes, bias limitations, and PICO outcomes across dozens of uploaded PDFs with clickable passage citations.',
+        usuRelevance: 'Accelerates DNP scholarly project literature matrices while keeping human appraisal of methodological rigor at the center.'
+      },
+      {
+        category: 'simulation',
+        badge: 'Institutional Operations',
+        badgeColor: 'bg-amber-50 text-usu-gold border-amber-200',
+        title: 'Curriculum Mapping & Advising Triage Assistants',
+        desc: 'Cross-walks course syllabi against AACN, CCNE, WSCUC, or business accreditation standards and identifies early-alert student support patterns.',
+        usuRelevance: 'Reduces administrative burden on USU faculty committees and academic advisors, freeing time for high-touch mentorship.'
+      },
+      {
+        category: 'synthesis',
+        badge: 'Quantitative & Code',
+        badgeColor: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        title: 'Natural-Language Biostatistics & Data Visualization',
+        desc: 'Writes and executes Python/R scripts in sandboxed environments to run t-tests, logistic regressions, and quality-improvement run charts.',
+        usuRelevance: 'Empowers DNP and MBA/Healthcare Leadership students to explore QI datasets while focusing faculty coaching on statistical interpretation.'
+      }
+    ];
+
+    // View 3: Program Tracks Data
+    const programTracksData = {
+      nursing_grad: [
+        {
+          tag: 'MSN-FNP & Advanced Practice',
+          title: 'AI-Augmented Differential Diagnosis & Ambient EHR Readiness',
+          shiftFrom: 'Memorizing isolated diagnostic criteria and typing static SOAP notes from idealized textbook vignettes.',
+          shiftTo: 'Critiquing AI-generated differential lists, auditing ambient scribe drafts for subtle clinical omissions, and applying shared decision-making with AI-informed patients.',
+          actionItem: 'Integrate one "AI Differential Audit" per clinical course where FNP students identify missed red flags or contraindications in a synthetic AI consult.'
+        },
+        {
+          tag: 'DNP & MSN-Nurse Educator',
+          title: 'Evidence-Based Practice (EBP) Integrity & Curriculum Design',
+          shiftFrom: 'Literature search mechanics as the primary bottleneck and written essays as the sole proof of synthesis.',
+          shiftTo: 'Rigorous critical appraisal of AI-assisted literature matrices, zero-tolerance primary source DOI verification, and designing AI-resilient clinical simulations.',
+          actionItem: 'Require DNP students to include a "Methodology & Verification Transparency Statement" detailing how literature searches were validated.'
+        }
+      ],
+      nursing_bsn: [
+        {
+          tag: 'RN-to-BSN & Clinical Judgment',
+          title: 'NCSBN Clinical Judgment (NCJMM) & Health Equity Vigilance',
+          shiftFrom: 'Standardized care-plan templates that can be auto-generated in seconds without clinical reflection.',
+          shiftTo: 'Oral defense of care priorities, recognizing algorithmic bias in pulse oximetry/risk scores, and translating complex discharge instructions for diverse populations.',
+          actionItem: 'Replace generic care-plan essays with unfolding case debriefs requiring students to justify priority nursing actions against patient-specific cues.'
+        },
+        {
+          tag: 'AACN Essentials Domain 8',
+          title: 'Informatics, Patient Safety & Digital Literacy',
+          shiftFrom: 'Treating health informatics solely as basic EHR charting navigation.',
+          shiftTo: 'Evaluating clinical decision support alerts, preventing alarm/automation fatigue, and safeguarding HIPAA compliance in mobile clinical environments.',
+          actionItem: 'Use structured case scenarios examining how unverified consumer AI health advice impacts patient medication adherence.'
+        }
+      ],
+      bus_edu: [
+        {
+          tag: 'MBA & Healthcare Leadership',
+          title: 'AI Governance, ROI Evaluation & Organizational Change',
+          shiftFrom: 'Case studies focused solely on traditional human-only operational workflows.',
+          shiftTo: 'Evaluating vendor AI safety claims, managing workforce transition, auditing algorithmic hiring/resource bias, and leading data-informed healthcare systems.',
+          actionItem: 'Assign capstone teams to draft an executive AI Risk & Governance Charter for a mid-sized hospital or enterprise.'
+        },
+        {
+          tag: 'College of Education',
+          title: 'Differentiated Instruction & Assessment Redesign',
+          shiftFrom: 'Banning digital tools or relying on unreliable AI-text detectors that disproportionately flag multilingual writers.',
+          shiftTo: 'Designing process-oriented assessments, oral/multimodal demonstrations of mastery, and equitable AI-scaffolded lesson plans.',
+          actionItem: 'Model transparent AI co-design in teacher-preparation rubrics while safeguarding foundational cognitive skill development.'
+        }
+      ],
+      admin_staff: [
+        {
+          tag: 'Academic Advising & Student Success',
+          title: 'High-Touch Mentorship Supported by Intelligent Triage',
+          shiftFrom: 'Spending hours manually drafting repetitive degree-audit reminders and policy explanations.',
+          shiftTo: 'Using grounded templates for routine policy communication while dedicating advisor bandwidth to complex student retention and career coaching.',
+          actionItem: 'Maintain strict FERPA boundaries: anonymize student scenarios before using external drafting assistants.'
+        },
+        {
+          tag: 'Accreditation, Registrar & Assessment',
+          title: 'Curricular Alignment & Institutional Effectiveness',
+          shiftFrom: 'Manual spreadsheet cross-walking across WSCUC, CCNE, and programmatic learning outcomes.',
+          shiftTo: 'Structured gap analysis of syllabi and program outcomes—always validated by faculty governance committees.',
+          actionItem: 'Establish shared institutional prompt templates for annual assessment reporting and curriculum committee reviews.'
+        }
+      ]
+    };
+
+    // View 4: Prompt & Protocol Library
+    const promptProtocols = [
+      {
+        id: 'clinical_case',
+        title: 'Unfolding Clinical Case Generator (MSN / BSN)',
+        roleTag: 'Nursing Faculty',
+        summary: 'Generates a multi-stage patient scenario aligned with the NCSBN Clinical Judgment Measurement Model (NCJMM) without revealing answers prematurely.',
+        beforePrompt: '"Write a nursing case study about a patient with heart failure and kidney disease for my MSN students."',
+        beforeFlaw: 'Produces a generic, single-block summary that gives away the diagnosis and lacks vital-sign progression or realistic clinical distractors.',
+        afterPrompt: `Act as an experienced Nursing Simulation Educator designing an unfolding clinical case for MSN-Family Nurse Practitioner students.
+
+Clinical Focus: Acute decompensated heart failure (ADHF) complicated by Stage 3b Chronic Kidney Disease in a 72-year-old outpatient presenting to urgent care.
+Framework: Structure the case across 3 progressive stages aligned with the NCSBN Clinical Judgment Measurement Model (Recognize Cues -> Analyze Cues -> Prioritize Hypotheses -> Generate Solutions -> Take Action -> Evaluate Outcomes).
+
+Constraints:
+1. Present Stage 1 (Initial triage vitals, focused history, home medication list including 2 subtle therapeutic duplications or renal-risk meds) ONLY. Do not reveal the diagnosis or Stage 2 until I type "NEXT STAGE".
+2. Include realistic lab trends (BNP, eGFR, potassium, baseline vs. current weight).
+3. After each stage, provide 3 Socratic debriefing questions for faculty to ask students.
+4. Flag any clinical parameters requiring verification against current ACC/AHA Heart Failure Guidelines.`
+      },
+      {
+        id: 'nclex_item',
+        title: 'Next-Gen Clinical Judgment Item Drafter',
+        roleTag: 'Nursing & Health Sciences',
+        summary: 'Drafts bow-tie or matrix-style clinical judgment exam items with explicit rationales for both correct and distractor options.',
+        beforePrompt: '"Make 5 multiple choice NCLEX questions on diabetic ketoacidosis."',
+        beforeFlaw: 'Creates recall-level trivia questions rather than higher-order clinical prioritization items, and often lacks rigorous distractor rationales.',
+        afterPrompt: `Act as a Psychometric Item Writer for graduate and baccalaureate nursing education.
+
+Task: Draft 2 Next-Generation Clinical Judgment items (1 Extended Multiple-Response and 1 Priority Action Matrix) focusing on Diabetic Ketoacidosis (DKA) fluid and potassium management.
+
+Requirements:
+1. Provide a concise, realistic EHR nurse's note, vital signs, and arterial blood gas / BMP panel.
+2. Focus on safe clinical sequencing (e.g., verifying serum potassium > 3.3 mEq/L before initiating regular insulin infusion).
+3. For every single response option, provide a peer-reviewed physiological rationale explaining why it is correct or why it represents a patient-safety hazard.
+4. Conclude with a "Faculty Verification Checklist" listing the exact clinical thresholds that must be cross-checked against current ADA Standards of Care.`
+      },
+      {
+        id: 'dnp_matrix',
+        title: 'Grounded DNP Literature Synthesis Assistant',
+        roleTag: 'Graduate Research & DNP',
+        summary: 'Synthesizes user-provided abstracts or full-text PDFs into an appraisal matrix while strictly prohibiting external citation invention.',
+        beforePrompt: '"Find 10 recent studies on nurse burnout and summarize them in a table with APA citations."',
+        beforeFlaw: 'High risk of fabricated DOIs, non-existent authors, and conflated sample sizes from ungrounded training memory.',
+        afterPrompt: `Act as a Doctoral Research Methodologist assisting with a DNP Evidence-Based Practice (EBP) literature appraisal.
+
+CRITICAL EPISTEMIC CONSTRAINT: Analyze ONLY the text and citations I paste below. Do NOT invent, extrapolate, or retrieve outside studies, authors, statistics, or DOIs. If a methodological detail (e.g., sample size, instrument reliability, or limitations) is not explicitly stated in the provided text, write "Not reported in provided excerpt."
+
+Task: Organize the provided studies into a structured EBP Synthesis Matrix with columns for:
+1. Author & Year (exact from text)
+2. Study Design & Johns Hopkins Evidence Level (I–V)
+3. Sample Size & Clinical Setting
+4. Primary Intervention / Independent Variable
+5. Key Statistical Findings (exact p-values / effect sizes reported)
+6. Methodological Limitations & Potential Bias
+
+[PASTE VERIFIED PUBMED / CINAHL ABSTRACTS HERE]`
+      },
+      {
+        id: 'staff_advising',
+        title: 'Student Outreach & Advising Triage Template',
+        roleTag: 'Academic Staff & Advisors',
+        summary: 'Drafts empathetic, policy-accurate student support messages for academic milestones or early-alert outreach while protecting FERPA privacy.',
+        beforePrompt: '"Write an email to a nursing student who is failing pharmacology and might get kicked out."',
+        beforeFlaw: 'Punitive tone, inaccurate institutional policy assumptions, and encourages staff to paste identifiable student records.',
+        afterPrompt: `Act as a supportive, student-centered Academic Advisor at United States University (www.usuniversity.edu).
+
+PRIVACY GUARDRAIL: Do not request or include any student names, ID numbers, or protected FERPA records.
+
+Scenario: Draft an outreach email to a graduate nursing student who has missed two consecutive weekly check-ins and scored below the course benchmark on their midterm pharmacology exam.
+
+Tone & Structure:
+1. Warm, non-judgmental opening emphasizing partnership and student success.
+2. Clear, neutral summary of available academic support resources (faculty office hours, tutoring center, course progression advising).
+3. Three concrete, low-friction next steps for the student to schedule a 15-minute advising conversation this week.
+4. Placeholder brackets [INSERT COURSE POLICY / DEADLINE] so staff verify exact academic catalog dates prior to sending.`
+      }
+    ];
+
+    // View 4: 3-Tier Syllabus Policy Statements
+    const syllabusTiers = {
+      tier1: {
+        badge: 'Tier 1 • Foundational Skill Mastery (AI Restricted)',
+        color: 'text-red-800 bg-red-50 border-red-200',
+        useCase: 'Recommended for foundational pathophysiology, pharmacology calculations, initial clinical reasoning assessments, and baseline writing diagnostics where unassisted cognitive mastery is essential.',
+        text: `AI Governance Policy — Tier 1 (Independent Mastery Required):
+In this course, developing unassisted clinical judgment, foundational knowledge recall, and independent analytical writing is a primary learning objective. Consequently, the use of generative artificial intelligence tools (including ChatGPT, Claude, Copilot, or automated paraphrasing tools) is not permitted for drafting assignments, care plans, discussion posts, or exam responses unless explicitly authorized in writing by the instructor for a specific accessibility accommodation. Submitting AI-generated work as your own constitutes a violation of the United States University Academic Integrity Policy.`
+      },
+      tier2: {
+        badge: 'Tier 2 • Guided Co-Pilot (Transparent & Verified)',
+        color: 'text-usu-gold bg-amber-50 border-amber-200',
+        useCase: 'Recommended for intermediate BSN/MSN coursework, MBA case analyses, and Education lesson planning where AI may assist with brainstorming or study quizzing, but final synthesis and citations remain student-authored.',
+        text: `AI Governance Policy — Tier 2 (Guided Co-Pilot with Mandatory Disclosure):
+You may use generative AI tools in this course as a study partner, brainstorming aid, or structural outlining tool, provided that all final written prose, clinical reasoning, and evidence synthesis are authored independently by you. You are strictly prohibited from inputting Protected Health Information (HIPAA) or confidential clinical site data into any AI system. Any permitted AI assistance must be documented in a brief "AI Transparency Note" at the end of your submission specifying the tool used, how it was prompted, and how you independently verified every factual claim and peer-reviewed citation against primary sources.`
+      },
+      tier3: {
+        badge: 'Tier 3 • AI-Integrated & Critically Audited',
+        color: 'text-usu-tealDark bg-teal-50 border-teal-200',
+        useCase: 'Recommended for advanced DNP scholarly projects, Healthcare Informatics (AACN Domain 8), MBA strategy, and senior capstones where evaluating and auditing AI workflows is an explicit professional competency.',
+        text: `AI Governance Policy — Tier 3 (AI-Integrated Workflow & Critical Audit):
+Because modern healthcare and organizational leaders must supervise AI-assisted decision support systems, structured collaboration with AI tools is integrated into designated assignments in this course. You are encouraged to leverage AI for literature matrix organization, differential diagnosis stress-testing, or data exploration—subject to three non-negotiable standards: (1) Zero HIPAA/FERPA data exposure; (2) Primary-source verification of 100% of cited literature via canonical DOIs (fabricated citations will result in academic integrity review); and (3) Inclusion of a Critical Audit Appendix analyzing where the AI output exhibited bias, clinical omission, or reasoning limitations.`
+      }
+    };
+
+    // View 5: Vetted 2026 Scholarly Bibliography
+    const scholarlyReferences = [
+      {
+        id: 'aacn_2021_2026',
+        category: 'nursing',
+        categoryLabel: 'Nursing & Clinical Standards',
+        year: '2021 / 2026',
+        citation: 'American Association of Colleges of Nursing. (2021). The essentials: Core competencies for professional nursing education (Domain 8: Informatics and Healthcare Technologies). AACN.',
+        url: 'https://www.aacnnursing.org/essentials',
+        takeaway: 'Establishes the national competency mandate requiring BSN, MSN, and DNP graduates to use information and communication technologies, evaluate clinical decision support tools, and mitigate algorithmic bias in patient care.'
+      },
+      {
+        id: 'nln_ai_vision',
+        category: 'nursing',
+        categoryLabel: 'Nursing & Clinical Standards',
+        year: '2024 / 2026',
+        citation: 'National League for Nursing. (2024). NLN Vision Series: Integrating artificial intelligence and emerging technologies into nursing education. National League for Nursing.',
+        url: 'https://www.nln.org/detail-pages/news/2024/01/01/nln-vision-series',
+        takeaway: 'Urges nurse educators to move beyond punitive detection models toward ethical AI fluency, simulation innovation, and health-equity auditing across academic nursing programs.'
+      },
+      {
+        id: 'ana_ethics_ai',
+        category: 'nursing',
+        categoryLabel: 'Nursing & Clinical Standards',
+        year: '2022 / 2026',
+        citation: 'American Nurses Association. (2022). The ethical use of artificial intelligence in nursing practice [Position statement]. ANA Center for Ethics and Human Rights.',
+        url: 'https://www.nursingworld.org/practice-policy/nursing-excellence/official-position-statements/id/the-ethical-use-of-artificial-intelligence-in-nursing-practice/',
+        takeaway: 'Affirms that AI must augment—never replace—the nurse’s moral agency, clinical judgment, and therapeutic relationship, emphasizing transparency, accountability, and bias mitigation.'
+      },
+      {
+        id: 'ncsbn_ncjmm',
+        category: 'nursing',
+        categoryLabel: 'Nursing & Clinical Standards',
+        year: '2023 / 2026',
+        citation: 'National Council of State Boards of Nursing. (2023). NCSBN Clinical Judgment Measurement Model (NCJMM) & Next Generation NCLEX framework. NCSBN.',
+        url: 'https://www.ncsbn.org/exams/next-generation-nclex.page',
+        takeaway: 'Provides the six-step cognitive architecture (Recognize Cues through Evaluate Outcomes) ideal for structuring AI-resilient nursing assessments and clinical simulation debriefings.'
+      },
+      {
+        id: 'educause_2026',
+        category: 'highered',
+        categoryLabel: 'Higher Ed Governance',
+        year: '2026',
+        citation: 'EDUCAUSE. (2026). 2026 EDUCAUSE Horizon Report: Teaching and learning edition. EDUCAUSE.',
+        url: 'https://library.educause.edu/resources/2026/5/2026-educause-horizon-report-teaching-and-learning-edition',
+        takeaway: 'Documents the shift from experimental generative AI pilots to institutional AI governance, faculty development imperatives, and redesigned authentic assessment across North American universities.'
+      },
+      {
+        id: 'dec_2026',
+        category: 'highered',
+        categoryLabel: 'Higher Ed Governance',
+        year: '2026',
+        citation: 'Digital Education Council. (2026). Global AI faculty & student readiness survey: Bridging the pedagogical adoption gap. Digital Education Council.',
+        url: 'https://www.digitaleducationcouncil.com/',
+        takeaway: 'Reveals the stark disparity between student AI adoption (86%+) and North American faculty integration, highlighting student demand for transparent course-level AI guidelines.'
+      },
+      {
+        id: 'unesco_genai',
+        category: 'highered',
+        categoryLabel: 'Higher Ed Governance',
+        year: '2023 / 2026',
+        citation: 'UNESCO. (2023). Guidance for generative AI in education and research. United Nations Educational, Scientific and Cultural Organization.',
+        url: 'https://unesdoc.unesco.org/ark:/48223/pf0000386693',
+        takeaway: 'Outlines a human-centered regulatory and pedagogical framework emphasizing data privacy, age/level appropriateness, academic integrity, and equitable access.'
+      },
+      {
+        id: 'who_health_ai',
+        category: 'safety',
+        categoryLabel: 'Healthcare AI Safety & Regulation',
+        year: '2024 / 2026',
+        citation: 'World Health Organization. (2024). Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models. World Health Organization.',
+        url: 'https://www.who.int/publications/i/item/9789240084759',
+        takeaway: 'Examines over 40 clinical and public health risks of large multimodal models—including automation bias, deskilling, data privacy, and hallucinations—offering concrete governance guardrails.'
+      },
+      {
+        id: 'fda_aiml_samd',
+        category: 'safety',
+        categoryLabel: 'Healthcare AI Safety & Regulation',
+        year: '2025 / 2026',
+        citation: 'U.S. Food and Drug Administration. (2025). Artificial intelligence and machine learning (AI/ML)-enabled medical devices & Predetermined Change Control Plans. FDA Center for Devices and Radiological Health.',
+        url: 'https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices',
+        takeaway: 'Details federal lifecycle oversight for adaptive clinical algorithms, essential knowledge for DNP and Healthcare Leadership faculty teaching clinical technology procurement.'
+      },
+      {
+        id: 'nist_ai_rmf',
+        category: 'safety',
+        categoryLabel: 'Healthcare AI Safety & Regulation',
+        year: '2024 / 2026',
+        citation: 'National Institute of Standards and Technology. (2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). U.S. Department of Commerce.',
+        url: 'https://www.nist.gov/itl/ai-risk-management-framework',
+        takeaway: 'Provides an actionable taxonomy (Govern, Map, Measure, Manage) for evaluating confabulation, information integrity, data privacy, and human-AI teaming risks.'
+      },
+      {
+        id: 'vaswani_2017',
+        category: 'foundational',
+        categoryLabel: 'Foundational AI Science',
+        year: '2017',
+        citation: 'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998–6008.',
+        url: 'https://arxiv.org/abs/1706.03762',
+        takeaway: 'Introduces the Transformer self-attention architecture that underpins all modern large language and multimodal models.'
+      },
+      {
+        id: 'lewis_rag_2020',
+        category: 'foundational',
+        categoryLabel: 'Foundational AI Science',
+        year: '2020',
+        citation: 'Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474.',
+        url: 'https://arxiv.org/abs/2005.11401',
+        takeaway: 'Establishes the RAG paradigm used in 2026 clinical and university knowledge systems to ground model outputs in verifiable source documents.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. UI HELPERS & NAVIGATION ROUTING
+    // -------------------------------------------------------------------------
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-usu-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-teal-400/50 flex items-center gap-2.5 transform transition-all duration-300';
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, label = 'Copied to clipboard') {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (err) {
+        showToast('Unable to copy automatically—please select text manually.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function switchView(viewName) {
+      appState.currentView = viewName;
+
+      // Toggle views
+      document.querySelectorAll('.observatory-view').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const activeSection = document.getElementById(`view-${viewName}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      // Update nav tab styling
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('nav-tab-active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      const activeTab = document.getElementById(`tab-${viewName}`);
+      if (activeTab) {
+        activeTab.classList.add('nav-tab-active');
+        activeTab.setAttribute('aria-selected', 'true');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ROLE & FLUENCY LENS FILTERING
+    // -------------------------------------------------------------------------
+    const lensDescriptions = {
+      all: 'Viewing across all United States University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.',
+      nursing: 'Nursing & Health Sciences Lens Active: Highlighting BSN, MSN-FNP, DNP, AACN Essentials Domain 8, clinical simulation, and diagnostic safety callouts.',
+      business: 'Business, Leadership & Education Lens Active: Highlighting organizational AI governance, ROI/risk evaluation, and process-based assessment redesign.',
+      staff: 'Academic Staff & Administration Lens Active: Highlighting advising triage, curriculum accreditation mapping, and FERPA/institutional data guardrails.'
+    };
+
+    document.getElementById('role-lens-select').addEventListener('change', (e) => {
+      appState.roleLens = e.target.value;
+      document.getElementById('lens-description').textContent = lensDescriptions[appState.roleLens];
+      applyRoleHighlights();
+
+      // Contextually orient View 3 Program Track if user switches lens
+      if (appState.roleLens === 'nursing') selectProgramTrack('nursing_grad');
+      if (appState.roleLens === 'business') selectProgramTrack('bus_edu');
+      if (appState.roleLens === 'staff') selectProgramTrack('admin_staff');
+
+      showToast(`Lens updated: ${e.target.options[e.target.selectedIndex].text.split('(')[0].trim()}`);
+    });
+
+    function applyRoleHighlights() {
+      const lens = appState.roleLens;
+      document.querySelectorAll('.role-card').forEach(card => {
+        const roles = card.getAttribute('data-roles') || '';
+        const badge = card.querySelector('.role-badge');
+        if (lens !== 'all' && roles.includes(lens)) {
+          card.classList.add('role-highlight');
+          if (badge) badge.classList.add('role-badge-active');
+        } else {
+          card.classList.remove('role-highlight');
+          if (badge) badge.classList.remove('role-badge-active');
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. VIEW 1 RENDERERS: SCALING SVG & REALITY CHECK
+    // -------------------------------------------------------------------------
+    function setScalingDimension(dim) {
+      appState.scalingDimension = dim;
+      document.querySelectorAll('.scale-dim-btn').forEach(btn => {
+        btn.className = 'scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      const activeBtn = document.getElementById(`scale-btn-${dim}`);
+      if (activeBtn) {
+        activeBtn.className = 'scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white shadow-sm transition';
+      }
+      renderScalingChart();
+    }
+
+    function selectYearNode(idx) {
+      appState.selectedYearIndex = idx;
+      renderScalingChart();
+    }
+
+    function renderScalingChart() {
+      const data = scalingData[appState.scalingDimension];
+      document.getElementById('chart-title').textContent = data.title;
+      document.getElementById('chart-scale-note').textContent = data.scaleNote;
+
+      const svg = document.getElementById('scaling-svg');
+      const coords = [
+        { x: 75, y: 220 - (data.nodes[0].pct * 1.65) },
+        { x: 225, y: 220 - (data.nodes[1].pct * 1.65) },
+        { x: 375, y: 220 - (data.nodes[2].pct * 1.65) },
+        { x: 525, y: 220 - (data.nodes[3].pct * 1.65) }
+      ];
+
+      // Build smooth path
+      const pathD = `M ${coords[0].x} ${coords[0].y} C ${coords[0].x + 65} ${coords[0].y}, ${coords[1].x - 65} ${coords[1].y}, ${coords[1].x} ${coords[1].y} C ${coords[1].x + 65} ${coords[1].y}, ${coords[2].x - 65} ${coords[2].y}, ${coords[2].x} ${coords[2].y} C ${coords[2].x + 65} ${coords[2].y}, ${coords[3].x - 65} ${coords[3].y}, ${coords[3].x} ${coords[3].y}`;
+      const areaD = `${pathD} L ${coords[3].x} 230 L ${coords[0].x} 230 Z`;
+
+      let svgMarkup = `
+        <defs>
+          <linearGradient id="usuAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0D9488" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#0D9488" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <!-- Horizontal Grid Lines -->
+        <line x1="40" y1="55" x2="565" y2="55" stroke="#1E293B" stroke-dasharray="4 4" />
+        <line x1="40" y1="115" x2="565" y2="115" stroke="#1E293B" stroke-dasharray="4 4" />
+        <line x1="40" y1="175" x2="565" y2="175" stroke="#1E293B" stroke-dasharray="4 4" />
+        <line x1="40" y1="230" x2="565" y2="230" stroke="#334155" stroke-width="1.5" />
+
+        <!-- Area & Curve -->
+        <path d="${areaD}" fill="url(#usuAreaGrad)" />
+        <path d="${pathD}" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round" />
+      `;
+
+      data.nodes.forEach((node, i) => {
+        const c = coords[i];
+        const isSelected = i === appState.selectedYearIndex;
+        const ringColor = isSelected ? '#F59E0B' : '#0D9488';
+        const radius = isSelected ? 9 : 6.5;
+
+        svgMarkup += `
+          <g class="cursor-pointer" onclick="selectYearNode(${i})">
+            <line x1="${c.x}" y1="${c.y}" x2="${c.x}" y2="230" stroke="${isSelected ? '#F59E0B' : '#334155'}" stroke-width="${isSelected ? '2' : '1'}" stroke-dasharray="3 3" />
+            <circle cx="${c.x}" cy="${c.y}" r="${radius + 5}" fill="${ringColor}" fill-opacity="${isSelected ? '0.28' : '0'}" />
+            <circle cx="${c.x}" cy="${c.y}" r="${radius}" fill="${isSelected ? '#F59E0B' : '#0F2342'}" stroke="${isSelected ? '#FEF3C7' : '#2DD4BF'}" stroke-width="2.5" />
+            <text x="${c.x}" y="${c.y - 16}" text-anchor="middle" fill="${isSelected ? '#FCD34D' : '#E2E8F0'}" font-size="11" font-weight="700">${node.label}</text>
+            <text x="${c.x}" y="250" text-anchor="middle" fill="${isSelected ? '#FCD34D' : '#94A3B8'}" font-size="12" font-weight="${isSelected ? '700' : '500'}">${node.year}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = svgMarkup;
+
+      // Update Detail Card
+      const activeNode = data.nodes[appState.selectedYearIndex];
+      document.getElementById('scaling-detail-card').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md bg-usu-navy text-white text-xs font-bold">${activeNode.year} Milestone</span>
+          <span class="text-xs font-bold text-usu-tealDark">${activeNode.metric}</span>
+        </div>
+        <h4 class="font-bold text-usu-navy text-base">${activeNode.label}</h4>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${activeNode.summary}</p>
+      `;
+    }
+
+    function toggleRealityView(tab) {
+      appState.realityTab = tab;
+      const btnStudents = document.getElementById('reality-btn-students');
+      const btnClinical = document.getElementById('reality-btn-clinical');
+      if (tab === 'students') {
+        btnStudents.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow';
+        btnClinical.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600';
+      } else {
+        btnClinical.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow';
+        btnStudents.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600';
+      }
+
+      const items = realityPanels[tab];
+      document.getElementById('reality-check-content').innerHTML = items.map(item => `
+        <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700 space-y-1.5">
+          <div class="text-2xl font-bold text-teal-300 serif-heading">${item.stat}</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">${item.label}</div>
+          <p class="text-xs text-slate-300 leading-relaxed pt-1">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. VIEW 2 RENDERERS: ARCHITECTURE STACK & CAPABILITY MATRIX
+    // -------------------------------------------------------------------------
+    function selectArchLayer(idx) {
+      appState.archLayer = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`arch-layer-${i}`);
+        if (i === idx) {
+          btn.className = 'arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-usu-teal bg-teal-50/60 transition shadow-sm';
+        } else {
+          btn.className = 'arch-layer-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition';
+        }
+      }
+
+      const layer = archLayersData[idx];
+      document.getElementById('arch-detail-panel').innerHTML = `
+        <div class="space-y-1 border-b border-slate-200 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">${layer.tier}</span>
+          <h4 class="serif-heading text-xl font-bold text-usu-navy">${layer.title}</h4>
+        </div>
+        <div class="space-y-4 text-xs sm:text-sm">
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <div class="font-bold text-usu-navy mb-1">How It Works (Plain-English Mechanism)</div>
+            <p class="text-slate-700 leading-relaxed">${layer.mechanism}</p>
+          </div>
+          <div class="bg-teal-50/80 p-4 rounded-xl border border-teal-200">
+            <div class="font-bold text-usu-tealDark mb-1">Higher Ed &amp; Clinical Value</div>
+            <p class="text-slate-800 leading-relaxed">${layer.academicUtility}</p>
+          </div>
+          <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200">
+            <div class="font-bold text-usu-gold mb-1">Key Failure Mode &amp; Faculty Guardrail</div>
+            <p class="text-slate-800 leading-relaxed">${layer.failureMode}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterModality(mod) {
+      appState.modalityFilter = mod;
+      document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+        btn.className = 'mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      event.target.className = 'mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-usu-navy text-white';
+      renderModalityGrid();
+    }
+
+    function renderModalityGrid() {
+      const filtered = appState.modalityFilter === 'all'
+        ? modalityItems
+        : modalityItems.filter(m => m.category === appState.modalityFilter);
+
+      document.getElementById('modality-grid').innerHTML = filtered.map(m => `
+        <div class="rounded-xl p-5 border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${m.badgeColor}">${m.badge}</span>
+            <h4 class="font-bold text-usu-navy text-base leading-snug">${m.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-200 text-xs text-slate-800">
+            <strong class="text-usu-tealDark">USU Context:</strong> ${m.usuRelevance}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. VIEW 3 RENDERERS: PROGRAM TRACKS & AUDIT SIMULATOR
+    // -------------------------------------------------------------------------
+    function selectProgramTrack(track) {
+      appState.programTrack = track;
+      document.querySelectorAll('.prog-track-btn').forEach(btn => {
+        btn.className = 'prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      const activeBtn = document.getElementById(`prog-btn-${track}`);
+      if (activeBtn) {
+        activeBtn.className = 'prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+      }
+
+      const cards = programTracksData[track];
+      document.getElementById('program-track-content').innerHTML = cards.map(c => `
+        <div class="rounded-xl p-5 border border-slate-200 bg-slate-50/60 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-usu-navy text-white text-[11px] font-semibold">${c.tag}</span>
+          <h4 class="font-bold text-usu-navy text-base">${c.title}</h4>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-lg bg-white border border-slate-200 text-slate-600">
+              <strong class="text-slate-800">Legacy Approach:</strong> ${c.shiftFrom}
+            </div>
+            <div class="p-3 rounded-lg bg-teal-50/80 border border-teal-200 text-slate-800">
+              <strong class="text-usu-tealDark">2026 Competency Shift:</strong> ${c.shiftTo}
+            </div>
+          </div>
+          <div class="pt-2 text-xs text-usu-gold font-medium">
+            <strong>Actionable Classroom / Unit Step:</strong> ${c.actionItem}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAuditOverlay() {
+      appState.auditRevealed = !appState.auditRevealed;
+      const btn = document.getElementById('audit-toggle-btn');
+      const flaw1 = document.getElementById('sim-flaw-1');
+      const flaw2 = document.getElementById('sim-flaw-2');
+      const detailsList = document.getElementById('audit-details-list');
+      const statusText = document.getElementById('audit-status-text');
+
+      if (appState.auditRevealed) {
+        btn.textContent = 'Hide Verification Audit';
+        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-navy text-white shadow-sm transition shrink-0';
+        flaw1.classList.add('bg-red-950/80', 'border', 'border-red-500/60');
+        flaw2.classList.add('bg-red-950/80', 'border', 'border-red-500/60');
+        detailsList.classList.remove('hidden');
+        statusText.innerHTML = '<strong>Audit Complete:</strong> Two critical errors were embedded beneath accurate baseline pharmacology.';
+      } else {
+        btn.textContent = 'Reveal Faculty Verification Audit';
+        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0';
+        flaw1.classList.remove('bg-red-950/80', 'border', 'border-red-500/60');
+        flaw2.classList.remove('bg-red-950/80', 'border', 'border-red-500/60');
+        detailsList.classList.add('hidden');
+        statusText.innerHTML = 'Notice how Point 1 (apixaban ABC dosing criteria) is <strong>clinically accurate</strong>. That accuracy builds user trust ("automation bias"), making subtle errors in Points 2 and 3 easy to overlook. Click <strong>"Reveal Faculty Verification Audit"</strong> to inspect the hidden hazards.';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. VIEW 4 RENDERERS: PROMPT SANDBOX & SYLLABUS BUILDER
+    // -------------------------------------------------------------------------
+    function renderPromptSandbox() {
+      const listContainer = document.getElementById('prompt-selector-list');
+      listContainer.innerHTML = promptProtocols.map(p => {
+        const active = p.id === appState.selectedPromptId;
+        return `
+          <button onclick="selectPromptProtocol('${p.id}')" class="w-full text-left p-4 rounded-xl border transition ${active ? 'border-2 border-usu-teal bg-teal-50/60 shadow-sm' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+            <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-usu-tealDark' : 'text-slate-500'}">${p.roleTag}</div>
+            <div class="font-bold text-usu-navy text-sm mt-0.5">${p.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activePrompt = promptProtocols.find(p => p.id === appState.selectedPromptId);
+      document.getElementById('prompt-inspector-content').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">${activePrompt.roleTag}</span>
+            <h3 class="serif-heading text-lg sm:text-xl font-bold text-usu-navy">${activePrompt.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${activePrompt.summary}</p>
+          </div>
+          <button onclick="copyPromptProtocol()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white hover:bg-usu-tealDark shadow-sm transition flex items-center gap-1.5 shrink-0 self-start">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copy Structured Prompt</span>
+          </button>
+        </div>
+
+        <!-- Before vs After Anatomy -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200 text-xs space-y-1.5">
+            <div class="font-bold text-red-800 uppercase tracking-wider">Weak / Underspecified Prompt</div>
+            <p class="font-mono text-slate-800 bg-white/80 p-2 rounded border border-red-100">${activePrompt.beforePrompt}</p>
+            <p class="text-slate-700"><strong>Why it fails:</strong> ${activePrompt.beforeFlaw}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs space-y-1.5">
+            <div class="font-bold text-usu-tealDark uppercase tracking-wider">Why the Structured Protocol Works</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Assigns explicit disciplinary &amp; pedagogical role</li>
+              <li>Enforces stage-gating or strict source grounding</li>
+              <li>Embeds verification checklists for human oversight</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ready-to-Adapt Prompt Template</div>
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono whitespace-pre-wrap leading-relaxed border border-slate-700 overflow-x-auto">${activePrompt.afterPrompt}</pre>
+        </div>
+      `;
+    }
+
+    function selectPromptProtocol(id) {
+      appState.selectedPromptId = id;
+      renderPromptSandbox();
+    }
+
+    function copyPromptProtocol() {
+      const activePrompt = promptProtocols.find(p => p.id === appState.selectedPromptId);
+      if (activePrompt) {
+        copyTextToClipboard(activePrompt.afterPrompt, 'Structured prompt copied to clipboard');
+      }
+    }
+
+    function selectSyllabusTier(tier) {
+      appState.syllabusTier = tier;
+      document.querySelectorAll('.syl-tier-btn').forEach(btn => {
+        btn.className = 'syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      const activeBtn = document.getElementById(`syl-btn-${tier}`);
+      if (activeBtn) {
+        activeBtn.className = 'syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+      }
+
+      const data = syllabusTiers[tier];
+      document.getElementById('syllabus-policy-box').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${data.color}">${data.badge}</span>
+          <button onclick="copySyllabusText()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white hover:bg-slate-800 transition flex items-center gap-1.5 self-start">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copy Syllabus Statement</span>
+          </button>
+        </div>
+        <p class="text-xs text-slate-600"><strong>Best Fit:</strong> ${data.useCase}</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-serif">
+          ${data.text}
+        </div>
+      `;
+    }
+
+    function copySyllabusText() {
+      const data = syllabusTiers[appState.syllabusTier];
+      if (data) {
+        copyTextToClipboard(data.text, 'Syllabus AI statement copied to clipboard');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. VIEW 5 RENDERERS: SCHOLARLY REFERENCE DESK
+    // -------------------------------------------------------------------------
+    function filterReferences(cat) {
+      appState.refCategory = cat;
+      document.querySelectorAll('.ref-cat-btn').forEach(btn => {
+        btn.className = 'ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      event.target.className = 'ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+      renderReferences();
+    }
+
+    function renderReferences() {
+      const query = (document.getElementById('ref-search-input').value || '').toLowerCase().trim();
+      const filtered = scholarlyReferences.filter(ref => {
+        const matchesCat = appState.refCategory === 'all' || ref.category === appState.refCategory;
+        const matchesQuery = !query ||
+          ref.citation.toLowerCase().includes(query) ||
+          ref.takeaway.toLowerCase().includes(query) ||
+          ref.categoryLabel.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const container = document.getElementById('references-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-xl p-8 border border-slate-200 text-center text-sm text-slate-500">
+            No scholarly entries matched your search filter. Try clearing the search box or selecting "All Sources".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ref => `
+        <article class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:border-slate-300 transition space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-usu-navy border border-slate-200">${ref.categoryLabel}</span>
+              <span class="text-xs font-semibold text-slate-500">${ref.year}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="copyCitationById('${ref.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-usu-tealDark hover:bg-teal-100 border border-teal-200 transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Citation (APA 7th)</span>
+              </button>
+              <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                Source Link ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-900 font-serif leading-relaxed pl-4 border-l-2 border-usu-navy/30">
+            ${ref.citation} <span class="text-usu-tealDark break-all">${ref.url}</span>
+          </p>
+
+          <div class="bg-slate-50 rounded-lg p-3 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-usu-navy">Key Academic &amp; Clinical Relevance:</strong> ${ref.takeaway}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function copyCitationById(id) {
+      const ref = scholarlyReferences.find(r => r.id === id);
+      if (ref) {
+        copyTextToClipboard(`${ref.citation} ${ref.url}`, 'APA 7th citation copied to clipboard');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. INITIALIZE OBSERVATORY ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderScalingChart();
+      toggleRealityView('students');
+      selectArchLayer(3);
+      renderModalityGrid();
+      selectProgramTrack('nursing_grad');
+      renderPromptSandbox();
+      selectSyllabusTier('tier2');
+      renderReferences();
+      applyRoleHighlights();
+    });
+  </script>
+</body>
+</html>

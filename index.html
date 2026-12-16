@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDU AI Hub — A Project by Center For Applied AI</title>
+  <meta name="description" content="A launch hub for AI learning artifacts for higher-education faculty and staff. Browse hub pages and external resources, take notes, and rate each artifact.">
+  <meta property="og:title" content="EDU AI Hub — A Project by Center For Applied AI">
+  <meta property="og:description" content="A launch hub for AI learning artifacts: browse pages and external resources, take notes, and rate each artifact.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312304e'/%3E%3Cpath d='M32 14 54 25 32 36 10 25z' fill='%23e5a33d'/%3E%3Cpath d='M18 29v9c0 4 6.3 8 14 8s14-4 14-8v-9l-14 7z' fill='%23f4d9a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#grid">Skip to content</a>
+
+  <!-- ======= Top bar ======= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30">
+            <rect width="64" height="64" rx="14" fill="#12304e"/>
+            <path d="M32 14 54 25 32 36 10 25z" fill="#e5a33d"/>
+            <path d="M18 29v9c0 4 6.3 8 14 8s14-4 14-8v-9l-14 7z" fill="#f4d9a6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">EDU AI Hub</span>
+          <span class="brand-sub">A Project by Center For Applied AI</span>
+        </span>
+      </a>
+      <nav class="topbar-links" aria-label="External">
+        <a href="https://www.centerforappliedai.com" target="_blank" rel="noopener">Center For Applied AI ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= Hero ======= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">Center For Applied AI · Resource Launch Hub</p>
+      <h1 class="hero-title">AI learning, organized<br>and ready when you are.</h1>
+      <p class="hero-lede">
+        A curated launch point for AI explainers, briefings, and hubs built for higher-education
+        faculty and staff. Open an artifact, take your own notes, and rate what you find useful.
+      </p>
+      <dl class="hero-stats">
+        <div class="stat"><dt>Resources</dt><dd id="statResources">–</dd></div>
+        <div class="stat"><dt>Your notes</dt><dd id="statNotes">–</dd></div>
+        <div class="stat"><dt>Avg. rating</dt><dd id="statRating">–</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ======= Toolbar ======= -->
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="searchbox">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M10.5 3a7.5 7.5 0 1 1 0 15c-1.8 0-3.5-.7-4.8-1.8L2 20l3.8-3.7A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search resources…  ( / )" aria-label="Search resources">
+        </div>
+        <div class="chips" id="typeChips" role="group" aria-label="Filter by type"></div>
+        <label class="sortbox">
+          <span class="sort-label">Sort</span>
+          <select id="sortSelect" aria-label="Sort resources">
+            <option value="added">Recently added</option>
+            <option value="title">Title A–Z</option>
+            <option value="rating">Highest rated</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar-row">
+        <div class="chips tags" id="tagChips" role="group" aria-label="Filter by topic"></div>
+        <div class="data-actions">
+          <button id="exportBtn" class="ghost-btn" type="button" title="Download a JSON backup of your notes and ratings">Export my data</button>
+          <button id="importBtn" class="ghost-btn" type="button" title="Import a previously exported JSON backup">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount" role="status"></p>
+
+    <!-- ======= Card grid ======= -->
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <div id="empty" class="empty" hidden>
+      <p><strong>No resources match your filters.</strong></p>
+      <p>Try a different search term, or clear the topic and type filters.</p>
+      <button id="clearFiltersBtn" class="ghost-btn" type="button">Clear all filters</button>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <p>© 2025 Center For Applied AI · <a href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a></p>
+    <p class="footer-note">Notes and ratings are saved privately in your browser. Use “Export my data” to move them between devices.</p>
+  </footer>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ======= Card template ======= -->
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-top">
+        <span class="badge"></span>
+        <span class="card-added"></span>
+      </div>
+      <h2 class="card-title"><a class="card-link" href="#">Resource title</a></h2>
+      <p class="card-desc"></p>
+      <div class="card-tags"></div>
+      <div class="card-meta"><span class="card-source"></span></div>
+      <div class="card-actions">
+        <div class="rating" role="group" aria-label="Rate this resource"></div>
+        <div class="action-buttons">
+          <button class="ghost-btn notes-toggle" type="button" aria-expanded="false">Notes <span class="notes-dot" hidden title="You have notes on this resource">●</span></button>
+          <a class="open-btn" href="#">Open <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="notes-panel" hidden>
+        <label class="notes-label">
+          <span class="notes-heading">Your notes</span>
+          <span class="notes-saved" aria-live="polite"></span>
+        </label>
+        <textarea class="notes-text" rows="5" placeholder="What stood out? How will you use this? Notes save automatically and stay in your browser."></textarea>
+        <div class="notes-footer">
+          <button class="text-btn notes-clear" type="button">Clear notes</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <noscript>
+    <p class="noscript-note">
+      This hub requires JavaScript to render the resource cards.
+      All artifacts remain directly accessible from this page's file listing.
+    </p>
+  </noscript>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
