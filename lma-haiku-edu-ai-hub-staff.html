@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Horizons | Higher Education Faculty &amp; Staff AI Hub</title>
+<title>PCU AI Horizons | Park City University Faculty &amp; Staff Hub</title>
 <meta name="description" content="An AI awareness and understanding hub for higher education faculty and staff, with a bias toward nursing and medical education.">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style>
@@ -12,7 +12,7 @@
   .fade-in { animation: fadeIn .35s ease both; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
   .bar { transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
-  .tab-active { background:#0b3b6f; color:#fff; }
+  .tab-active { background:#0F2342; color:#fff; }
   details summary { cursor: pointer; list-style: none; }
   details summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
@@ -27,13 +27,19 @@
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
 <!-- HEADER -->
-<header class="bg-[#0b3b6f] text-white sticky top-0 z-40 shadow-md">
+<header class="bg-[#0F2342] text-white sticky top-0 z-40 shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
     <a href="#home" class="flex items-center gap-3">
-      <span class="grid place-items-center w-10 h-10 rounded-lg bg-amber-400 text-[#0b3b6f] font-black">AI</span>
+      <svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Park City University logo">
+  <title>Park City University</title>
+  <path d="M32 3 L57 11 V30 C57 45 46.5 54.5 32 60 C17.5 54.5 7 45 7 30 V11 Z" fill="#0F2342" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="45.5" cy="16.5" r="3.4" fill="#E5A33D"/>
+  <path d="M11.5 39 L21.5 24.5 L28 32.5 L36.5 20.5 L49.5 39 Z" fill="#0D9488"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#F8FAFC">PCU</text>
+        </svg>
       <span class="leading-tight">
-        <span class="block font-bold text-lg">AI Horizons – 2026</span>
-        <span class="block text-xs text-blue-200">Higher Education · Faculty &amp; Staff Hub</span>
+        <span class="block font-bold text-lg">PCU AI Horizons – 2026</span>
+        <span class="block text-xs text-slate-300">Park City University · Higher Education · Faculty &amp; Staff Hub</span>
       </span>
     </a>
     <button id="menuBtn" class="xl:hidden px-3 py-2 rounded bg-white/10 hover:bg-white/20" aria-label="Toggle menu" aria-expanded="false">Menu</button>
@@ -68,22 +74,22 @@
 
 <!-- ============ HOME ============ -->
 <section data-view="home" class="view">
-  <div class="bg-gradient-to-br from-[#0b3b6f] via-[#124f8f] to-[#1d6fb8] text-white">
+  <div class="bg-gradient-to-br from-[#0F2342] via-[#0F766E] to-[#0D9488] text-white">
     <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-10 items-center">
       <div class="fade-in">
-        <p class="inline-block text-xs font-semibold tracking-widest uppercase bg-amber-400 text-[#0b3b6f] px-3 py-1 rounded-full">2026 Faculty &amp; Staff Edition</p>
+        <p class="inline-block text-xs font-semibold tracking-widest uppercase bg-[#e5a33d] text-[#0F2342] px-3 py-1 rounded-full">2026 Faculty &amp; Staff Edition</p>
         <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mt-5">The AI Epoch Has Arrived in Higher Education</h1>
-        <p class="mt-5 text-lg text-blue-100">AI is no longer a future topic. It is changing how we teach, how we assess, how our graduates practice, and how our research is produced. This hub gives every faculty and staff member a shared, grounded understanding of what AI is, how fast it is moving, and what it means for nursing, medicine, and the health professions.</p>
+        <p class="mt-5 text-lg text-slate-300">AI is no longer a future topic. It is changing how we teach, how we assess, how our graduates practice, and how our research is produced. This hub gives every faculty and staff member a shared, grounded understanding of what AI is, how fast it is moving, and what it means for nursing, medicine, and the health professions.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#pace" class="px-5 py-3 rounded-lg bg-amber-400 text-[#0b3b6f] font-semibold hover:bg-amber-300">Start with the Rate of Change</a>
+          <a href="#pace" class="px-5 py-3 rounded-lg bg-[#e5a33d] text-[#0F2342] font-semibold hover:bg-[#f0bd62]">Start with the Rate of Change</a>
           <a href="#health" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">Nursing &amp; Medicine Focus</a>
         </div>
       </div>
       <div class="fade-in grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="1000" data-suffix="+">0</p><p class="text-sm text-blue-100 mt-1">FDA-listed AI-enabled medical devices authorized</p></div>
-        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="100" data-suffix="M+">0</p><p class="text-sm text-blue-100 mt-1">ChatGPT monthly users within two months of launch (2023), one of the fastest consumer adoption curves on record</p></div>
-        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="14" data-suffix="%">0</p><p class="text-sm text-blue-100 mt-1">Average productivity gain for customer-support agents using generative AI (Brynjolfsson, Li &amp; Raymond, 2023)</p></div>
-        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold">Every</p><p class="text-sm text-blue-100 mt-1">Discipline on campus is affected, not only computer science</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="1000" data-suffix="+">0</p><p class="text-sm text-slate-300 mt-1">FDA-listed AI-enabled medical devices authorized</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="100" data-suffix="M+">0</p><p class="text-sm text-slate-300 mt-1">ChatGPT monthly users within two months of launch (2023), one of the fastest consumer adoption curves on record</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold" data-count="14" data-suffix="%">0</p><p class="text-sm text-slate-300 mt-1">Average productivity gain for customer-support agents using generative AI (Brynjolfsson, Li &amp; Raymond, 2023)</p></div>
+        <div class="bg-white/10 rounded-xl p-5 backdrop-blur"><p class="text-3xl font-bold">Every</p><p class="text-sm text-slate-300 mt-1">Discipline on campus is affected, not only computer science</p></div>
       </div>
     </div>
   </div>
@@ -91,39 +97,39 @@
   <div class="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-6">
     <a href="#pace" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">⏱️</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">1. How fast is it changing?</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">1. How fast is it changing?</h3>
       <p class="text-slate-600 mt-2 text-sm">A timeline of breakthroughs from 2017 to today, and why a tool you learned last year may already be outdated.</p>
     </a>
     <a href="#power" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">⚡</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">2. What can it do?</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">2. What can it do?</h3>
       <p class="text-slate-600 mt-2 text-sm">Explore AI's power and breadth across language, vision, prediction, and autonomous action.</p>
     </a>
     <a href="#technology" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">🧠</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">3. How does it work?</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">3. How does it work?</h3>
       <p class="text-slate-600 mt-2 text-sm">A plain-language technology primer and searchable glossary for non-specialists.</p>
     </a>
     <a href="#higher-ed" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">🎓</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">4. Why it matters to higher ed</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">4. Why it matters to higher ed</h3>
       <p class="text-slate-600 mt-2 text-sm">How AI is reshaping teaching, assessment, research, student support, and the academic workforce.</p>
     </a>
     <a href="#health" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">🩺</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">5. Nursing &amp; medicine</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">5. Nursing &amp; medicine</h3>
       <p class="text-slate-600 mt-2 text-sm">Clinical AI, documentation, simulation, and the competencies our graduates need at the bedside.</p>
     </a>
     <a href="#skills" class="card-link bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition">
       <div class="text-3xl mb-3" aria-hidden="true">🧭</div>
-      <h3 class="font-bold text-lg text-[#0b3b6f]">6. Build your skills</h3>
+      <h3 class="font-bold text-lg text-[#0F2342]">6. Build your skills</h3>
       <p class="text-slate-600 mt-2 text-sm">Self-paced skill pathways you can dip into at any time. Track your own progress; nothing is graded.</p>
     </a>
   </div>
 
   <div class="bg-amber-50 border-y border-amber-200">
     <div class="max-w-4xl mx-auto px-4 py-10 text-center">
-      <h2 class="text-2xl font-bold text-[#0b3b6f]">Why this matters now</h2>
+      <h2 class="text-2xl font-bold text-[#0F2342]">Why this matters now</h2>
       <p class="mt-3 text-slate-700">Our students will enter workplaces where AI is already embedded in electronic health records, imaging, triage, scheduling, and clinical documentation. Our faculty will be asked to assess work that AI can draft in seconds. Our staff will be asked to run services that depend on tools they did not choose. Awareness is no longer optional; it is part of professional competence and institutional stewardship.</p>
     </div>
   </div>
@@ -133,15 +139,15 @@
 <section data-view="pace" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 1</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">The Rate of Change</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">The Rate of Change</h1>
     <p class="mt-4 text-lg text-slate-600">AI capability has moved faster than most institutional planning cycles. Compare the timeline below with your curriculum review calendar, accreditation cycle, or the length of a typical tenure clock.</p>
   </header>
   <div class="max-w-5xl mx-auto px-4 pb-16">
-    <ol class="relative border-l-4 border-[#1d6fb8] ml-3 space-y-8" id="timeline"></ol>
+    <ol class="relative border-l-4 border-[#0F766E] ml-3 space-y-8" id="timeline"></ol>
 
     <div class="mt-12 grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-lg text-[#0b3b6f]">Why the pace matters for us</h3>
+        <h3 class="font-bold text-lg text-[#0F2342]">Why the pace matters for us</h3>
         <ul class="mt-3 space-y-2 text-slate-700 text-sm list-disc pl-5">
           <li>Policies written in 2023 often assumed text-only tools; today's systems process images, audio, video, and code.</li>
           <li>Curriculum built on a tool's current interface can become obsolete within a single academic year.</li>
@@ -150,7 +156,7 @@
         </ul>
       </div>
       <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-lg text-[#0b3b6f]">Try this reflection</h3>
+        <h3 class="font-bold text-lg text-[#0F2342]">Try this reflection</h3>
         <p class="mt-3 text-sm text-slate-700">Pick one course or service you own. List the assignments, workflows, or decisions that would change if a capable AI assistant were available to every student tomorrow. Which parts would still be valuable? Those are the parts to protect and strengthen.</p>
         <p class="mt-3 text-xs text-slate-500">Timeline entries are summarized from public sources listed in the Reference Library. Verify specifics before citing.</p>
       </div>
@@ -162,14 +168,14 @@
 <section data-view="power" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 2</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Power &amp; Breadth</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">Power &amp; Breadth</h1>
     <p class="mt-4 text-lg text-slate-600">AI is not one tool. It is a family of capabilities applied across nearly every profession. Select a capability area to see what it does, where it already appears in health care and higher education, and what risks come with it.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16">
     <div id="capTabs" class="flex flex-wrap gap-2 mb-6"></div>
     <div id="capPanel" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 fade-in"></div>
 
-    <h2 class="text-2xl font-bold text-[#0b3b6f] mt-14 mb-4">Breadth: where AI already touches our mission</h2>
+    <h2 class="text-2xl font-bold text-[#0F2342] mt-14 mb-4">Breadth: where AI already touches our mission</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="breadthGrid"></div>
   </div>
 </section>
@@ -178,13 +184,13 @@
 <section data-view="technology" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Dimension 3</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">The Technology, in Plain Language</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">The Technology, in Plain Language</h1>
     <p class="mt-4 text-lg text-slate-600">You do not need to build models to make sound decisions about them. You do need a working vocabulary and a mental model of how these systems produce their outputs, including where they fail.</p>
   </header>
   <div class="max-w-5xl mx-auto px-4 pb-16 space-y-10">
 
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="text-xl font-bold text-[#0b3b6f]">A simple mental model</h2>
+      <h2 class="text-xl font-bold text-[#0F2342]">A simple mental model</h2>
       <div class="mt-5 grid md:grid-cols-4 gap-3 text-center text-sm">
         <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">1. Data</p><p class="text-slate-600 mt-1">Text, images, records, and signals collected at massive scale</p></div>
         <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold">2. Training</p><p class="text-slate-600 mt-1">Model adjusts billions of parameters to predict patterns</p></div>
@@ -195,13 +201,13 @@
     </div>
 
     <div>
-      <h2 class="text-xl font-bold text-[#0b3b6f] mb-4">Glossary (searchable)</h2>
-      <input id="glossSearch" type="search" placeholder="Search terms, e.g. hallucination, RAG, bias..." class="w-full md:w-96 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1d6fb8]">
+      <h2 class="text-xl font-bold text-[#0F2342] mb-4">Glossary (searchable)</h2>
+      <input id="glossSearch" type="search" placeholder="Search terms, e.g. hallucination, RAG, bias..." class="w-full md:w-96 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F766E]">
       <div id="glossary" class="mt-5 grid md:grid-cols-2 gap-3"></div>
     </div>
 
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="text-xl font-bold text-[#0b3b6f]">Known limitations every user should expect</h2>
+      <h2 class="text-xl font-bold text-[#0F2342]">Known limitations every user should expect</h2>
       <div class="mt-4 grid md:grid-cols-2 gap-4 text-sm text-slate-700">
         <details class="bg-slate-50 rounded-lg p-4" open><summary class="font-semibold flex justify-between">Hallucination <span class="chev">▼</span></summary><p class="mt-2">Confident, fluent, false statements, including invented citations and drug doses. Always verify against primary sources.</p></details>
         <details class="bg-slate-50 rounded-lg p-4"><summary class="font-semibold flex justify-between">Bias and representativeness <span class="chev">▼</span></summary><p class="mt-2">Outputs reflect the data they learned from. Clinical datasets often under-represent certain populations, which can propagate inequity.</p></details>
@@ -218,35 +224,35 @@
 <section data-view="higher-ed" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Context</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">How AI Is Changing the Face of Higher Education</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">How AI Is Changing the Face of Higher Education</h1>
     <p class="mt-4 text-lg text-slate-600">AI touches the whole university enterprise. The question is no longer whether it will change our work, but which changes we shape deliberately and which we absorb by default.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16 grid md:grid-cols-2 gap-6">
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Teaching &amp; learning</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Teaching &amp; learning</h3>
       <p class="mt-2 text-sm text-slate-700">Students use AI for drafting, explanation, tutoring, translation, and coding. The pedagogical shift is from producing text to evaluating, revising, and justifying it. Assignments that test only final output lose diagnostic value.</p>
     </article>
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Assessment &amp; academic integrity</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Assessment &amp; academic integrity</h3>
       <p class="mt-2 text-sm text-slate-700">AI detectors are unreliable and can produce false accusations. Stronger approaches include process evidence, oral defense, in-class application, clearly stated AI-use policies per assignment, and authentic performance tasks.</p>
     </article>
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Research &amp; scholarship</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Research &amp; scholarship</h3>
       <p class="mt-2 text-sm text-slate-700">AI accelerates literature review, coding of qualitative data, and analysis. It also raises concerns about fabricated references, authorship, reproducibility, and peer-review confidentiality. Journals and funders are issuing disclosure rules.</p>
     </article>
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Student success &amp; access</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Student success &amp; access</h3>
       <p class="mt-2 text-sm text-slate-700">Always-available tutoring, advising chatbots, and early-alert analytics can widen access. They can also deepen inequity if access to premium tools, digital literacy, or human contact is uneven.</p>
     </article>
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Administration &amp; operations</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Administration &amp; operations</h3>
       <p class="mt-2 text-sm text-slate-700">Admissions, finance, HR, facilities, and IT are adopting AI for routing, forecasting, and document work. Human oversight, auditability, and clear accountability are essential when decisions affect people.</p>
     </article>
     <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-[#0b3b6f]">Workforce &amp; the value of expertise</h3>
+      <h3 class="text-lg font-bold text-[#0F2342]">Workforce &amp; the value of expertise</h3>
       <p class="mt-2 text-sm text-slate-700">Routine information tasks are being automated; judgment, mentorship, ethical reasoning, and contextual expertise become more valuable. Our graduates must be able to supervise, verify, and improve AI output in their fields.</p>
     </article>
-    <div class="md:col-span-2 bg-[#0b3b6f] text-white rounded-xl p-6">
+    <div class="md:col-span-2 bg-[#0F2342] text-white rounded-xl p-6">
       <h3 class="text-lg font-bold">Why faculty and staff must build skills now</h3>
       <ul class="mt-3 grid md:grid-cols-2 gap-2 text-sm text-blue-50 list-disc pl-5">
         <li>To set clear, defensible AI-use expectations in courses and programs</li>
@@ -264,14 +270,14 @@
 <section data-view="health" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Priority Focus</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">AI in Nursing &amp; Medicine</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">AI in Nursing &amp; Medicine</h1>
     <p class="mt-4 text-lg text-slate-600">Health professions education carries the highest stakes for AI literacy. Our graduates will work alongside systems that inform diagnosis, dosing, documentation, and triage. They must know when to trust, when to question, and when to escalate.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16 space-y-10">
 
     <div class="grid md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-xl p-6 border-t-4 border-[#1d6fb8] shadow-sm">
-        <h3 class="font-bold text-[#0b3b6f]">Clinical AI in practice</h3>
+      <div class="bg-white rounded-xl p-6 border-t-4 border-[#0F766E] shadow-sm">
+        <h3 class="font-bold text-[#0F2342]">Clinical AI in practice</h3>
         <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
           <li>Imaging triage and detection (radiology, pathology, dermatology, ophthalmology)</li>
           <li>Sepsis and deterioration early-warning models embedded in EHRs</li>
@@ -280,8 +286,8 @@
           <li>Clinical decision support and medication safety alerts</li>
         </ul>
       </div>
-      <div class="bg-white rounded-xl p-6 border-t-4 border-amber-400 shadow-sm">
-        <h3 class="font-bold text-[#0b3b6f]">Nursing-specific concerns</h3>
+      <div class="bg-white rounded-xl p-6 border-t-4 border-[#e5a33d] shadow-sm">
+        <h3 class="font-bold text-[#0F2342]">Nursing-specific concerns</h3>
         <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
           <li>Alert fatigue from predictive tools and its effect on vigilance</li>
           <li>Documentation accuracy when AI drafts assessments</li>
@@ -291,7 +297,7 @@
         </ul>
       </div>
       <div class="bg-white rounded-xl p-6 border-t-4 border-emerald-500 shadow-sm">
-        <h3 class="font-bold text-[#0b3b6f]">Medical education applications</h3>
+        <h3 class="font-bold text-[#0F2342]">Medical education applications</h3>
         <ul class="mt-3 text-sm text-slate-700 space-y-2 list-disc pl-5">
           <li>Simulated patients and virtual clinical cases</li>
           <li>Feedback on clinical reasoning and communication</li>
@@ -303,7 +309,7 @@
     </div>
 
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="text-xl font-bold text-[#0b3b6f]">Teaching the verification habit</h2>
+      <h2 class="text-xl font-bold text-[#0F2342]">Teaching the verification habit</h2>
       <p class="mt-2 text-sm text-slate-700">A practical classroom exercise: give students an AI-generated care plan or differential that contains deliberate errors. Ask them to identify unsafe content, cite the evidence for each claim, and rewrite the plan. This builds the skill most relevant to safe practice: <em>interrogating</em> machine output rather than accepting it.</p>
       <div class="mt-5 grid md:grid-cols-4 gap-3 text-center text-sm">
         <div class="bg-slate-50 rounded p-3"><p class="font-semibold">Verify</p><p class="text-slate-600 text-xs">Check facts against primary sources</p></div>
@@ -315,7 +321,7 @@
 
     <div class="grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-        <h3 class="font-bold text-[#0b3b6f]">Evidence milestones to know</h3>
+        <h3 class="font-bold text-[#0F2342]">Evidence milestones to know</h3>
         <ul class="mt-3 text-sm text-slate-700 space-y-2">
           <li><strong>2019:</strong> Machine learning's emerging role in medicine is synthesized for clinicians (Rajkomar, Dean &amp; Kohane, NEJM).</li>
           <li><strong>2023:</strong> General-purpose LLMs reach passing-level performance on USMLE-style questions (Kung et al., PLOS Digital Health).</li>
@@ -324,7 +330,7 @@
         </ul>
       </div>
       <div class="bg-amber-50 rounded-xl border border-amber-200 p-6">
-        <h3 class="font-bold text-[#0b3b6f]">Caution: benchmarks are not bedside performance</h3>
+        <h3 class="font-bold text-[#0F2342]">Caution: benchmarks are not bedside performance</h3>
         <p class="mt-3 text-sm text-slate-700">Passing an exam or scoring well on a QA benchmark does not establish safety in real clinical workflows. Prospective evaluation, subgroup performance, monitoring for drift, and human factors testing are what determine whether a tool is fit for use. Our graduates should ask those questions.</p>
       </div>
     </div>
@@ -335,32 +341,32 @@
 <section data-view="responsible" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Governance</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Responsible Use &amp; Institutional Expectations</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">Responsible Use &amp; Institutional Expectations</h1>
     <p class="mt-4 text-lg text-slate-600">Responsible use is a shared responsibility across faculty, staff, students, and leadership. These principles offer a common baseline. Institutional policy governs specifics; check with the appropriate office before adopting any tool.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">1. Protect data</h3><p class="text-sm text-slate-700 mt-2">Never enter identifiable student, patient, personnel, or unpublished research data into tools that are not approved for that data class.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">2. Keep humans accountable</h3><p class="text-sm text-slate-700 mt-2">A person remains responsible for every grade, clinical decision, publication, and administrative action, regardless of AI assistance.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">3. Verify before you rely</h3><p class="text-sm text-slate-700 mt-2">Treat AI output as an unverified draft until checked against authoritative sources. Verify every citation exists.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">4. Disclose transparently</h3><p class="text-sm text-slate-700 mt-2">State when and how AI was used in teaching materials, scholarship, and institutional documents, consistent with venue and policy requirements.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">5. Be equitable</h3><p class="text-sm text-slate-700 mt-2">Consider who has access, who is harmed when a tool fails, and whether policies place burdens unevenly on students with fewer resources.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">6. Be transparent with students</h3><p class="text-sm text-slate-700 mt-2">Publish clear, assignment-level AI expectations. Ambiguity harms honest students most.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">7. Evaluate before adopting</h3><p class="text-sm text-slate-700 mt-2">Ask about intended use, validation evidence, data handling, bias testing, update practices, and exit options before any pilot.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">8. Monitor over time</h3><p class="text-sm text-slate-700 mt-2">Models change. Re-check performance and policy fit on a regular schedule, not just at purchase.</p></div>
-    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0b3b6f]">9. Protect professional identity</h3><p class="text-sm text-slate-700 mt-2">Keep the development of judgment, writing, and reasoning central. Use AI to extend expertise, not to replace the process that builds it.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">1. Protect data</h3><p class="text-sm text-slate-700 mt-2">Never enter identifiable student, patient, personnel, or unpublished research data into tools that are not approved for that data class.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">2. Keep humans accountable</h3><p class="text-sm text-slate-700 mt-2">A person remains responsible for every grade, clinical decision, publication, and administrative action, regardless of AI assistance.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">3. Verify before you rely</h3><p class="text-sm text-slate-700 mt-2">Treat AI output as an unverified draft until checked against authoritative sources. Verify every citation exists.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">4. Disclose transparently</h3><p class="text-sm text-slate-700 mt-2">State when and how AI was used in teaching materials, scholarship, and institutional documents, consistent with venue and policy requirements.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">5. Be equitable</h3><p class="text-sm text-slate-700 mt-2">Consider who has access, who is harmed when a tool fails, and whether policies place burdens unevenly on students with fewer resources.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">6. Be transparent with students</h3><p class="text-sm text-slate-700 mt-2">Publish clear, assignment-level AI expectations. Ambiguity harms honest students most.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">7. Evaluate before adopting</h3><p class="text-sm text-slate-700 mt-2">Ask about intended use, validation evidence, data handling, bias testing, update practices, and exit options before any pilot.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">8. Monitor over time</h3><p class="text-sm text-slate-700 mt-2">Models change. Re-check performance and policy fit on a regular schedule, not just at purchase.</p></div>
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200"><h3 class="font-bold text-[#0F2342]">9. Protect professional identity</h3><p class="text-sm text-slate-700 mt-2">Keep the development of judgment, writing, and reasoning central. Use AI to extend expertise, not to replace the process that builds it.</p></div>
   </div>
   <div class="max-w-6xl mx-auto px-4 pb-16">
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="font-bold text-[#0b3b6f] text-lg">Frameworks that shape policy</h2>
+      <h2 class="font-bold text-[#0F2342] text-lg">Frameworks that shape policy</h2>
       <ul class="mt-4 grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm text-slate-700">
-        <li><strong class="text-[#0b3b6f]">NIST AI Risk Management Framework (2023, U.S.)</strong> — voluntary framework organized around Govern, Map, Measure, and Manage; the most common structure for institutional AI reviews.</li>
-        <li><strong class="text-[#0b3b6f]">UNESCO Guidance for Generative AI in Education and Research (2023)</strong> — global guidance for institutional policies on teaching, research, and student use.</li>
-        <li><strong class="text-[#0b3b6f]">WHO Ethics and Governance of AI for Health (2021) and LMM guidance (2024)</strong> — health-specific principles on autonomy, safety, transparency, and equity.</li>
-        <li><strong class="text-[#0b3b6f]">EU AI Act (2024)</strong> — risk-based regulation that affects vendors and partners serving EU students, sites, or data subjects.</li>
-        <li><strong class="text-[#0b3b6f]">U.S. Department of Education AI report (2023)</strong> — federal recommendations for human-centered AI in teaching and learning.</li>
-        <li><strong class="text-[#0b3b6f]">ANA and AMA guidance (2022, 2024)</strong> — professional-association principles for nursing and physician practice with AI.</li>
+        <li><strong class="text-[#0F2342]">NIST AI Risk Management Framework (2023, U.S.)</strong> — voluntary framework organized around Govern, Map, Measure, and Manage; the most common structure for institutional AI reviews.</li>
+        <li><strong class="text-[#0F2342]">UNESCO Guidance for Generative AI in Education and Research (2023)</strong> — global guidance for institutional policies on teaching, research, and student use.</li>
+        <li><strong class="text-[#0F2342]">WHO Ethics and Governance of AI for Health (2021) and LMM guidance (2024)</strong> — health-specific principles on autonomy, safety, transparency, and equity.</li>
+        <li><strong class="text-[#0F2342]">EU AI Act (2024)</strong> — risk-based regulation that affects vendors and partners serving EU students, sites, or data subjects.</li>
+        <li><strong class="text-[#0F2342]">U.S. Department of Education AI report (2023)</strong> — federal recommendations for human-centered AI in teaching and learning.</li>
+        <li><strong class="text-[#0F2342]">ANA and AMA guidance (2022, 2024)</strong> — professional-association principles for nursing and physician practice with AI.</li>
       </ul>
-      <p class="text-sm text-slate-600 mt-4">Full citations and links are in the <a href="#library" class="text-[#1d6fb8] underline">Reference Library</a>. Consult the Office of General Counsel, Information Security, the Institutional Review Board, and the relevant accreditation or licensure bodies for binding requirements.</p>
+      <p class="text-sm text-slate-600 mt-4">Full citations and links are in the <a href="#library" class="text-[#0F766E] underline">Reference Library</a>. Consult the Office of General Counsel, Information Security, the Institutional Review Board, and the relevant accreditation or licensure bodies for binding requirements.</p>
     </div>
   </div>
 </section>
@@ -369,13 +375,13 @@
 <section data-view="skills" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Build Your Skills</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Skill Pathways</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">Skill Pathways</h1>
     <p class="mt-4 text-lg text-slate-600">These are not courses and nothing here is graded. Each pathway is a set of capabilities to build at your own pace, in the time you have. Check items off as you go; progress is saved in this browser only.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16">
     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm mb-8">
       <div class="flex justify-between text-sm font-semibold"><span>Your overall progress</span><span id="overallPct">0%</span></div>
-      <div class="mt-2 h-3 bg-slate-200 rounded-full overflow-hidden"><div id="overallBar" class="bar h-full bg-amber-400" style="width:0%"></div></div>
+      <div class="mt-2 h-3 bg-slate-200 rounded-full overflow-hidden"><div id="overallBar" class="bar h-full bg-[#e5a33d]" style="width:0%"></div></div>
       <button id="resetProgress" class="mt-3 text-xs text-slate-500 underline">Reset my progress</button>
     </div>
     <div id="pathways" class="grid lg:grid-cols-2 gap-6"></div>
@@ -386,12 +392,12 @@
 <section data-view="library" class="view hidden">
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">Scholarly Resources</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">Vetted Reference Library</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">Vetted Reference Library</h1>
     <p class="mt-4 text-lg text-slate-600">Peer-reviewed work, national and international guidance, and authoritative regulatory sources. Each entry notes why it is included. Items are selected for rigor and institutional relevance; confirm current versions before citing, because guidance is revised frequently.</p>
   </header>
   <div class="max-w-6xl mx-auto px-4 pb-16">
     <div class="flex flex-col md:flex-row gap-3 mb-6">
-      <input id="libSearch" type="search" placeholder="Search title, author, topic..." class="flex-1 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1d6fb8]">
+      <input id="libSearch" type="search" placeholder="Search title, author, topic..." class="flex-1 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F766E]">
       <select id="libType" class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
         <option value="">All types</option>
         <option value="Peer-reviewed">Peer-reviewed</option>
@@ -422,12 +428,12 @@
 <section data-view="about" class="view hidden">
   <header class="max-w-4xl mx-auto px-4 pt-12 pb-6">
     <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider">About this hub</p>
-    <h1 class="text-4xl font-extrabold text-[#0b3b6f] mt-2">About AI Horizons</h1>
+    <h1 class="text-4xl font-extrabold text-[#0F2342] mt-2">About AI Horizons</h1>
   </header>
   <div class="max-w-4xl mx-auto px-4 pb-16 space-y-6 text-slate-700">
-    <p>AI Horizons is the faculty and staff AI awareness and understanding hub for higher education from the Center For Applied AI (<a class="text-[#1d6fb8] underline" href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a>). It is designed for quick orientation, sustained reference, and reflection on how AI intersects with teaching, research, clinical education, and institutional operations.</p>
+    <p>AI Horizons is the faculty and staff AI awareness and understanding hub for higher education from the Center For Applied AI (<a class="text-[#0F766E] underline" href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a>). It is designed for quick orientation, sustained reference, and reflection on how AI intersects with teaching, research, clinical education, and institutional operations.</p>
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="font-bold text-[#0b3b6f] text-lg">Design principles</h2>
+      <h2 class="font-bold text-[#0F2342] text-lg">Design principles</h2>
       <ul class="list-disc pl-5 mt-3 space-y-1 text-sm">
         <li>Browse freely; there is no sequence to complete.</li>
         <li>Emphasis on nursing and medical education, where stakes are highest.</li>
@@ -436,11 +442,11 @@
       </ul>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="font-bold text-[#0b3b6f] text-lg">Maintenance</h2>
+      <h2 class="font-bold text-[#0F2342] text-lg">Maintenance</h2>
       <p class="text-sm mt-2">Content is intended for periodic review by the Center For Applied AI, with input from teaching and learning, information technology, and health sciences faculty. Figures cited on the home page should be refreshed annually against the source reports.</p>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h2 class="font-bold text-[#0b3b6f] text-lg">Disclaimer</h2>
+      <h2 class="font-bold text-[#0F2342] text-lg">Disclaimer</h2>
       <p class="text-sm mt-2">This hub is educational and does not constitute legal, clinical, or policy advice. Institutional policies and applicable law take precedence.</p>
     </div>
   </div>
@@ -448,9 +454,9 @@
 
 </main>
 
-<footer class="bg-[#0b3b6f] text-blue-100 text-sm">
+<footer class="bg-[#0F2342] text-slate-300 text-sm">
   <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4">
-    <p>© 2026 Center For Applied AI. AI Horizons · Higher Education Faculty &amp; Staff Hub.</p>
+    <p>© 2026 Center For Applied AI · PCU AI Horizons — a Park City University faculty &amp; staff hub.</p>
     <p><a class="underline hover:text-white" href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a></p>
   </div>
 </footer>
@@ -524,10 +530,10 @@
   ];
   document.getElementById('timeline').innerHTML = timeline.map(e => `
     <li class="ml-8 fade-in">
-      <span class="absolute -left-[11px] mt-2 w-5 h-5 rounded-full bg-amber-400 border-4 border-white shadow"></span>
+      <span class="absolute -left-[11px] mt-2 w-5 h-5 rounded-full bg-[#e5a33d] border-4 border-white shadow"></span>
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <p class="text-xs font-bold text-[#1d6fb8] tracking-wider">${e.y}</p>
-        <h3 class="font-bold text-[#0b3b6f] text-lg mt-1">${e.t}</h3>
+        <p class="text-xs font-bold text-[#0F766E] tracking-wider">${e.y}</p>
+        <h3 class="font-bold text-[#0F2342] text-lg mt-1">${e.t}</h3>
         <p class="text-sm text-slate-600 mt-1">${e.d}</p>
       </div>
     </li>`).join('');
@@ -575,10 +581,10 @@
     capPanel.setAttribute('aria-labelledby', 'cap-tab-' + i);
     capPanel.classList.remove('fade-in'); void capPanel.offsetWidth; capPanel.classList.add('fade-in');
     capPanel.innerHTML = `
-      <div class="flex items-center gap-3"><span class="text-4xl" aria-hidden="true">${c.icon}</span><h2 class="text-2xl font-bold text-[#0b3b6f]">${c.name}</h2></div>
+      <div class="flex items-center gap-3"><span class="text-4xl" aria-hidden="true">${c.icon}</span><h2 class="text-2xl font-bold text-[#0F2342]">${c.name}</h2></div>
       <p class="mt-4 text-slate-700">${c.what}</p>
       <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm">
-        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold text-[#0b3b6f]">In higher education</p><p class="mt-1 text-slate-700">${c.edu}</p></div>
+        <div class="bg-blue-50 rounded-lg p-4"><p class="font-semibold text-[#0F2342]">In higher education</p><p class="mt-1 text-slate-700">${c.edu}</p></div>
         <div class="bg-emerald-50 rounded-lg p-4"><p class="font-semibold text-emerald-800">In nursing &amp; medicine</p><p class="mt-1 text-slate-700">${c.health}</p></div>
         <div class="bg-rose-50 rounded-lg p-4"><p class="font-semibold text-rose-800">Key risks to manage</p><p class="mt-1 text-slate-700">${c.risk}</p></div>
       </div>`;
@@ -616,7 +622,7 @@
   ];
   document.getElementById('breadthGrid').innerHTML = breadth.map(([t, i, d]) => `
     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-      <div class="text-2xl" aria-hidden="true">${i}</div><h3 class="font-bold text-[#0b3b6f] mt-2">${t}</h3><p class="text-sm text-slate-600 mt-1">${d}</p>
+      <div class="text-2xl" aria-hidden="true">${i}</div><h3 class="font-bold text-[#0F2342] mt-2">${t}</h3><p class="text-sm text-slate-600 mt-1">${d}</p>
     </div>`).join('');
 
   // ---------- Glossary ----------
@@ -653,7 +659,7 @@
     const q = gs.value.trim().toLowerCase();
     const items = glossary.filter(([t, d]) => !q || (t + ' ' + d).toLowerCase().includes(q));
     gl.innerHTML = items.length ? items.map(([t, d]) => `
-      <div class="bg-white rounded-lg border border-slate-200 p-4"><p class="font-semibold text-[#0b3b6f]">${t}</p><p class="text-sm text-slate-600 mt-1">${d}</p></div>`).join('')
+      <div class="bg-white rounded-lg border border-slate-200 p-4"><p class="font-semibold text-[#0F2342]">${t}</p><p class="text-sm text-slate-600 mt-1">${d}</p></div>`).join('')
       : '<p class="text-slate-500 text-sm">No matching terms. Try a broader search.</p>';
   }
   gs.addEventListener('input', renderGloss);
@@ -700,13 +706,13 @@
   pw.innerHTML = pathways.map(p => `
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <div class="flex items-start gap-3"><span class="text-3xl" aria-hidden="true">${p.icon}</span>
-        <div class="flex-1"><h3 class="font-bold text-lg text-[#0b3b6f]">${p.title}</h3><p class="text-sm text-slate-600">${p.desc}</p></div></div>
-      <div class="mt-4 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="${p.id}-bar" class="bar h-full bg-[#1d6fb8]" style="width:0%"></div></div>
+        <div class="flex-1"><h3 class="font-bold text-lg text-[#0F2342]">${p.title}</h3><p class="text-sm text-slate-600">${p.desc}</p></div></div>
+      <div class="mt-4 h-2 bg-slate-200 rounded-full overflow-hidden"><div id="${p.id}-bar" class="bar h-full bg-[#0F766E]" style="width:0%"></div></div>
       <p id="${p.id}-label" class="text-xs text-slate-500 mt-1"></p>
       <ul class="mt-4 space-y-2">
         ${p.items.map((it, i) => `
           <li><label class="flex gap-3 items-start text-sm cursor-pointer">
-            <input type="checkbox" data-pw="${p.id}" data-idx="${i}" class="mt-1 h-4 w-4 accent-[#0b3b6f]">
+            <input type="checkbox" data-pw="${p.id}" data-idx="${i}" class="mt-1 h-4 w-4 accent-[#0F2342]">
             <span>${it}</span></label></li>`).join('')}
       </ul>
     </div>`).join('');
@@ -785,11 +791,11 @@
     libList.innerHTML = items.length ? items.map(r => `
       <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap gap-2 text-xs mb-2">
-          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#0b3b6f] font-semibold">${r.type}</span>
+          <span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#0F2342] font-semibold">${r.type}</span>
           ${r.area.map(a => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${a}</span>`).join('')}
           <span class="px-2 py-0.5 text-slate-500">${r.y}</span>
         </div>
-        <h3 class="font-bold text-[#0b3b6f]"><a href="${r.url}" target="_blank" rel="noopener" class="hover:underline">${r.t}</a></h3>
+        <h3 class="font-bold text-[#0F2342]"><a href="${r.url}" target="_blank" rel="noopener" class="hover:underline">${r.t}</a></h3>
         <p class="text-sm text-slate-600 mt-1">${r.a}</p>
         <p class="text-sm text-slate-700 mt-2"><span class="font-semibold">Why it's here:</span> ${r.n}</p>
       </article>`).join('')
