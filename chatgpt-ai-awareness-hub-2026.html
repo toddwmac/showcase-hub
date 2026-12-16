@@ -8,7 +8,7 @@
 <title>AI Awareness & Understanding Hub | Park City University</title>
 <style>
 :root{
-  /* BRAND PLACEHOLDERS: replace these tokens with PCU-approved brand colors. */
+  /* PCU brand tokens: swap for official PCU-approved brand colors when available. */
   --brand-900:#102a43; --brand-800:#173f5f; --brand-700:#1d5d78;
   --brand-500:#2f8295; --accent:#e5a33d; --ink:#172b3a; --muted:#5d7180;
   --paper:#f4f7f9; --surface:#fff; --line:#dce5ea; --soft:#eaf2f5;
@@ -26,7 +26,7 @@ button{cursor:pointer}
 .shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
 .sidebar{background:var(--brand-900);color:#e9f1f5;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;z-index:20}
 .brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;border-bottom:1px solid rgba(255,255,255,.16)}
-.brandmark{width:40px;height:40px;border:1px dashed rgba(255,255,255,.65);border-radius:11px;display:grid;place-items:center;font-size:10px;letter-spacing:.06em;color:#dce8ed}
+.brand-logo{width:40px;height:40px;flex:0 0 auto;border-radius:11px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
 .brandname{font-size:13px;line-height:1.25;font-weight:750;letter-spacing:.02em}.brandname small{display:block;color:#b6cbd5;font-size:10px;font-weight:500;letter-spacing:.12em;margin-top:4px}
 .navlabel{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#9eb6c3;margin:24px 10px 8px}
 .nav{display:grid;gap:4px}
@@ -117,7 +117,13 @@ p{margin:0 0 13px}
 <div class="shell">
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
   <div class="brand">
-    <div class="brandmark" aria-label="Logo placeholder">PCU<br>LOGO</div>
+    <svg class="brand-logo" viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Park City University logo">
+      <title>Park City University</title>
+      <path d="M32 3 L57 11 V30 C57 45 46.5 54.5 32 60 C17.5 54.5 7 45 7 30 V11 Z" fill="#0F2342" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="45.5" cy="16.5" r="3.4" fill="#E5A33D"/>
+      <path d="M11.5 39 L21.5 24.5 L28 32.5 L36.5 20.5 L49.5 39 Z" fill="#0D9488"/>
+      <text x="32" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#F8FAFC">PCU</text>
+    </svg>
     <div class="brandname">PARK CITY UNIVERSITY<small>AI AWARENESS HUB</small></div>
   </div>
   <div class="navlabel">Explore the landscape</div>
