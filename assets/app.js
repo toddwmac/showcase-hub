@@ -69,6 +69,31 @@ const state = {
 let notes = store.read(NOTES_KEY);   // { [id]: { text, updated } }
 let ratings = store.read(RATINGS_KEY); // { [id]: 1..5 }
 
+/* ---------- Catalog overlay (Curator Mode) ----------
+   assets/editor.js may register window.EDUHubCatalogOverlay(published)
+   which returns the merged artifact list (published + local drafts). */
+let publishedArtifacts = [];
+let publishedLoaded = false;
+const catalogReadyHandlers = [];
+
+function resolveCatalog(published) {
+  const overlay = window.EDUHubCatalogOverlay;
+  if (typeof overlay !== "function") return published;
+  try { return overlay(published) || published; }
+  catch { return published; }
+}
+
+function refreshCatalog() {
+  state.artifacts = resolveCatalog(publishedArtifacts);
+  renderChips();
+  render();
+}
+
+function onCatalogReady(fn) {
+  if (publishedLoaded) fn();
+  else catalogReadyHandlers.push(fn);
+}
+
 function saveNotes()   { store.write(NOTES_KEY, notes); }
 function saveRatings() { store.write(RATINGS_KEY, ratings); }
 
@@ -413,9 +438,10 @@ async function loadArtifacts() {
 async function boot() {
   wireToolbar();
   try {
-    state.artifacts = await loadArtifacts();
-    renderChips();
-    render();
+    publishedArtifacts = await loadArtifacts();
+    publishedLoaded = true;
+    refreshCatalog();
+    catalogReadyHandlers.splice(0).forEach((fn) => { try { fn(); } catch { /* noop */ } });
   } catch (err) {
     const grid = $("#grid");
     const banner = el("div", "load-error");
@@ -428,5 +454,13 @@ async function boot() {
     $("#resultCount").textContent = "";
   }
 }
+
+/* Public hook used by assets/editor.js (Curator Mode) */
+window.EDUHub = {
+  refreshCatalog,
+  onCatalogReady,
+  getPublished: () => publishedArtifacts.map((a) => ({ ...a })),
+  showToast,
+};
 
 boot();

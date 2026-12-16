@@ -25,6 +25,7 @@ dependencies**, which makes it ideal for GitHub Pages.
 | Sorting | Recently added, Title A–Z, Highest rated |
 | Data portability | **Export my data / Import** buttons back up and restore notes + ratings as JSON |
 | Collection stats | Header shows total resources, your note count, and your average rating |
+| Curator Mode | Hidden local card editor (add/edit/delete drafts with export for repo publishing — see below) |
 
 ### Where are notes and ratings stored?
 
@@ -57,7 +58,9 @@ edu-hub/
 ├── index.html              # The hub app (shell + card template)
 ├── assets/
 │   ├── styles.css          # All styling; design tokens in :root
-│   └── app.js              # Rendering, filters, localStorage, export/import
+│   ├── app.js              # Rendering, filters, localStorage, export/import
+│   ├── editor.css          # Curator Mode drawer styling
+│   └── editor.js           # Curator Mode: local card draft editor + change-set export
 ├── data/
 │   ├── artifacts.json      # ★ THE MANIFEST — single source of truth for cards
 │   └── schema.json         # JSON Schema for validating manifest entries
@@ -153,6 +156,72 @@ python -m http.server 8080
 ```
 
 (or `npx serve`, VS Code Live Server, etc.)
+
+---
+
+## Curator Mode (hidden local card editor)
+
+A drafting layer for the site maintainer: **add, edit, and delete cards from the running
+hub**, preview changes instantly, then export a JSON change set to be merged into the
+repo. It is deliberately hidden — no visible button — and completely local:
+
+- **Open it:** append `#editor` to the site URL, or press **Ctrl+Alt+E** anywhere on the page.
+- **Where drafts live:** `localStorage` key `edu-hub.editor.v1` — an ops list
+  (`upsert` entries carrying the full artifact, `delete` entries by id). The hub renders
+  a merged catalog (published manifest + drafts), so search, filters, tags, and stats
+  all reflect your edits live. Nothing is ever written to the repo from the browser.
+
+### Card statuses in the drawer
+
+| Badge | Meaning |
+| --- | --- |
+| `LOCAL DRAFT` | Brand-new card that doesn't exist in the published manifest |
+| `EDITED LOCALLY` | Published card with local modifications |
+| `DELETED LOCALLY` | Published card soft-deleted (restore anytime before export) |
+| `PUBLISHED` | No local changes |
+
+### Field notes
+
+- **Added date** defaults to today but is fully editable — pick any past or future
+  date, or clear it to publish an undated card.
+- **ID** auto-generates as a kebab-case slug from the title. It locks for cards already
+  published (visitor notes/ratings are keyed to id), and duplicate-id drafts are rejected.
+- Validation mirrors `data/schema.json`: required title/description/url, `http(s)://`
+  enforcement for external links, `YYYY-MM-DD` date format.
+
+### Export → publish workflow
+
+1. Draft changes in Curator Mode and review them on the live grid.
+2. Click **Export catalog changes** → downloads `edu-hub-catalog-changes.json`:
+
+   ```json
+   {
+     "type": "edu-hub-catalog-changes",
+     "version": 1,
+     "exportedAt": "2026-01-10T14:22:05Z",
+     "publishedHash": "hash of the manifest the drafts were based on",
+     "publishedHashNow": "hash of the manifest right now",
+     "summary": { "upserts": 2, "deletes": 0 },
+     "ops": [
+       { "op": "upsert", "artifact": { "...full artifact..." } },
+       { "op": "delete", "id": "some-old-card" }
+     ]
+   }
+   ```
+
+3. Hand the file to the repo maintainer (or AI assistant), who validates it and applies
+   the ops to `data/artifacts.json`, then commits and pushes — GitHub Pages redeploys.
+4. Reload the hub: changes now present in the published manifest are **auto-pruned**
+   from your draft queue ("already live — cleared"), so local storage stays tidy.
+
+If the published manifest changed since drafting started (hash mismatch), the export is
+flagged with `"conflictWarning": true` and the drawer shows a review banner.
+
+### Separation from visitor notes
+
+Curator Mode uses its own storage key and export file type
+(`edu-hub-catalog-changes.json`, distinct from the visitor `edu-ai-hub-backup.json`).
+Only the low-level download/toast helpers are shared.
 
 ---
 
