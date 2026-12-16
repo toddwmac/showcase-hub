@@ -142,13 +142,25 @@ Same as above, but set `"type": "link"` and use the full URL:
 This repository is deployed as a **static site from the `main` branch** (repo root).
 The `.nojekyll` file tells GitHub Pages to serve everything as-is, no Jekyll processing.
 
-- **Live URL:** `https://toddwmac.github.io/edu-hub/`
+- **Live URL:** `https://toddwmac.github.io/showcase-hub/`
 - **Settings:** *Repository → Settings → Pages → Source: `main` branch, `/ (root)`*
 
 ### Redeployment
 
 Every push to `main` is published automatically within a minute or two — no build or
 release step required.
+
+### OneDrive backup
+
+A backup script creates a dated zip of the entire repository (including git history)
+into OneDrive:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\backup-to-onedrive.ps1
+```
+
+Backups land in `C:\Users\toddw\OneDrive\Dev_Projects\beelink-dev-proj-backups` as
+`showcase-hub-<date>_<time>_<commit>.zip`. Run it manually whenever you want a snapshot.
 
 ### Cache busting
 

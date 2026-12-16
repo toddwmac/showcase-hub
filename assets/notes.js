@@ -117,7 +117,7 @@
       }
       lines.push("---", "");
     });
-    lines.push("_From the [Applied AI Labs - Showcase Hub](https://toddwmac.github.io/edu-hub/) — a project by " +
+    lines.push("_From the [Applied AI Labs - Showcase Hub](https://toddwmac.github.io/showcase-hub/) — a project by " +
       "[Center For Applied AI](https://www.centerforappliedai.com). © 2025 Center For Applied AI._", "");
 
     // Machine-readable appendix — parsed by tools/aggregate-reviews.py
@@ -163,7 +163,7 @@
       out.push("", divider, "");
     });
     out.push("(c) 2025 Center For Applied AI - www.centerforappliedai.com");
-    out.push("Generated from the Applied AI Labs - Showcase Hub: https://toddwmac.github.io/edu-hub/");
+    out.push("Generated from the Applied AI Labs - Showcase Hub: https://toddwmac.github.io/showcase-hub/");
     return out.join("\n");
   }
 
