@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json?v=9";
+const DATA_URL = "data/artifacts.json?v=10";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 
@@ -63,6 +63,7 @@ const state = {
   search: "",
   type: "all",      // all | page | link
   tag: null,        // null = no tag filter
+  brief: null,      // null = no brief filter
   sort: "added",
 };
 
@@ -73,6 +74,7 @@ let ratings = store.read(RATINGS_KEY); // { [id]: 1..5 }
    assets/editor.js may register window.EDUHubCatalogOverlay(published)
    which returns the merged artifact list (published + local drafts). */
 let publishedArtifacts = [];
+let publishedBriefs = {};
 let publishedLoaded = false;
 const catalogReadyHandlers = [];
 
@@ -209,6 +211,7 @@ function matchesQuery(a, q) {
 function visibleArtifacts() {
   const q = state.search.trim().toLowerCase();
   let list = state.artifacts.filter((a) => {
+    if (state.brief && a.briefId !== state.brief) return false;
     if (state.type !== "all" && a.type !== state.type) return false;
     if (state.tag && !(a.tags || []).includes(state.tag)) return false;
     if (q && !matchesQuery(a, q)) return false;
@@ -253,6 +256,7 @@ function buildCard(a) {
   const tpl = $("#cardTemplate");
   const card = tpl.content.firstElementChild.cloneNode(true);
 
+
   // Badge
   const badge = $(".badge", card);
   if (a.type === "link") {
@@ -280,6 +284,22 @@ function buildCard(a) {
   // Tags
   const tagWrap = $(".card-tags", card);
   (a.tags || []).forEach((t) => tagWrap.append(el("span", "tag", t)));
+
+  // Brief comparison line (same brief answered by multiple AI models)
+  if (a.briefId && publishedBriefs[a.briefId]) {
+    const siblings = state.artifacts.filter((x) => x.briefId === a.briefId).length;
+    const briefChip = el("button", "brief-chip");
+    briefChip.type = "button";
+    briefChip.title = "Show all designs answering this brief side by side";
+    briefChip.textContent = "Comparison · " + siblings + " AI designs for “" +
+      publishedBriefs[a.briefId].title + "”";
+    briefChip.addEventListener("click", () => {
+      state.brief = state.brief === a.briefId ? null : a.briefId;
+      renderChips();
+      render();
+    });
+    tagWrap.after(briefChip);
+  }
 
   // Meta
   $(".card-source", card).textContent = a.source ? "Source: " + a.source : "";
@@ -438,6 +458,21 @@ function renderChips() {
   // Tag chips
   const tagWrap = $("#tagChips");
   tagWrap.replaceChildren();
+
+  // Active brief filter chip (prepended)
+  if (state.brief && publishedBriefs[state.brief]) {
+    const b = el("button", "chip chip-tag active",
+      "Brief: " + publishedBriefs[state.brief].title + " ✕");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "true");
+    b.addEventListener("click", () => {
+      state.brief = null;
+      renderChips();
+      render();
+    });
+    tagWrap.append(b);
+  }
+
   const tags = [...new Set(state.artifacts.flatMap((a) => a.tags || []))].sort();
   tags.forEach((t) => {
     const b = el("button", "chip chip-tag" + (state.tag === t ? " active" : ""), t);
@@ -474,6 +509,7 @@ function wireToolbar() {
     state.search = "";
     state.type = "all";
     state.tag = null;
+    state.brief = null;
     const input = document.getElementById("searchInput");
     if (input) input.value = "";
     renderChips();
@@ -495,6 +531,12 @@ function wireToolbar() {
       active.blur();
     }
   });
+
+  // Staging chip in the hero opens the My Notes pane (reviewer guide at top)
+  on("stagingChip", "click", () => {
+    const pane = window.EDUHubNotesPane;
+    if (pane && pane.open) pane.open();
+  });
 }
 
 /* ---------- Boot ---------- */
@@ -505,6 +547,7 @@ async function loadArtifacts() {
   const data = await resp.json();
   const items = Array.isArray(data) ? data : data.artifacts;
   if (!Array.isArray(items)) throw new Error("Manifest missing artifacts array");
+  publishedBriefs = (data.briefs && typeof data.briefs === "object") ? data.briefs : {};
   return items.filter((a) => a && a.id && a.title && a.url);
 }
 

@@ -26,6 +26,8 @@ dependencies**, which makes it ideal for GitHub Pages.
 | Data portability | **My Notes pane** exports notes & ratings as readable **Markdown / HTML / plain-text** documents; JSON backup/import moves data between browsers |
 | Collection stats | Header shows total resources, your note count, and your average rating |
 | My Notes pane | Visible **“My notes”** button opens a reader pane: every noted/rated card in one scrollable view with inline editing, jump-to-card, and document exports |
+| Brief comparisons | Cards produced for the same client brief carry a **Comparison · N AI designs** chip that filters the grid to that brief’s designs side by side |
+| Staging signage | Hero chip (**Client review staging · PCU demonstration**) opens a step-by-step reviewer guide |
 | Curator Mode | Hidden local card editor (add/edit/delete drafts with export for repo publishing — see below) |
 
 ### Where are notes and ratings stored?
@@ -62,7 +64,9 @@ edu-hub/
 │   ├── app.js              # Rendering, filters, localStorage, note persistence
 │   ├── editor.css          # Drawer design system (Curator + My Notes panes)
 │   ├── editor.js           # Curator Mode: local card draft editor + change-set export
-│   └── notes.js            # My Notes pane: reader, inline editor, document exports
+│   └── notes.js            # My Notes pane: reviewer guide, exports, aggregation input
+├── tools/
+│   └── aggregate-reviews.py  # Merges reviewer exports into one decision report
 ├── data/
 │   ├── artifacts.json      # ★ THE MANIFEST — single source of truth for cards
 │   └── schema.json         # JSON Schema for validating manifest entries
@@ -194,6 +198,46 @@ aggregates everything the visitor has noted or rated:
 
 On the cards themselves, taking notes got lighter too: a saved note shows a two-line
 **gold-edged snippet** on the card face — click it to jump straight back into the note.
+
+---
+
+## Reviewer workflow (client staging)
+
+The hub doubles as a staging area where client staff review competing AI-produced
+designs for the same brief. PCU (Park City University) is a fictitious institution used
+by Center For Applied AI / Applied AI Labs for these demonstrations; per-artifact look
+and feel stays intentionally unique because the variation itself is the showcase.
+
+**For reviewers** — the hero chip (**Client review staging · PCU demonstration**) and
+the guide at the top of the My Notes pane walk through it:
+
+1. Browse the cards; each is a different AI model's response to the same brief
+   (the **Comparison · N AI designs** chip on a card filters the grid to that brief).
+2. Open artifacts, rate with stars, leave notes.
+3. Type your name in the My Notes pane, click **Download Markdown** — the document is
+   your finished review (human-readable, with a machine-readable appendix at the end).
+4. Send it to your Center For Applied AI contact.
+
+**For the maintainer** — collect the reviewer packets (or JSON backups) and run:
+
+```bash
+python tools/aggregate-reviews.py reviews/*.md reviews/*.json -o review-report.md
+```
+
+The tool (stdlib-only Python) parses each packet — both the Markdown appendix and the
+JSON backups work — merges votes and comments by artifact id, and writes a Markdown
+decision report: a ranking table (average rating, vote count) followed by every
+reviewer's rating and comments per design. Duplicate reviewers: the later file wins.
+
+### Review metadata in the manifest
+
+Optional per-artifact fields (see `data/schema.json`):
+
+- `briefId` — groups artifacts produced for the same client brief (briefs are defined
+  in the manifest's top-level `briefs` object with a title and short text).
+- `reviewStatus` — `draft`, `under-review`, `shortlisted`, `selected`, or `rejected`.
+- `clientVisible` — set `false` to hide an artifact from visitors entirely (selective
+  exposure per client engagement). Defaults to `true`.
 
 ---
 

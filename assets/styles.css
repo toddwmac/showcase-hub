@@ -124,6 +124,22 @@ body {
   color: #d8a94e;
   font-weight: 600;
 }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; margin: -.3rem 0 1rem; }
+.staging-chip {
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f4d9a6;
+  background: rgba(229, 163, 61, .14);
+  border: 1px solid rgba(229, 163, 61, .45);
+  border-radius: 999px;
+  padding: .34rem .85rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+.staging-chip:hover { background: rgba(229, 163, 61, .28); }
 .hero-title {
   margin: 0 0 1rem;
   font-family: var(--font-display);
@@ -374,6 +390,21 @@ body {
 }
 
 .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+.brief-chip {
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--soft);
+  border: 1px solid #cadce8;
+  border-radius: 999px;
+  padding: .24rem .65rem;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: .8rem;
+  transition: background .15s, border-color .15s;
+}
+.brief-chip:hover { border-color: var(--navy-mid); background: #dfeaf2; }
 .tag {
   font-size: .72rem;
   color: #43617a;

@@ -15,7 +15,10 @@
       "tags": [
         "Faculty & Staff"
       ],
-      "added": "2025-12-15"
+      "added": "2025-12-15",
+      "briefId": "brief-staff-ai-literacy-hub",
+      "reviewStatus": "under-review",
+      "clientVisible": true
     },
     {
       "id": "faculty-staff-ai-observatory",
@@ -27,7 +30,10 @@
       "tags": [
         "Faculty & Staff"
       ],
-      "added": "2025-12-15"
+      "added": "2025-12-15",
+      "briefId": "brief-staff-ai-literacy-hub",
+      "reviewStatus": "under-review",
+      "clientVisible": true
     },
     {
       "id": "ai-horizons-staff-hub",
@@ -39,7 +45,10 @@
       "tags": [
         "Faculty & Staff"
       ],
-      "added": "2025-12-15"
+      "added": "2025-12-15",
+      "briefId": "brief-staff-ai-literacy-hub",
+      "reviewStatus": "under-review",
+      "clientVisible": true
     },
     {
       "id": "ai-human-first-learning-hub",
@@ -51,7 +60,16 @@
       "tags": [
         "Faculty & Staff"
       ],
-      "added": "2025-12-15"
+      "added": "2025-12-15",
+      "briefId": "brief-staff-ai-literacy-hub",
+      "reviewStatus": "under-review",
+      "clientVisible": true
     }
-  ]
+  ],
+  "briefs": {
+    "brief-staff-ai-literacy-hub": {
+      "title": "Staff AI literacy hub",
+      "text": "Build an AI awareness and training hub for university faculty and staff, with emphasis on health sciences and responsible use."
+    }
+  }
 }

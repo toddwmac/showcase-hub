@@ -11,6 +11,14 @@
 (() => {
   const root = document.getElementById("notes-root");
   const fileInput = document.getElementById("importFile");
+  const REVIEWER_KEY = "edu-hub.reviewer.v1";
+
+  function reviewerName() {
+    try { return (localStorage.getItem(REVIEWER_KEY) || "").trim(); } catch { return ""; }
+  }
+  function setReviewerName(name) {
+    try { localStorage.setItem(REVIEWER_KEY, name.trim()); } catch { /* storage unavailable */ }
+  }
 
   /* ---------- plumbing ---------- */
 
@@ -79,9 +87,11 @@
 
   function buildMarkdown(entries) {
     const s = summarize(entries);
+    const reviewer = reviewerName();
     const lines = [];
-    lines.push("# EDU AI Hub — My Notes & Ratings", "");
-    lines.push("_Generated " + new Date().toLocaleString(undefined,
+    lines.push("# EDU AI Hub — Design Review", "");
+    lines.push("**Reviewer:** " + (reviewer || "_(name not set)_"));
+    lines.push("", "_Generated " + new Date().toLocaleString(undefined,
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) +
       " · " + s.noteCount + " note" + (s.noteCount === 1 ? "" : "s") +
       " · " + s.ratedCount + " rated" +
@@ -103,14 +113,32 @@
     });
     lines.push("_From the [EDU AI Hub](https://toddwmac.github.io/edu-hub/) — a project by " +
       "[Center For Applied AI](https://www.centerforappliedai.com). © 2025 Center For Applied AI._", "");
+
+    // Machine-readable appendix — parsed by tools/aggregate-reviews.py
+    const reviewData = {
+      type: "edu-hub-review",
+      reviewer: reviewer || "anonymous",
+      exportedAt: new Date().toISOString(),
+      votes: entries.map((e) => ({
+        id: e.artifact.id,
+        title: e.artifact.title,
+        rating: e.rating || null,
+        comment: e.note && e.note.text.trim() ? e.note.text.trim() : null,
+      })),
+    };
+    lines.push("## Machine-readable appendix", "");
+    lines.push("The block below is for the review aggregation tool — please keep it intact.", "");
+    lines.push("```json", JSON.stringify(reviewData, null, 2), "```", "");
     return lines.join("\n");
   }
 
   function buildText(entries) {
     const s = summarize(entries);
+    const reviewer = reviewerName();
     const divider = "-".repeat(64);
     const out = [];
-    out.push("EDU AI HUB - MY NOTES & RATINGS");
+    out.push("EDU AI HUB - DESIGN REVIEW");
+    out.push("Reviewer: " + (reviewer || "(name not set)"));
     out.push("Generated " + new Date().toLocaleString(undefined,
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }));
     out.push(s.noteCount + " note(s), " + s.ratedCount + " rated" + (s.avg ? ", average " + s.avg + "/5" : ""));
@@ -134,6 +162,7 @@
 
   function buildHtml(entries) {
     const s = summarize(entries);
+    const reviewer = reviewerName();
     const gen = new Date().toLocaleString(undefined,
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
     const items = entries.map((e) => {
@@ -174,7 +203,7 @@
       "@media print{body{background:#fff;padding:0}article{border:none;page-break-inside:avoid}}\n" +
       "</style>\n</head>\n<body>\n<div class=\"wrap\">\n" +
       "<header><h1>EDU AI Hub — My Notes &amp; Ratings</h1>" +
-      '<p class="meta">Generated ' + escapeHtml(gen) + " · " + s.noteCount + " note(s) · " +
+      '<p class="meta">Reviewer: ' + escapeHtml(reviewer || "(name not set)") + " · Generated " + escapeHtml(gen) + " · " + s.noteCount + " note(s) · " +
       s.ratedCount + " rated" + (s.avg ? " · average " + s.avg + "/5" : "") + "</p></header>\n" +
       items + "\n" +
       "<footer>© 2025 Center For Applied AI · www.centerforappliedai.com · Generated from the EDU AI Hub</footer>\n" +
@@ -229,8 +258,23 @@
         '<button class="curator-close" type="button" aria-label="Close my notes pane">✕</button>' +
       "</header>" +
       '<div class="notes-stats"></div>' +
+      '<details class="reviewer-guide">' +
+        '<summary>How to review this staging hub</summary>' +
+        '<div class="guide-body">' +
+          '<ol>' +
+            '<li><strong>Browse the cards</strong> on the main page — each one is a design produced by a different AI model for the same client brief.</li>' +
+            '<li><strong>Open the artifacts</strong> that interest you (they open in a new tab). Layouts and tone vary on purpose — that variation is what you are comparing.</li>' +
+            '<li><strong>Rate each design</strong> with the stars and jot <strong>notes</strong> in its Notes panel — or edit right here in this pane.</li>' +
+            '<li>Type <strong>your name</strong> below so we can credit your review.</li>' +
+            '<li>Click <strong>Download Markdown</strong> — that document <em>is</em> your finished review.</li>' +
+            '<li><strong>Send it</strong> to your Center For Applied AI contact. That is all — they aggregate everyone\u2019s reviews.</li>' +
+          '</ol>' +
+          '<p class="guide-note">Your notes and ratings stay in this browser until you export. Nothing is uploaded anywhere.</p>' +
+        '</div>' +
+      '</details>' +
       '<div class="curator-list notes-list"></div>' +
       '<footer class="curator-foot">' +
+        '<label class="reviewer-name">Your name <input id="reviewerName" type="text" placeholder="e.g. Dana Kim" maxlength="60" autocomplete="name"></label>' +
         '<div class="notes-export-row">' +
           '<button class="curator-primary" type="button" data-export="md">Download Markdown</button>' +
           '<button class="curator-btn" type="button" data-export="html">Download HTML</button>' +
@@ -256,6 +300,9 @@
     drawerEl.querySelectorAll("[data-export]").forEach((b) =>
       b.addEventListener("click", () => doExport(b.dataset.export)));
     drawerEl.querySelector('[data-action="import"]').addEventListener("click", () => fileInput.click());
+    const nameInput = drawerEl.querySelector("#reviewerName");
+    nameInput.value = reviewerName();
+    nameInput.addEventListener("input", () => setReviewerName(nameInput.value));
     drawerEl.querySelector('[data-action="json"]').addEventListener("click", exportJsonBackup);
     drawerEl.querySelector('[data-action="curator"]').addEventListener("click", () => {
       const c = window.EDUHubCurator;
@@ -368,6 +415,8 @@
     if (!h) return;
     const payload = {
       app: "EDU AI Hub",
+      type: "edu-hub-backup",
+      reviewer: reviewerName() || null,
       exportedAt: new Date().toISOString(),
       notes: h.getNotes(),
       ratings: h.getRatings(),

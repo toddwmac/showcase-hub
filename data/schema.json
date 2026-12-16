@@ -5,6 +5,18 @@
   "type": "object",
   "required": ["artifacts"],
   "properties": {
+    "briefs": {
+      "type": "object",
+      "description": "Named client briefs; artifacts reference these via briefId to group same-brief comparisons.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "text"],
+        "properties": {
+          "title": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
     "site": {
       "type": "object",
       "properties": {
@@ -36,7 +48,14 @@
           },
           "source": { "type": "string", "description": "Which AI/model or author produced it." },
           "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-          "added": { "type": "string", "format": "date", "description": "ISO date (YYYY-MM-DD) used for 'Recently added' sorting." }
+          "added": { "type": "string", "format": "date", "description": "ISO date (YYYY-MM-DD) used for 'Recently added' sorting." },
+          "briefId": { "type": "string", "description": "Groups artifacts produced for the same client brief (see top-level briefs)." },
+          "reviewStatus": {
+            "type": "string",
+            "enum": ["draft", "under-review", "shortlisted", "selected", "rejected"],
+            "description": "Where this design sits in the client review lifecycle."
+          },
+          "clientVisible": { "type": "boolean", "description": "If false, the hub hides this artifact from visitors (selective exposure for client engagements). Defaults to true.", "default": true }
         }
       }
     }

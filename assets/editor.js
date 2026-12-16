@@ -78,6 +78,9 @@
       source: String(a.source || "").trim(),
       tags: (a.tags || []).map((t) => String(t).trim()).filter(Boolean).sort(),
       added: String(a.added || "").trim(),
+      briefId: String(a.briefId || "").trim(),
+      reviewStatus: String(a.reviewStatus || "").trim(),
+      clientVisible: a.clientVisible !== false,
     };
   }
   function hashPublished() {
@@ -482,7 +485,8 @@
         return;
       }
 
-      const artifactOut = { id, title, description, type, url, source, tags, added };
+      const artifactOut = Object.assign({}, editing || {},
+        { id, title, description, type, url, source, tags, added });
       // if this card was locally deleted, editing it again un-deletes it
       const d = readDrafts();
       d.ops = d.ops.filter((o) => !(o.op === "delete" && o.id === id));
