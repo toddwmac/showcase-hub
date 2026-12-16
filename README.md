@@ -214,6 +214,11 @@ repo. It is deliberately hidden — no visible button — and completely local:
   **Clear notes & ratings** and **Clear all local data** buttons — useful for starting
   fresh or for verifying that what you see is the server's catalog rather than your
   local overlay. Clearing is browser-only; the published catalog is never touched.
+- **Sync flag:** while any draft differs from the published manifest, an amber banner
+  above the card grid — *“Viewing local card details — N changes not yet synced to the
+  server”* — with a **Review changes** shortcut into the editor. It disappears the
+  moment drafts are discarded or reconciled with the server, so you always know
+  whether you're looking at local details or server data.
 
 ### Card statuses in the drawer
 
