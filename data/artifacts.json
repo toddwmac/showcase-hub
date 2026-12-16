@@ -6,23 +6,27 @@
   },
   "artifacts": [
     {
-      "id": "usu-ai-awareness-hub-2026",
+      "id": "ai-awareness-hub-2026",
       "title": "AI Awareness & Understanding Hub",
-      "description": "Foundational AI literacy for United States University faculty and staff — what the technology is, how it is reshaping higher education and healthcare, and how to work with it responsibly.",
+      "description": "Foundational AI literacy for higher-education faculty and staff — what the technology is, how it is reshaping higher education and healthcare, and how to work with it responsibly.",
       "type": "page",
-      "url": "chatgpt-USU_AI_Awareness_Hub_2026.html",
+      "url": "chatgpt-ai-awareness-hub-2026.html",
       "source": "ChatGPT",
-      "tags": ["Faculty & Staff"],
+      "tags": [
+        "Faculty & Staff"
+      ],
       "added": "2025-12-15"
     },
     {
-      "id": "usu-faculty-staff-ai-observatory",
-      "title": "USU Faculty & Staff AI Observatory",
+      "id": "faculty-staff-ai-observatory",
+      "title": "Faculty & Staff AI Observatory",
       "description": "A panoramic 2026 observatory of the AI landscape for faculty and staff — trends, tools, policy signals, and practical guidance for staying current as AI evolves.",
       "type": "page",
-      "url": "gemini-usu_faculty_staff_ai_observatory.html",
+      "url": "gemini-faculty-staff-ai-observatory.html",
       "source": "Gemini",
-      "tags": ["Faculty & Staff"],
+      "tags": [
+        "Faculty & Staff"
+      ],
       "added": "2025-12-15"
     },
     {
@@ -32,17 +36,21 @@
       "type": "page",
       "url": "lma-haiku-edu-ai-hub-staff.html",
       "source": "Claude (Haiku)",
-      "tags": ["Faculty & Staff"],
+      "tags": [
+        "Faculty & Staff"
+      ],
       "added": "2025-12-15"
     },
     {
-      "id": "ai-human-first-usu-learning-hub",
-      "title": "AI, Human First — USU Learning Hub",
-      "description": "An open, practical AI awareness and understanding hub for United States University faculty and staff, centered on nursing and health sciences, that puts human judgment first.",
+      "id": "ai-human-first-learning-hub",
+      "title": "AI, Human First — Learning Hub",
+      "description": "An open, practical AI awareness and understanding hub for higher-education faculty and staff, centered on nursing and health sciences, that puts human judgment first.",
       "type": "page",
-      "url": "lma-usu-staff-briefer.html",
+      "url": "lma-human-first-learning-hub.html",
       "source": "LMA",
-      "tags": ["Faculty & Staff"],
+      "tags": [
+        "Faculty & Staff"
+      ],
       "added": "2025-12-15"
     }
   ]

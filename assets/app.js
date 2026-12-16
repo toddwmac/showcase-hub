@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json?v=8";
+const DATA_URL = "data/artifacts.json?v=9";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 

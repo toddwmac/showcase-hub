@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USU Faculty &amp; Staff AI Observatory | United States University (2026)</title>
+  <title>PCU Faculty &amp; Staff AI Observatory | Park City University (2026)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,7 @@
       theme: {
         extend: {
           colors: {
-            usu: {
+            pcu: {
               navy: '#0F2342',
               slate: '#1E293B',
               canvas: '#F8FAFC',
@@ -75,28 +75,28 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-usu-teal selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-pcu-teal selection:text-white">
 
   <!-- Toast Notification Banner (Replaces alert()) -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Institutional Masthead & Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-usu-navy text-white shadow-lg border-b border-slate-700">
+  <header class="sticky top-0 z-40 bg-pcu-navy text-white shadow-lg border-b border-slate-700">
     <!-- Top Utility Bar: University Identity & Role/Fluency Lens -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800">
       <div class="flex items-center gap-3">
         <!-- Custom Academic Observatory Crest SVG -->
-        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-usu-teal to-usu-navy border border-teal-400/40 flex items-center justify-center shrink-0 shadow-inner">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pcu-teal to-pcu-navy border border-teal-400/40 flex items-center justify-center shrink-0 shadow-inner">
           <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">United States University • Academic Reference Desk</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">Park City University • Academic Reference Desk</span>
             <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium bg-amber-900/60 text-amber-200 border border-amber-500/40 rounded-full">2026 Observatory Edition</span>
           </div>
-          <h1 class="serif-heading text-lg sm:text-xl font-bold tracking-tight text-white">USU Faculty &amp; Staff AI Observatory</h1>
+          <h1 class="serif-heading text-lg sm:text-xl font-bold tracking-tight text-white">PCU Faculty &amp; Staff AI Observatory</h1>
         </div>
       </div>
 
@@ -108,7 +108,7 @@
           </svg>
           <span>Role &amp; Domain Lens:</span>
         </label>
-        <select id="role-lens-select" class="bg-usu-slate text-white text-xs sm:text-sm font-medium rounded-lg px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-usu-teal cursor-pointer">
+        <select id="role-lens-select" class="bg-pcu-slate text-white text-xs sm:text-sm font-medium rounded-lg px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-pcu-teal cursor-pointer">
           <option value="all">All University Roles (Full Panorama)</option>
           <option value="nursing">Nursing &amp; Health Sciences Faculty (BSN/MSN/DNP)</option>
           <option value="business">Business, Leadership &amp; Education Faculty</option>
@@ -148,8 +148,8 @@
   <div id="lens-context-bar" class="bg-slate-900 text-slate-200 border-b border-slate-700/80 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-usu-teal/20 text-teal-300 border border-teal-500/30 font-semibold uppercase tracking-wider">Observatory Mode</span>
-        <span id="lens-description">Viewing across all United States University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.</span>
+        <span class="px-2 py-0.5 rounded bg-pcu-teal/20 text-teal-300 border border-teal-500/30 font-semibold uppercase tracking-wider">Observatory Mode</span>
+        <span id="lens-description">Viewing across all Park City University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.</span>
       </div>
       <div class="flex items-center gap-3 text-slate-400 shrink-0">
         <span>Self-Directed Exploration</span>
@@ -170,17 +170,17 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-3xl space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-usu-tealDark text-xs font-semibold border border-teal-200">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-pcu-tealDark text-xs font-semibold border border-teal-200">
               <span>Section 01 • Trajectory &amp; Capability Inflection</span>
             </div>
-            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-pcu-navy leading-tight">
               Why 2026 Represents a Structural Inflection Point in Higher Education &amp; Healthcare
             </h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
               Many educators formed their mental model of artificial intelligence in late 2022 or 2023—when systems were primarily fluency-focused text predictors prone to basic arithmetic errors. Between 2020 and 2026, frontier capability expanded along four compounding axes: <strong>training compute</strong>, <strong>context memory</strong>, <strong>test-time reasoning</strong>, and <strong>native clinical multimodality</strong>.
             </p>
           </div>
-          <div class="bg-usu-navy text-white rounded-xl p-5 lg:w-80 shrink-0 border border-slate-700 shadow-md">
+          <div class="bg-pcu-navy text-white rounded-xl p-5 lg:w-80 shrink-0 border border-slate-700 shadow-md">
             <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1">Core Academic Takeaway</div>
             <p class="text-sm text-slate-200 leading-relaxed">
               "The risk for university faculty in 2026 is no longer overestimating what AI can do—it is designing curricula, assessments, and clinical competencies around 2023 limitations that no longer exist."
@@ -193,12 +193,12 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <h3 class="serif-heading text-xl font-bold text-usu-navy">Interactive Capability Scaling Explorer (2020–2026)</h3>
+            <h3 class="serif-heading text-xl font-bold text-pcu-navy">Interactive Capability Scaling Explorer (2020–2026)</h3>
             <p class="text-sm text-slate-600 mt-1">Select an architectural dimension below to examine how rapid scaling translates into real academic and clinical workflows.</p>
           </div>
           <!-- Dimension Switcher Buttons -->
           <div class="flex flex-wrap gap-2" role="group" aria-label="Scaling Dimensions">
-            <button onclick="setScalingDimension('context')" id="scale-btn-context" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white shadow-sm transition">
+            <button onclick="setScalingDimension('context')" id="scale-btn-context" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white shadow-sm transition">
               Context Window &amp; Memory
             </button>
             <button onclick="setScalingDimension('reasoning')" id="scale-btn-reasoning" class="scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
@@ -236,8 +236,8 @@
             <!-- Role-Targeted Callout -->
             <div data-roles="nursing" class="role-card rounded-xl p-4 bg-white border border-slate-200 transition-all">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">Nursing &amp; Clinical Translation</span>
-                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-usu-teal text-white rounded">Active Lens</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-pcu-tealDark">Nursing &amp; Clinical Translation</span>
+                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-pcu-teal text-white rounded">Active Lens</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 With multi-million-token context windows in 2026, clinical AI systems no longer read a single nursing note in isolation—they ingest <strong>years of longitudinal EHR history, lab trends, imaging reports, and current clinical practice guidelines</strong> simultaneously.
@@ -246,8 +246,8 @@
 
             <div data-roles="business staff" class="role-card rounded-xl p-4 bg-white border border-slate-200 transition-all">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold uppercase tracking-wider text-usu-gold">Institutional &amp; Curricular Translation</span>
-                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-usu-gold text-white rounded">Active Lens</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-pcu-gold">Institutional &amp; Curricular Translation</span>
+                <span class="role-badge hidden px-2 py-0.5 text-[10px] font-bold bg-pcu-gold text-white rounded">Active Lens</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 Entire accreditation self-studies, 50+ peer-reviewed articles, or multi-year institutional retention datasets can now be cross-analyzed in a single grounded session—shifting faculty work from manual data compilation to critical synthesis and governance.
@@ -260,7 +260,7 @@
       <!-- 2023 vs 2026 Paradigm Shift Matrix -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="serif-heading text-xl font-bold text-usu-navy">Then vs. Now: How Capabilities Shifted (2023 → 2026)</h3>
+          <h3 class="serif-heading text-xl font-bold text-pcu-navy">Then vs. Now: How Capabilities Shifted (2023 → 2026)</h3>
           <span class="text-xs text-slate-500 font-medium">Understanding the leap from conversational text to agentic reasoning</span>
         </div>
 
@@ -270,14 +270,14 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cognitive Architecture</span>
-                <span class="px-2 py-0.5 text-[11px] font-semibold bg-teal-50 text-usu-tealDark rounded">System 1 → System 2</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-teal-50 text-pcu-tealDark rounded">System 1 → System 2</span>
               </div>
-              <h4 class="font-bold text-usu-navy text-base">From Instant Guessing to Deliberative Reasoning</h4>
+              <h4 class="font-bold text-pcu-navy text-base">From Instant Guessing to Deliberative Reasoning</h4>
               <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
                 <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Generated the next plausible word immediately without checking logic, frequently failing multi-step pharmacology dosage calculations or differential diagnoses.
               </div>
               <div class="p-3 rounded-lg bg-teal-50/70 border border-teal-200 text-xs text-slate-800">
-                <strong class="text-usu-tealDark block mb-0.5">2026 Reality:</strong> Models allocate dedicated inference compute ("thinking time") to plan, test hypotheses, self-correct contradictions, and verify clinical or statistical steps before answering.
+                <strong class="text-pcu-tealDark block mb-0.5">2026 Reality:</strong> Models allocate dedicated inference compute ("thinking time") to plan, test hypotheses, self-correct contradictions, and verify clinical or statistical steps before answering.
               </div>
             </div>
           </div>
@@ -287,14 +287,14 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Sensory &amp; Clinical Scope</span>
-                <span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-usu-gold rounded">Text → Multimodal</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-pcu-gold rounded">Text → Multimodal</span>
               </div>
-              <h4 class="font-bold text-usu-navy text-base">From Typed Prompts to Ambient Clinical &amp; Visual Synthesis</h4>
+              <h4 class="font-bold text-pcu-navy text-base">From Typed Prompts to Ambient Clinical &amp; Visual Synthesis</h4>
               <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
                 <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Siloed text boxes requiring manual copy-pasting; blind to live patient-provider dialogue, ECG waveforms, wound photography, or spoken cadence.
               </div>
               <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-slate-800">
-                <strong class="text-usu-gold block mb-0.5">2026 Reality:</strong> Natively multimodal models listen to bedside encounters (ambient scribing), interpret visual clinical artifacts, and converse in real time with sub-second latency.
+                <strong class="text-pcu-gold block mb-0.5">2026 Reality:</strong> Natively multimodal models listen to bedside encounters (ambient scribing), interpret visual clinical artifacts, and converse in real time with sub-second latency.
               </div>
             </div>
           </div>
@@ -306,7 +306,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Execution &amp; Agency</span>
                 <span class="px-2 py-0.5 text-[11px] font-semibold bg-indigo-50 text-indigo-800 rounded">Chat → Agentic Workflows</span>
               </div>
-              <h4 class="font-bold text-usu-navy text-base">From Passive Q&amp;A to Tool-Using Institutional Agents</h4>
+              <h4 class="font-bold text-pcu-navy text-base">From Passive Q&amp;A to Tool-Using Institutional Agents</h4>
               <div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-600">
                 <strong class="text-slate-800 block mb-0.5">2023 Baseline:</strong> Isolated from live institutional databases, PubMed APIs, or EHR systems; frozen at a static training cutoff date.
               </div>
@@ -319,7 +319,7 @@
       </div>
 
       <!-- Faculty Reality Check: Global Adoption & Readiness Gap -->
-      <div class="bg-usu-navy text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-700">
+      <div class="bg-pcu-navy text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-700">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold">
@@ -331,7 +331,7 @@
             </p>
           </div>
           <div class="flex gap-2 shrink-0">
-            <button onclick="toggleRealityView('students')" id="reality-btn-students" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow">Student vs. Faculty Gap</button>
+            <button onclick="toggleRealityView('students')" id="reality-btn-students" class="px-4 py-2 rounded-lg text-xs font-semibold bg-pcu-teal text-white shadow">Student vs. Faculty Gap</button>
             <button onclick="toggleRealityView('clinical_workforce')" id="reality-btn-clinical" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600">Healthcare Workforce Reality</button>
           </div>
         </div>
@@ -352,7 +352,7 @@
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-semibold border border-sky-200">
             <span>Section 02 • Architectural Literacy Without Jargon</span>
           </div>
-          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-pcu-navy leading-tight">
             Demystifying the Modern AI Stack: How It Works &amp; Where It Fails
           </h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -364,19 +364,19 @@
       <!-- Interactive Anatomy of Modern AI Architecture Diagram -->
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
         <div>
-          <h3 class="serif-heading text-xl font-bold text-usu-navy">Interactive Anatomy of a 2026 Academic &amp; Clinical AI System</h3>
+          <h3 class="serif-heading text-xl font-bold text-pcu-navy">Interactive Anatomy of a 2026 Academic &amp; Clinical AI System</h3>
           <p class="text-sm text-slate-600 mt-1">Click any architectural layer on the left to inspect its mechanism, academic utility, and specific failure modes.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left: Clickable Layer Stack -->
           <div class="lg:col-span-5 space-y-3" role="tablist" aria-label="AI Architecture Layers">
-            <button onclick="selectArchLayer(3)" id="arch-layer-3" class="arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-usu-teal bg-teal-50/60 transition shadow-sm">
+            <button onclick="selectArchLayer(3)" id="arch-layer-3" class="arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-pcu-teal bg-teal-50/60 transition shadow-sm">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-usu-tealDark">Layer 4 • Top Application Tier</span>
-                <span class="text-xs font-semibold text-usu-navy">Agentic Workflows &amp; Tool Use</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-pcu-tealDark">Layer 4 • Top Application Tier</span>
+                <span class="text-xs font-semibold text-pcu-navy">Agentic Workflows &amp; Tool Use</span>
               </div>
-              <div class="font-bold text-usu-navy text-base mt-1">Autonomous Planning, APIs &amp; Clinical Orchestration</div>
+              <div class="font-bold text-pcu-navy text-base mt-1">Autonomous Planning, APIs &amp; Clinical Orchestration</div>
               <p class="text-xs text-slate-600 mt-1">Executes multi-step tasks, queries PubMed/EHRs, and invokes calculators.</p>
             </button>
 
@@ -385,7 +385,7 @@
                 <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Layer 3 • Epistemic Grounding</span>
                 <span class="text-xs font-semibold text-slate-700">Retrieval-Augmented Generation (RAG)</span>
               </div>
-              <div class="font-bold text-usu-navy text-base mt-1">Grounded Institutional &amp; Evidence Knowledge</div>
+              <div class="font-bold text-pcu-navy text-base mt-1">Grounded Institutional &amp; Evidence Knowledge</div>
               <p class="text-xs text-slate-600 mt-1">Anchors responses in verified syllabi, AACN standards, or clinical guidelines.</p>
             </button>
 
@@ -394,7 +394,7 @@
                 <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Layer 2 • Cognitive Alignment</span>
                 <span class="text-xs font-semibold text-slate-700">RLHF &amp; Reasoning-Time Inference</span>
               </div>
-              <div class="font-bold text-usu-navy text-base mt-1">Deliberative Verification &amp; Safety Guardrails</div>
+              <div class="font-bold text-pcu-navy text-base mt-1">Deliberative Verification &amp; Safety Guardrails</div>
               <p class="text-xs text-slate-600 mt-1">Post-training alignment and multi-step chain-of-thought verification.</p>
             </button>
 
@@ -403,7 +403,7 @@
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Layer 1 • Base Engine</span>
                 <span class="text-xs font-semibold text-slate-700">Multimodal Foundation Transformers</span>
               </div>
-              <div class="font-bold text-usu-navy text-base mt-1">Probabilistic Token &amp; Cross-Modal Prediction</div>
+              <div class="font-bold text-pcu-navy text-base mt-1">Probabilistic Token &amp; Cross-Modal Prediction</div>
               <p class="text-xs text-slate-600 mt-1">Self-attention across text, audio, imaging, and structured clinical data.</p>
             </button>
           </div>
@@ -419,12 +419,12 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h3 class="serif-heading text-xl font-bold text-usu-navy">Beyond Chatbots: The 2026 Capability Matrix</h3>
+            <h3 class="serif-heading text-xl font-bold text-pcu-navy">Beyond Chatbots: The 2026 Capability Matrix</h3>
             <p class="text-sm text-slate-600 mt-1">Explore the breadth of AI modalities reshaping university instruction, clinical practice, and operations.</p>
           </div>
           <!-- Modality Filter Pills -->
           <div class="flex flex-wrap gap-2">
-            <button onclick="filterModality('all')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-usu-navy text-white">All Modalities</button>
+            <button onclick="filterModality('all')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-pcu-navy text-white">All Modalities</button>
             <button onclick="filterModality('clinical_voice')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Ambient Clinical Voice</button>
             <button onclick="filterModality('vision')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Vision &amp; Diagnostics</button>
             <button onclick="filterModality('simulation')" class="mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Simulation &amp; Tutoring</button>
@@ -447,17 +447,17 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-3xl space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-              <span>Section 03 • USU Programmatic &amp; Clinical Impact</span>
+              <span>Section 03 • PCU Programmatic &amp; Clinical Impact</span>
             </div>
-            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-pcu-navy leading-tight">
               Transforming Nursing Education, Clinical Judgment &amp; University Practice
             </h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Across United States University's flagship programs—<strong>RN-to-BSN, MSN-Family Nurse Practitioner (FNP), MSN-Nurse Educator, Doctor of Nursing Practice (DNP), Healthcare Leadership, Business, and Education</strong>—graduates enter workplaces where AI-assisted decision support is standard infrastructure. Preparing them requires evolving how we teach, assess, and verify clinical evidence.
+              Across Park City University's flagship programs—<strong>RN-to-BSN, MSN-Family Nurse Practitioner (FNP), MSN-Nurse Educator, Doctor of Nursing Practice (DNP), Healthcare Leadership, Business, and Education</strong>—graduates enter workplaces where AI-assisted decision support is standard infrastructure. Preparing them requires evolving how we teach, assess, and verify clinical evidence.
             </p>
           </div>
           <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 lg:w-80 shrink-0">
-            <div class="text-xs font-bold uppercase tracking-wider text-usu-tealDark mb-1">AACN Essentials Alignment</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-pcu-tealDark mb-1">AACN Essentials Alignment</div>
             <p class="text-xs text-slate-700 leading-relaxed">
               <strong>Domain 8 (Informatics &amp; Healthcare Technologies)</strong> explicitly requires graduates to evaluate emerging clinical technologies, mitigate algorithmic bias, and safeguard patient safety across care settings.
             </p>
@@ -469,11 +469,11 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
-            <h3 class="serif-heading text-xl font-bold text-usu-navy">USU Programmatic Transformation Explorer</h3>
-            <p class="text-sm text-slate-600">Select a USU academic or operational domain to inspect pedagogical shifts and competency priorities.</p>
+            <h3 class="serif-heading text-xl font-bold text-pcu-navy">PCU Programmatic Transformation Explorer</h3>
+            <p class="text-sm text-slate-600">Select a PCU academic or operational domain to inspect pedagogical shifts and competency priorities.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="selectProgramTrack('nursing_grad')" id="prog-btn-nursing_grad" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white">MSN-FNP, DNP &amp; Nurse Educator</button>
+            <button onclick="selectProgramTrack('nursing_grad')" id="prog-btn-nursing_grad" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white">MSN-FNP, DNP &amp; Nurse Educator</button>
             <button onclick="selectProgramTrack('nursing_bsn')" id="prog-btn-nursing_bsn" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">RN-to-BSN &amp; Clinical Practice</button>
             <button onclick="selectProgramTrack('bus_edu')" id="prog-btn-bus_edu" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Business, Leadership &amp; Education</button>
             <button onclick="selectProgramTrack('admin_staff')" id="prog-btn-admin_staff" class="prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Advising, Accreditation &amp; Staff</button>
@@ -489,15 +489,15 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-amber-200/80 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-100 text-usu-gold text-xs font-bold uppercase tracking-wider">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-100 text-pcu-gold text-xs font-bold uppercase tracking-wider">
               <span>Interactive Diagnostic Exercise • Clinical &amp; Scholarly Vigilance</span>
             </div>
-            <h3 class="serif-heading text-xl font-bold text-usu-navy">Spotting Subtle AI Confabulation &amp; Automation Bias</h3>
+            <h3 class="serif-heading text-xl font-bold text-pcu-navy">Spotting Subtle AI Confabulation &amp; Automation Bias</h3>
             <p class="text-sm text-slate-600">
               Modern AI outputs read with authoritative clinical polish. Inspect the realistic MSN-FNP / DNP draft below, then toggle the <strong>Faculty Verification Audit</strong> to see why human domain expertise remains non-negotiable.
             </p>
           </div>
-          <button onclick="toggleAuditOverlay()" id="audit-toggle-btn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0">
+          <button onclick="toggleAuditOverlay()" id="audit-toggle-btn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-pcu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0">
             Reveal Faculty Verification Audit
           </button>
         </div>
@@ -526,8 +526,8 @@
           <!-- Verification Audit Findings Panel -->
           <div id="audit-findings-panel" class="lg:col-span-5 bg-amber-50/60 rounded-xl p-5 border border-amber-200 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <h4 class="font-bold text-usu-navy text-base flex items-center gap-2">
-                <svg class="w-5 h-5 text-usu-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <h4 class="font-bold text-pcu-navy text-base flex items-center gap-2">
+                <svg class="w-5 h-5 text-pcu-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
                 <span>Pedagogical Teaching Moment</span>
@@ -544,8 +544,8 @@
                   <span class="font-bold text-red-700 block mb-0.5">Fabricated Citation (Point 3):</span>
                   <em>"Journal of Advanced Clinical Therapeutics"</em> and the DOI are plausible-sounding confabulations synthesized to justify the unsafe recommendation.
                 </div>
-                <div class="p-3 bg-teal-50 rounded-lg border border-teal-200 text-usu-tealDark">
-                  <strong>USU Assessment Strategy:</strong> Require students to submit <em>DOI-verified primary sources</em> and annotate where AI drafts failed clinical safety checks.
+                <div class="p-3 bg-teal-50 rounded-lg border border-teal-200 text-pcu-tealDark">
+                  <strong>PCU Assessment Strategy:</strong> Require students to submit <em>DOI-verified primary sources</em> and annotate where AI drafts failed clinical safety checks.
                 </div>
               </div>
             </div>
@@ -561,10 +561,10 @@
       <!-- Editorial Header -->
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-usu-gold text-xs font-semibold border border-amber-200">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-pcu-gold text-xs font-semibold border border-amber-200">
             <span>Section 04 • Practical Academic &amp; Clinical Protocols</span>
           </div>
-          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+          <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-pcu-navy leading-tight">
             Practical Fluency Sandbox: Structured Prompt &amp; Workflow Patterns
           </h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -577,7 +577,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left Selector Column -->
         <div class="lg:col-span-4 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Select a USU Workflow Protocol</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Select a PCU Workflow Protocol</div>
           <div id="prompt-selector-list" class="space-y-2.5">
             <!-- Populated dynamically by JS -->
           </div>
@@ -595,11 +595,11 @@
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
-            <h3 class="serif-heading text-xl font-bold text-usu-navy">USU Syllabus AI Policy Statement Generator</h3>
+            <h3 class="serif-heading text-xl font-bold text-pcu-navy">PCU Syllabus AI Policy Statement Generator</h3>
             <p class="text-sm text-slate-600 mt-1">Select the governance tier appropriate for your specific course learning outcomes and copy vetted syllabus language.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="selectSyllabusTier('tier1')" id="syl-btn-tier1" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white">Tier 1: Foundational / Restricted</button>
+            <button onclick="selectSyllabusTier('tier1')" id="syl-btn-tier1" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white">Tier 1: Foundational / Restricted</button>
             <button onclick="selectSyllabusTier('tier2')" id="syl-btn-tier2" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tier 2: Guided Co-Pilot</button>
             <button onclick="selectSyllabusTier('tier3')" id="syl-btn-tier3" class="syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tier 3: AI-Integrated &amp; Audited</button>
           </div>
@@ -622,15 +622,15 @@
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-900 text-xs font-semibold border border-purple-200">
               <span>Section 05 • Peer-Reviewed, Regulatory &amp; Professional Standards</span>
             </div>
-            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-usu-navy leading-tight">
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-pcu-navy leading-tight">
               Scholarly Reference Desk: Vetted 2026 Academic &amp; Healthcare Corpus
             </h2>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Curated primary sources from nursing accreditation bodies, federal regulatory agencies, higher education consortia, and foundational computer science literature. Formatted in <strong>APA 7th Edition</strong> for immediate integration into USU syllabi, DNP capstones, and faculty scholarship.
+              Curated primary sources from nursing accreditation bodies, federal regulatory agencies, higher education consortia, and foundational computer science literature. Formatted in <strong>APA 7th Edition</strong> for immediate integration into PCU syllabi, DNP capstones, and faculty scholarship.
             </p>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 lg:w-72 shrink-0 text-xs text-slate-600 space-y-1.5">
-            <div class="font-bold text-usu-navy">Reference Desk Standards</div>
+            <div class="font-bold text-pcu-navy">Reference Desk Standards</div>
             <p>• Verified canonical DOIs &amp; institutional URLs</p>
             <p>• One-click APA 7th citation copy</p>
             <p>• Filtered by clinical, pedagogical, or regulatory focus</p>
@@ -641,7 +641,7 @@
       <!-- Search & Category Filter Controls -->
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterReferences('all')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-usu-navy text-white">All Sources (12)</button>
+          <button onclick="filterReferences('all')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pcu-navy text-white">All Sources (12)</button>
           <button onclick="filterReferences('nursing')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Nursing &amp; Clinical Standards</button>
           <button onclick="filterReferences('highered')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Higher Ed Governance</button>
           <button onclick="filterReferences('safety')" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Healthcare AI Safety &amp; Regulation</button>
@@ -649,7 +649,7 @@
         </div>
 
         <div class="relative w-full md:w-72">
-          <input type="text" id="ref-search-input" oninput="renderReferences()" placeholder="Search author, AACN, FDA, RAG..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-usu-teal" />
+          <input type="text" id="ref-search-input" oninput="renderReferences()" placeholder="Search author, AACN, FDA, RAG..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pcu-teal" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -665,13 +665,13 @@
   </main>
 
   <!-- Institutional Footer -->
-  <footer class="bg-usu-navy text-slate-300 border-t border-slate-800 mt-12">
+  <footer class="bg-pcu-navy text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-800">
         <div class="space-y-2">
-          <div class="serif-heading text-white font-bold text-base">United States University</div>
+          <div class="serif-heading text-white font-bold text-base">Park City University</div>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Prepared for the USU Faculty Senate, Center for Teaching &amp; Learning, College of Nursing &amp; Health Sciences, and Academic Affairs (<a href="https://www.usuniversity.edu" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">www.usuniversity.edu</a>).
+            Prepared for the PCU Faculty Senate, Center for Teaching &amp; Learning, College of Nursing &amp; Health Sciences, and Academic Affairs (<a href="https://www.pcu.edu" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">www.pcu.edu</a>).
           </p>
         </div>
         <div class="space-y-2">
@@ -692,7 +692,7 @@
         </div>
       </div>
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span>© 2026 USU Faculty &amp; Staff AI Observatory • Open Academic Reference Resource</span>
+        <span>© 2026 PCU Faculty &amp; Staff AI Observatory • Open Academic Reference Resource</span>
         <span>Benchmarks &amp; Regulatory Citations Curated for 2026 Academic Year</span>
       </div>
     </div>
@@ -791,7 +791,7 @@
         {
           stat: '70%+',
           label: 'Health Systems Deploying Ambient AI',
-          detail: 'Major US health networks have standardized ambient clinical documentation and EHR inbox triage—skills USU BSN, MSN-FNP, and DNP graduates encounter on day one.'
+          detail: 'Major US health networks have standardized ambient clinical documentation and EHR inbox triage—skills PCU BSN, MSN-FNP, and DNP graduates encounter on day one.'
         },
         {
           stat: 'AACN D8',
@@ -825,7 +825,7 @@
       {
         tier: 'Layer 3 • Epistemic Grounding',
         title: 'Retrieval-Augmented Generation (RAG)',
-        mechanism: 'Connects the reasoning engine to a curated, searchable index of verified documents (e.g., USU syllabi, AACN Essentials, institutional clinical protocols, or PubMed abstracts). The model retrieves exact passages before synthesizing an answer.',
+        mechanism: 'Connects the reasoning engine to a curated, searchable index of verified documents (e.g., PCU syllabi, AACN Essentials, institutional clinical protocols, or PubMed abstracts). The model retrieves exact passages before synthesizing an answer.',
         academicUtility: 'Dramatically reduces hallucination and enables inline source attribution—allowing faculty to build course-specific study assistants grounded strictly in assigned readings.',
         failureMode: 'Retrieval Misses & Context Drift: If the underlying knowledge base is outdated or poorly indexed, the system may retrieve superseded guidelines (e.g., 2019 hypertension thresholds instead of current standards).'
       },
@@ -843,10 +843,10 @@
       {
         category: 'clinical_voice',
         badge: 'Ambient Clinical Voice',
-        badgeColor: 'bg-teal-50 text-usu-tealDark border-teal-200',
+        badgeColor: 'bg-teal-50 text-pcu-tealDark border-teal-200',
         title: 'Ambient Bedside Documentation & Real-Time Oral OSCEs',
         desc: 'Listens to natural clinician-patient conversations, filters small talk, structures SOAP notes by problem list, and powers voice-driven virtual patient simulations.',
-        usuRelevance: 'MSN-FNP & RN-to-BSN faculty can assess student history-taking and therapeutic communication using voice-responsive virtual patients.'
+        pcuRelevance: 'MSN-FNP & RN-to-BSN faculty can assess student history-taking and therapeutic communication using voice-responsive virtual patients.'
       },
       {
         category: 'vision',
@@ -854,7 +854,7 @@
         badgeColor: 'bg-sky-50 text-sky-800 border-sky-200',
         title: 'Clinical Artifact, Waveform & Rubric Visual Analysis',
         desc: 'Interprets 12-lead ECG strips, dermatological/wound progression images, handwritten concept maps, and complex epidemiological charts.',
-        usuRelevance: 'Supports formative feedback on student-drawn pathophysiology concept maps and multi-modal clinical case interpretation.'
+        pcuRelevance: 'Supports formative feedback on student-drawn pathophysiology concept maps and multi-modal clinical case interpretation.'
       },
       {
         category: 'simulation',
@@ -862,7 +862,7 @@
         badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         title: 'Adaptive Socratic Tutors & Dynamic Patient Branching',
         desc: 'Adjusts clinical deterioration or scaffolding in real time based on the learner’s exact interventions, reinforcing NCSBN Clinical Judgment Measurement Model (NCJMM) steps.',
-        usuRelevance: 'Scales individualized clinical reasoning practice for online and hybrid USU learners prior to high-stakes clinical placements.'
+        pcuRelevance: 'Scales individualized clinical reasoning practice for online and hybrid PCU learners prior to high-stakes clinical placements.'
       },
       {
         category: 'synthesis',
@@ -870,15 +870,15 @@
         badgeColor: 'bg-purple-50 text-purple-800 border-purple-200',
         title: 'Grounded Systematic Review & Policy Synthesis',
         desc: 'Extracts study designs, sample sizes, bias limitations, and PICO outcomes across dozens of uploaded PDFs with clickable passage citations.',
-        usuRelevance: 'Accelerates DNP scholarly project literature matrices while keeping human appraisal of methodological rigor at the center.'
+        pcuRelevance: 'Accelerates DNP scholarly project literature matrices while keeping human appraisal of methodological rigor at the center.'
       },
       {
         category: 'simulation',
         badge: 'Institutional Operations',
-        badgeColor: 'bg-amber-50 text-usu-gold border-amber-200',
+        badgeColor: 'bg-amber-50 text-pcu-gold border-amber-200',
         title: 'Curriculum Mapping & Advising Triage Assistants',
         desc: 'Cross-walks course syllabi against AACN, CCNE, WSCUC, or business accreditation standards and identifies early-alert student support patterns.',
-        usuRelevance: 'Reduces administrative burden on USU faculty committees and academic advisors, freeing time for high-touch mentorship.'
+        pcuRelevance: 'Reduces administrative burden on PCU faculty committees and academic advisors, freeing time for high-touch mentorship.'
       },
       {
         category: 'synthesis',
@@ -886,7 +886,7 @@
         badgeColor: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         title: 'Natural-Language Biostatistics & Data Visualization',
         desc: 'Writes and executes Python/R scripts in sandboxed environments to run t-tests, logistic regressions, and quality-improvement run charts.',
-        usuRelevance: 'Empowers DNP and MBA/Healthcare Leadership students to explore QI datasets while focusing faculty coaching on statistical interpretation.'
+        pcuRelevance: 'Empowers DNP and MBA/Healthcare Leadership students to explore QI datasets while focusing faculty coaching on statistical interpretation.'
       }
     ];
 
@@ -1023,7 +1023,7 @@ Task: Organize the provided studies into a structured EBP Synthesis Matrix with 
         summary: 'Drafts empathetic, policy-accurate student support messages for academic milestones or early-alert outreach while protecting FERPA privacy.',
         beforePrompt: '"Write an email to a nursing student who is failing pharmacology and might get kicked out."',
         beforeFlaw: 'Punitive tone, inaccurate institutional policy assumptions, and encourages staff to paste identifiable student records.',
-        afterPrompt: `Act as a supportive, student-centered Academic Advisor at United States University (www.usuniversity.edu).
+        afterPrompt: `Act as a supportive, student-centered Academic Advisor at Park City University (www.pcu.edu).
 
 PRIVACY GUARDRAIL: Do not request or include any student names, ID numbers, or protected FERPA records.
 
@@ -1044,18 +1044,18 @@ Tone & Structure:
         color: 'text-red-800 bg-red-50 border-red-200',
         useCase: 'Recommended for foundational pathophysiology, pharmacology calculations, initial clinical reasoning assessments, and baseline writing diagnostics where unassisted cognitive mastery is essential.',
         text: `AI Governance Policy — Tier 1 (Independent Mastery Required):
-In this course, developing unassisted clinical judgment, foundational knowledge recall, and independent analytical writing is a primary learning objective. Consequently, the use of generative artificial intelligence tools (including ChatGPT, Claude, Copilot, or automated paraphrasing tools) is not permitted for drafting assignments, care plans, discussion posts, or exam responses unless explicitly authorized in writing by the instructor for a specific accessibility accommodation. Submitting AI-generated work as your own constitutes a violation of the United States University Academic Integrity Policy.`
+In this course, developing unassisted clinical judgment, foundational knowledge recall, and independent analytical writing is a primary learning objective. Consequently, the use of generative artificial intelligence tools (including ChatGPT, Claude, Copilot, or automated paraphrasing tools) is not permitted for drafting assignments, care plans, discussion posts, or exam responses unless explicitly authorized in writing by the instructor for a specific accessibility accommodation. Submitting AI-generated work as your own constitutes a violation of the Park City University Academic Integrity Policy.`
       },
       tier2: {
         badge: 'Tier 2 • Guided Co-Pilot (Transparent & Verified)',
-        color: 'text-usu-gold bg-amber-50 border-amber-200',
+        color: 'text-pcu-gold bg-amber-50 border-amber-200',
         useCase: 'Recommended for intermediate BSN/MSN coursework, MBA case analyses, and Education lesson planning where AI may assist with brainstorming or study quizzing, but final synthesis and citations remain student-authored.',
         text: `AI Governance Policy — Tier 2 (Guided Co-Pilot with Mandatory Disclosure):
 You may use generative AI tools in this course as a study partner, brainstorming aid, or structural outlining tool, provided that all final written prose, clinical reasoning, and evidence synthesis are authored independently by you. You are strictly prohibited from inputting Protected Health Information (HIPAA) or confidential clinical site data into any AI system. Any permitted AI assistance must be documented in a brief "AI Transparency Note" at the end of your submission specifying the tool used, how it was prompted, and how you independently verified every factual claim and peer-reviewed citation against primary sources.`
       },
       tier3: {
         badge: 'Tier 3 • AI-Integrated & Critically Audited',
-        color: 'text-usu-tealDark bg-teal-50 border-teal-200',
+        color: 'text-pcu-tealDark bg-teal-50 border-teal-200',
         useCase: 'Recommended for advanced DNP scholarly projects, Healthcare Informatics (AACN Domain 8), MBA strategy, and senior capstones where evaluating and auditing AI workflows is an explicit professional competency.',
         text: `AI Governance Policy — Tier 3 (AI-Integrated Workflow & Critical Audit):
 Because modern healthcare and organizational leaders must supervise AI-assisted decision support systems, structured collaboration with AI tools is integrated into designated assignments in this course. You are encouraged to leverage AI for literature matrix organization, differential diagnosis stress-testing, or data exploration—subject to three non-negotiable standards: (1) Zero HIPAA/FERPA data exposure; (2) Primary-source verification of 100% of cited literature via canonical DOIs (fabricated citations will result in academic integrity review); and (3) Inclusion of a Critical Audit Appendix analyzing where the AI output exhibited bias, clinical omission, or reasoning limitations.`
@@ -1181,7 +1181,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto bg-usu-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-teal-400/50 flex items-center gap-2.5 transform transition-all duration-300';
+      toast.className = 'pointer-events-auto bg-pcu-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-teal-400/50 flex items-center gap-2.5 transform transition-all duration-300';
       toast.innerHTML = `
         <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -1242,7 +1242,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
     // 4. ROLE & FLUENCY LENS FILTERING
     // -------------------------------------------------------------------------
     const lensDescriptions = {
-      all: 'Viewing across all United States University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.',
+      all: 'Viewing across all Park City University disciplines. Enter any section at your preferred technical depth—no prerequisites or linear sequence required.',
       nursing: 'Nursing & Health Sciences Lens Active: Highlighting BSN, MSN-FNP, DNP, AACN Essentials Domain 8, clinical simulation, and diagnostic safety callouts.',
       business: 'Business, Leadership & Education Lens Active: Highlighting organizational AI governance, ROI/risk evaluation, and process-based assessment redesign.',
       staff: 'Academic Staff & Administration Lens Active: Highlighting advising triage, curriculum accreditation mapping, and FERPA/institutional data guardrails.'
@@ -1286,7 +1286,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       });
       const activeBtn = document.getElementById(`scale-btn-${dim}`);
       if (activeBtn) {
-        activeBtn.className = 'scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white shadow-sm transition';
+        activeBtn.className = 'scale-dim-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white shadow-sm transition';
       }
       renderScalingChart();
     }
@@ -1315,7 +1315,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
 
       let svgMarkup = `
         <defs>
-          <linearGradient id="usuAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="pcuAreaGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#0D9488" stop-opacity="0.45"/>
             <stop offset="100%" stop-color="#0D9488" stop-opacity="0.02"/>
           </linearGradient>
@@ -1327,7 +1327,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
         <line x1="40" y1="230" x2="565" y2="230" stroke="#334155" stroke-width="1.5" />
 
         <!-- Area & Curve -->
-        <path d="${areaD}" fill="url(#usuAreaGrad)" />
+        <path d="${areaD}" fill="url(#pcuAreaGrad)" />
         <path d="${pathD}" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round" />
       `;
 
@@ -1354,10 +1354,10 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       const activeNode = data.nodes[appState.selectedYearIndex];
       document.getElementById('scaling-detail-card').innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="px-2.5 py-1 rounded-md bg-usu-navy text-white text-xs font-bold">${activeNode.year} Milestone</span>
-          <span class="text-xs font-bold text-usu-tealDark">${activeNode.metric}</span>
+          <span class="px-2.5 py-1 rounded-md bg-pcu-navy text-white text-xs font-bold">${activeNode.year} Milestone</span>
+          <span class="text-xs font-bold text-pcu-tealDark">${activeNode.metric}</span>
         </div>
-        <h4 class="font-bold text-usu-navy text-base">${activeNode.label}</h4>
+        <h4 class="font-bold text-pcu-navy text-base">${activeNode.label}</h4>
         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${activeNode.summary}</p>
       `;
     }
@@ -1367,10 +1367,10 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       const btnStudents = document.getElementById('reality-btn-students');
       const btnClinical = document.getElementById('reality-btn-clinical');
       if (tab === 'students') {
-        btnStudents.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow';
+        btnStudents.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-pcu-teal text-white shadow';
         btnClinical.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600';
       } else {
-        btnClinical.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white shadow';
+        btnClinical.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-pcu-teal text-white shadow';
         btnStudents.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600';
       }
 
@@ -1392,7 +1392,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById(`arch-layer-${i}`);
         if (i === idx) {
-          btn.className = 'arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-usu-teal bg-teal-50/60 transition shadow-sm';
+          btn.className = 'arch-layer-btn w-full text-left p-4 rounded-xl border-2 border-pcu-teal bg-teal-50/60 transition shadow-sm';
         } else {
           btn.className = 'arch-layer-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition';
         }
@@ -1401,20 +1401,20 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       const layer = archLayersData[idx];
       document.getElementById('arch-detail-panel').innerHTML = `
         <div class="space-y-1 border-b border-slate-200 pb-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">${layer.tier}</span>
-          <h4 class="serif-heading text-xl font-bold text-usu-navy">${layer.title}</h4>
+          <span class="text-xs font-bold uppercase tracking-wider text-pcu-tealDark">${layer.tier}</span>
+          <h4 class="serif-heading text-xl font-bold text-pcu-navy">${layer.title}</h4>
         </div>
         <div class="space-y-4 text-xs sm:text-sm">
           <div class="bg-white p-4 rounded-xl border border-slate-200">
-            <div class="font-bold text-usu-navy mb-1">How It Works (Plain-English Mechanism)</div>
+            <div class="font-bold text-pcu-navy mb-1">How It Works (Plain-English Mechanism)</div>
             <p class="text-slate-700 leading-relaxed">${layer.mechanism}</p>
           </div>
           <div class="bg-teal-50/80 p-4 rounded-xl border border-teal-200">
-            <div class="font-bold text-usu-tealDark mb-1">Higher Ed &amp; Clinical Value</div>
+            <div class="font-bold text-pcu-tealDark mb-1">Higher Ed &amp; Clinical Value</div>
             <p class="text-slate-800 leading-relaxed">${layer.academicUtility}</p>
           </div>
           <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200">
-            <div class="font-bold text-usu-gold mb-1">Key Failure Mode &amp; Faculty Guardrail</div>
+            <div class="font-bold text-pcu-gold mb-1">Key Failure Mode &amp; Faculty Guardrail</div>
             <p class="text-slate-800 leading-relaxed">${layer.failureMode}</p>
           </div>
         </div>
@@ -1426,7 +1426,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       document.querySelectorAll('.mod-filter-btn').forEach(btn => {
         btn.className = 'mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
-      event.target.className = 'mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-usu-navy text-white';
+      event.target.className = 'mod-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-pcu-navy text-white';
       renderModalityGrid();
     }
 
@@ -1439,11 +1439,11 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
         <div class="rounded-xl p-5 border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition flex flex-col justify-between space-y-3">
           <div class="space-y-2">
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${m.badgeColor}">${m.badge}</span>
-            <h4 class="font-bold text-usu-navy text-base leading-snug">${m.title}</h4>
+            <h4 class="font-bold text-pcu-navy text-base leading-snug">${m.title}</h4>
             <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
           </div>
           <div class="pt-3 border-t border-slate-200 text-xs text-slate-800">
-            <strong class="text-usu-tealDark">USU Context:</strong> ${m.usuRelevance}
+            <strong class="text-pcu-tealDark">PCU Context:</strong> ${m.pcuRelevance}
           </div>
         </div>
       `).join('');
@@ -1459,23 +1459,23 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       });
       const activeBtn = document.getElementById(`prog-btn-${track}`);
       if (activeBtn) {
-        activeBtn.className = 'prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+        activeBtn.className = 'prog-track-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white';
       }
 
       const cards = programTracksData[track];
       document.getElementById('program-track-content').innerHTML = cards.map(c => `
         <div class="rounded-xl p-5 border border-slate-200 bg-slate-50/60 space-y-3">
-          <span class="inline-block px-2.5 py-0.5 rounded bg-usu-navy text-white text-[11px] font-semibold">${c.tag}</span>
-          <h4 class="font-bold text-usu-navy text-base">${c.title}</h4>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-pcu-navy text-white text-[11px] font-semibold">${c.tag}</span>
+          <h4 class="font-bold text-pcu-navy text-base">${c.title}</h4>
           <div class="space-y-2 text-xs">
             <div class="p-3 rounded-lg bg-white border border-slate-200 text-slate-600">
               <strong class="text-slate-800">Legacy Approach:</strong> ${c.shiftFrom}
             </div>
             <div class="p-3 rounded-lg bg-teal-50/80 border border-teal-200 text-slate-800">
-              <strong class="text-usu-tealDark">2026 Competency Shift:</strong> ${c.shiftTo}
+              <strong class="text-pcu-tealDark">2026 Competency Shift:</strong> ${c.shiftTo}
             </div>
           </div>
-          <div class="pt-2 text-xs text-usu-gold font-medium">
+          <div class="pt-2 text-xs text-pcu-gold font-medium">
             <strong>Actionable Classroom / Unit Step:</strong> ${c.actionItem}
           </div>
         </div>
@@ -1492,14 +1492,14 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
 
       if (appState.auditRevealed) {
         btn.textContent = 'Hide Verification Audit';
-        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-navy text-white shadow-sm transition shrink-0';
+        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-pcu-navy text-white shadow-sm transition shrink-0';
         flaw1.classList.add('bg-red-950/80', 'border', 'border-red-500/60');
         flaw2.classList.add('bg-red-950/80', 'border', 'border-red-500/60');
         detailsList.classList.remove('hidden');
         statusText.innerHTML = '<strong>Audit Complete:</strong> Two critical errors were embedded beneath accurate baseline pharmacology.';
       } else {
         btn.textContent = 'Reveal Faculty Verification Audit';
-        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-usu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0';
+        btn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-pcu-gold text-white hover:bg-amber-800 shadow-sm transition shrink-0';
         flaw1.classList.remove('bg-red-950/80', 'border', 'border-red-500/60');
         flaw2.classList.remove('bg-red-950/80', 'border', 'border-red-500/60');
         detailsList.classList.add('hidden');
@@ -1515,9 +1515,9 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       listContainer.innerHTML = promptProtocols.map(p => {
         const active = p.id === appState.selectedPromptId;
         return `
-          <button onclick="selectPromptProtocol('${p.id}')" class="w-full text-left p-4 rounded-xl border transition ${active ? 'border-2 border-usu-teal bg-teal-50/60 shadow-sm' : 'border-slate-200 bg-white hover:bg-slate-50'}">
-            <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-usu-tealDark' : 'text-slate-500'}">${p.roleTag}</div>
-            <div class="font-bold text-usu-navy text-sm mt-0.5">${p.title}</div>
+          <button onclick="selectPromptProtocol('${p.id}')" class="w-full text-left p-4 rounded-xl border transition ${active ? 'border-2 border-pcu-teal bg-teal-50/60 shadow-sm' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+            <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-pcu-tealDark' : 'text-slate-500'}">${p.roleTag}</div>
+            <div class="font-bold text-pcu-navy text-sm mt-0.5">${p.title}</div>
           </button>
         `;
       }).join('');
@@ -1526,11 +1526,11 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       document.getElementById('prompt-inspector-content').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-usu-tealDark">${activePrompt.roleTag}</span>
-            <h3 class="serif-heading text-lg sm:text-xl font-bold text-usu-navy">${activePrompt.title}</h3>
+            <span class="text-xs font-bold uppercase tracking-wider text-pcu-tealDark">${activePrompt.roleTag}</span>
+            <h3 class="serif-heading text-lg sm:text-xl font-bold text-pcu-navy">${activePrompt.title}</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">${activePrompt.summary}</p>
           </div>
-          <button onclick="copyPromptProtocol()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-teal text-white hover:bg-usu-tealDark shadow-sm transition flex items-center gap-1.5 shrink-0 self-start">
+          <button onclick="copyPromptProtocol()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-pcu-teal text-white hover:bg-pcu-tealDark shadow-sm transition flex items-center gap-1.5 shrink-0 self-start">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
@@ -1546,7 +1546,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
             <p class="text-slate-700"><strong>Why it fails:</strong> ${activePrompt.beforeFlaw}</p>
           </div>
           <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs space-y-1.5">
-            <div class="font-bold text-usu-tealDark uppercase tracking-wider">Why the Structured Protocol Works</div>
+            <div class="font-bold text-pcu-tealDark uppercase tracking-wider">Why the Structured Protocol Works</div>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
               <li>Assigns explicit disciplinary &amp; pedagogical role</li>
               <li>Enforces stage-gating or strict source grounding</li>
@@ -1581,14 +1581,14 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       });
       const activeBtn = document.getElementById(`syl-btn-${tier}`);
       if (activeBtn) {
-        activeBtn.className = 'syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+        activeBtn.className = 'syl-tier-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white';
       }
 
       const data = syllabusTiers[tier];
       document.getElementById('syllabus-policy-box').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${data.color}">${data.badge}</span>
-          <button onclick="copySyllabusText()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-usu-navy text-white hover:bg-slate-800 transition flex items-center gap-1.5 self-start">
+          <button onclick="copySyllabusText()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-pcu-navy text-white hover:bg-slate-800 transition flex items-center gap-1.5 self-start">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
@@ -1617,7 +1617,7 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
       document.querySelectorAll('.ref-cat-btn').forEach(btn => {
         btn.className = 'ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
-      event.target.className = 'ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-usu-navy text-white';
+      event.target.className = 'ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-pcu-navy text-white';
       renderReferences();
     }
 
@@ -1646,11 +1646,11 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
         <article class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:border-slate-300 transition space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-usu-navy border border-slate-200">${ref.categoryLabel}</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-pcu-navy border border-slate-200">${ref.categoryLabel}</span>
               <span class="text-xs font-semibold text-slate-500">${ref.year}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="copyCitationById('${ref.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-usu-tealDark hover:bg-teal-100 border border-teal-200 transition flex items-center gap-1.5">
+              <button onclick="copyCitationById('${ref.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-pcu-tealDark hover:bg-teal-100 border border-teal-200 transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
@@ -1662,12 +1662,12 @@ Because modern healthcare and organizational leaders must supervise AI-assisted 
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-slate-900 font-serif leading-relaxed pl-4 border-l-2 border-usu-navy/30">
-            ${ref.citation} <span class="text-usu-tealDark break-all">${ref.url}</span>
+          <p class="text-xs sm:text-sm text-slate-900 font-serif leading-relaxed pl-4 border-l-2 border-pcu-navy/30">
+            ${ref.citation} <span class="text-pcu-tealDark break-all">${ref.url}</span>
           </p>
 
           <div class="bg-slate-50 rounded-lg p-3 text-xs text-slate-700 leading-relaxed">
-            <strong class="text-usu-navy">Key Academic &amp; Clinical Relevance:</strong> ${ref.takeaway}
+            <strong class="text-pcu-navy">Key Academic &amp; Clinical Relevance:</strong> ${ref.takeaway}
           </div>
         </article>
       `).join('');

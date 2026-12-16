@@ -279,7 +279,6 @@ Only the low-level download/toast helpers are shared.
 ## Credits
 
 Artifacts in this collection were produced with a range of AI assistants (ChatGPT,
-Gemini, Claude) and curated by the Center For Applied AI for United States University
-faculty and staff.
+Gemini, Claude) and curated by the Center For Applied AI for higher-education faculty and staff.
 
 © 2025 Center For Applied AI · [www.centerforappliedai.com](https://www.centerforappliedai.com)
