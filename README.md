@@ -209,6 +209,11 @@ repo. It is deliberately hidden — no visible button — and completely local:
   (`upsert` entries carrying the full artifact, `delete` entries by id). The hub renders
   a merged catalog (published manifest + drafts), so search, filters, tags, and stats
   all reflect your edits live. Nothing is ever written to the repo from the browser.
+- **Local data controls:** the drawer footer shows what's stored in this browser
+  (notes count, ratings count, pending card edits, last export time) with
+  **Clear notes & ratings** and **Clear all local data** buttons — useful for starting
+  fresh or for verifying that what you see is the server's catalog rather than your
+  local overlay. Clearing is browser-only; the published catalog is never touched.
 
 ### Card statuses in the drawer
 
@@ -251,7 +256,9 @@ repo. It is deliberately hidden — no visible button — and completely local:
 3. Hand the file to the repo maintainer (or AI assistant), who validates it and applies
    the ops to `data/artifacts.json`, then commits and pushes — GitHub Pages redeploys.
 4. Reload the hub: changes now present in the published manifest are **auto-pruned**
-   from your draft queue ("already live — cleared"), so local storage stays tidy.
+   from your draft queue ("already live — cleared"), and the card's badge flips from
+   `EDITED LOCALLY` back to `Published` — that's the confirmation the server has your
+   edit. (Clearing local data achieves the same verification from the other direction.)
 
 If the published manifest changed since drafting started (hash mismatch), the export is
 flagged with `"conflictWarning": true` and the drawer shows a review banner.

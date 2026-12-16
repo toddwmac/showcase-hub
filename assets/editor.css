@@ -275,6 +275,13 @@
   gap: .55rem;
 }
 .curator-foot-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.curator-local-row {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+.curator-local-label { font-size: .74rem; color: var(--muted); }
 .curator-hint {
   margin: 0;
   font-size: .72rem;

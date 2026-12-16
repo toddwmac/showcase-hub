@@ -44,10 +44,10 @@
     try {
       const d = JSON.parse(localStorage.getItem(DRAFTS_KEY));
       if (d && Array.isArray(d.ops)) {
-        return { baseHash: d.baseHash || null, ops: d.ops };
+        return { baseHash: d.baseHash || null, ops: d.ops, lastExportAt: d.lastExportAt || null };
       }
     } catch { /* corrupted or absent — start fresh */ }
-    return { baseHash: null, ops: [] };
+    return { baseHash: null, ops: [], lastExportAt: null };
   }
   function writeDrafts(d) {
     try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(d)); }
@@ -164,7 +164,7 @@
   /* ---------- drawer UI ---------- */
 
   const root = document.getElementById("curator-root");
-  let drawerEl, bannerEl, countEl, listEl, formWrapEl, exportBtn, discardBtn;
+  let drawerEl, bannerEl, countEl, listEl, formWrapEl, exportBtn, discardBtn, syncHintEl;
   let editing = null; // artifact being edited, or null for new card
 
   function drawerOpen() { return root && !root.hidden; }
@@ -191,12 +191,19 @@
       '<footer class="curator-foot">' +
         '<div class="curator-foot-actions">' +
           '<button class="curator-primary curator-export" type="button">Export catalog changes</button>' +
-          '<button class="curator-danger-ghost curator-discard" type="button">Discard all local edits</button>' +
+          '<button class="curator-danger-ghost curator-discard" type="button">Discard card edits</button>' +
         "</div>" +
+        '<div class="curator-local-row">' +
+          '<span class="curator-local-label">Local data (this browser):</span>' +
+          '<button class="curator-mini curator-clear-notes" type="button" title="Delete all saved notes and ratings from this browser">Clear notes &amp; ratings</button>' +
+          '<button class="curator-mini curator-mini-danger curator-clear-all" type="button" title="Wipe notes, ratings, and pending card drafts from this browser">Clear all local data</button>' +
+        '</div>' +
+        '<p class="curator-hint curator-sync-hint"></p>' +
         '<p class="curator-hint">Add, edit, or delete cards here to preview them instantly. ' +
         "Then export the JSON change set and hand it to your repo maintainer (or AI assistant) " +
-        "to merge into <code>data/artifacts.json</code> and publish. Changes already reflected in " +
-        "the published manifest are cleared automatically on reload.</p>" +
+        "to merge into <code>data/artifacts.json</code> and publish. Once the merge is pushed, " +
+        "reload: matching drafts are cleared automatically and their badges flip to Published — " +
+        "that is your confirmation the server has your edit.</p>" +
       "</footer>";
 
     root.replaceChildren(drawerEl);
@@ -209,9 +216,12 @@
     formWrapEl = drawerEl.querySelector(".curator-form-wrap");
     exportBtn = drawerEl.querySelector(".curator-export");
     discardBtn = drawerEl.querySelector(".curator-discard");
+    syncHintEl = drawerEl.querySelector(".curator-sync-hint");
 
     exportBtn.addEventListener("click", exportChanges);
     discardBtn.addEventListener("click", discardAll);
+    drawerEl.querySelector(".curator-clear-notes").addEventListener("click", clearNotesRatings);
+    drawerEl.querySelector(".curator-clear-all").addEventListener("click", clearAllLocalData);
   }
 
   function built() { return drawerEl !== undefined; }
@@ -239,6 +249,12 @@
     if (!drawerOpen()) return;
     const d = readDrafts();
     const drift = d.baseHash && d.baseHash !== hashPublished();
+
+    // local-data summary (server data is what remains once drafts are cleared)
+    const lc = localCounts();
+    syncHintEl.textContent = "Notes stored: " + lc.notes + " · Ratings stored: " + lc.ratings +
+      " · Pending card edits: " + d.ops.length +
+      (d.lastExportAt ? " · Last exported " + new Date(d.lastExportAt).toLocaleString() : "");
 
     bannerEl.hidden = false;
     if (drift) {
@@ -488,6 +504,45 @@
     drawerEl.querySelector(".curator-toolbar").hidden = false;
   }
 
+  /* ---------- local data management ---------- */
+
+  function localCounts() {
+    const read = (key) => {
+      try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+    };
+    return {
+      notes: Object.keys(read("edu-hub.notes.v1")).length,
+      ratings: Object.keys(read("edu-hub.ratings.v1")).length,
+    };
+  }
+
+  function clearNotesRatings() {
+    const lc = localCounts();
+    if (!lc.notes && !lc.ratings) { toast("No notes or ratings stored in this browser."); return; }
+    if (!window.confirm("Delete all " + (lc.notes + lc.ratings) + " saved note(s)/rating(s) from this browser? The published catalog is not affected. This cannot be undone.")) return;
+    localStorage.removeItem("edu-hub.notes.v1");
+    localStorage.removeItem("edu-hub.ratings.v1");
+    refreshApp();
+    renderDrawer();
+    toast("Notes and ratings cleared from this browser");
+  }
+
+  function clearAllLocalData() {
+    const lc = localCounts();
+    const d = readDrafts();
+    const total = lc.notes + lc.ratings + d.ops.length;
+    if (!total) { toast("Local storage is already empty."); return; }
+    if (!window.confirm("Wipe ALL local data — " + lc.notes + " note(s), " + lc.ratings +
+      " rating(s), and " + d.ops.length + " pending card draft(s) — from this browser? " +
+      "The published catalog is not affected. This cannot be undone.")) return;
+    localStorage.removeItem("edu-hub.notes.v1");
+    localStorage.removeItem("edu-hub.ratings.v1");
+    localStorage.removeItem(DRAFTS_KEY);
+    refreshApp();
+    renderDrawer();
+    toast("All local data cleared");
+  }
+
   /* ---------- export ---------- */
 
   function exportChanges() {
@@ -507,6 +562,10 @@
       ops: d.ops,
     };
     if (d.baseHash && d.baseHash !== now) payload.conflictWarning = true;
+
+    d.lastExportAt = Date.now();
+    writeDrafts(d);
+    renderDrawer();
 
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = ce("a");
