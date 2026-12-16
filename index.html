@@ -76,10 +76,7 @@
       </div>
       <div class="toolbar-row">
         <div class="chips tags" id="tagChips" role="group" aria-label="Filter by topic"></div>
-        <div class="data-actions">
-          <button id="exportBtn" class="ghost-btn" type="button" title="Download a JSON backup of your notes and ratings">Export my data</button>
-          <button id="importBtn" class="ghost-btn" type="button" title="Import a previously exported JSON backup">Import</button>
-        </div>
+        <button id="myNotesBtn" class="ghost-btn my-notes-btn" type="button" title="Read, edit, and export your notes and ratings (Alt+N)">✎ My notes <span id="myNotesCount" class="notes-count" hidden>0</span></button>
       </div>
     </div>
 
@@ -98,7 +95,7 @@
   <!-- ======= Footer ======= -->
   <footer class="footer">
     <p>© 2025 Center For Applied AI · <a href="https://www.centerforappliedai.com" target="_blank" rel="noopener">www.centerforappliedai.com</a></p>
-    <p class="footer-note">Notes and ratings are saved privately in your browser. Use “Export my data” to move them between devices.</p>
+    <p class="footer-note">Notes and ratings are saved privately in your browser. Open “My notes” to read, edit, and export them.</p>
   </footer>
 
   <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -106,6 +103,8 @@
 
   <!-- Curator Mode (hidden local card editor; see assets/editor.js) -->
   <div id="curator-root" hidden></div>
+  <!-- My Notes pane (visitor notes & ratings reader/exporter; see assets/notes.js) -->
+  <div id="notes-root" hidden></div>
 
   <!-- ======= Card template ======= -->
   <template id="cardTemplate">
@@ -125,6 +124,7 @@
           <a class="open-btn" href="#">Open <span aria-hidden="true">→</span></a>
         </div>
       </div>
+      <p class="note-snippet" hidden title="Open your notes"></p>
       <div class="notes-panel" hidden>
         <label class="notes-label">
           <span class="notes-heading">Your notes</span>
@@ -147,5 +147,6 @@
 
   <script src="assets/app.js"></script>
   <script src="assets/editor.js"></script>
+  <script src="assets/notes.js"></script>
 </body>
 </html>

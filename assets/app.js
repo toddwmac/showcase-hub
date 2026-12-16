@@ -97,6 +97,86 @@ function onCatalogReady(fn) {
 function saveNotes()   { store.write(NOTES_KEY, notes); }
 function saveRatings() { store.write(RATINGS_KEY, ratings); }
 
+/* ---------- Notes change notification (used by assets/notes.js) ---------- */
+
+const notesChangedHandlers = [];
+function notifyNotesChanged(id) {
+  notesChangedHandlers.forEach((fn) => { try { fn(id); } catch { /* noop */ } });
+}
+function onNotesChanged(fn) { notesChangedHandlers.push(fn); }
+
+function persistNote(id, text) {
+  const hasText = text.trim().length > 0;
+  let updated = null;
+  if (hasText) {
+    updated = Date.now();
+    notes[id] = { text, updated };
+  } else {
+    delete notes[id];
+  }
+  saveNotes();
+  updateStats();
+  notifyNotesChanged(id);
+  return updated;
+}
+
+function truncate(str, max) {
+  return str.length > max ? str.slice(0, max - 1).trimEnd() + "…" : str;
+}
+
+function updateSnippet(snippetEl, entry) {
+  if (!snippetEl) return;
+  if (entry && entry.text && entry.text.trim()) {
+    snippetEl.hidden = false;
+    snippetEl.textContent = "✎ " + truncate(entry.text.trim(), 110);
+  } else {
+    snippetEl.hidden = true;
+  }
+}
+
+/* Sync one card's note UI (snippet, dot, textarea) without a full re-render,
+   so edits made in the My Notes pane never disturb typing elsewhere. */
+function updateCardNoteView(id) {
+  const card = [...document.querySelectorAll(".card")].find((c) => c.dataset.id === id);
+  if (!card) return;
+  const entry = notes[id];
+  const dot = $(".notes-dot", card);
+  const saved = $(".notes-saved", card);
+  const area = $(".notes-text", card);
+  updateSnippet($(".note-snippet", card), entry);
+  if (dot) dot.hidden = !entry;
+  if (saved) saved.textContent = entry && entry.updated ? "Saved " + formatStamp(entry.updated) : "";
+  if (area && document.activeElement !== area) {
+    const val = entry ? entry.text : "";
+    if (area.value !== val) area.value = val;
+  }
+}
+
+function openCardNotes(id) {
+  const card = [...document.querySelectorAll(".card")].find((c) => c.dataset.id === id);
+  if (!card) return false;
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  const panel = $(".notes-panel", card);
+  const toggle = $(".notes-toggle", card);
+  const area = $(".notes-text", card);
+  if (panel && panel.hidden) {
+    panel.hidden = false;
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+  }
+  if (area) {
+    area.focus();
+    area.setSelectionRange(area.value.length, area.value.length);
+  }
+  return true;
+}
+
+function importData(inNotes, inRatings) {
+  if (inNotes && typeof inNotes === "object") { notes = { ...notes, ...inNotes }; saveNotes(); }
+  if (inRatings && typeof inRatings === "object") { ratings = { ...ratings, ...inRatings }; saveRatings(); }
+  render();
+  notifyNotesChanged();
+}
+
 /* ---------- Stats ---------- */
 
 function updateStats() {
@@ -110,6 +190,12 @@ function updateStats() {
   $("#statRating").textContent = vals.length
     ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) + " ★"
     : "–";
+
+  const badge = $("#myNotesCount");
+  if (badge) {
+    badge.hidden = noteCount === 0;
+    badge.textContent = noteCount;
+  }
 }
 
 /* ---------- Filtering / sorting ---------- */
@@ -219,48 +305,49 @@ function buildCard(a) {
   const area = $(".notes-text", card);
   const savedLabel = $(".notes-saved", card);
   const clearBtn = $(".notes-clear", card);
+  const snippet = $(".note-snippet", card);
 
   const entry = notes[a.id];
   if (entry && entry.text) {
     area.value = entry.text;
     if (entry.updated) savedLabel.textContent = "Saved " + formatStamp(entry.updated);
     dot.hidden = false;
+    updateSnippet(snippet, entry);
   }
 
+  const openPanel = () => {
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    area.focus();
+    area.setSelectionRange(area.value.length, area.value.length);
+  };
   toggle.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    if (open) area.focus();
+    if (panel.hidden) openPanel();
+    else {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+    }
   });
+  snippet.addEventListener("click", openPanel);
 
   let debounce;
   area.addEventListener("input", () => {
     clearTimeout(debounce);
     debounce = setTimeout(() => {
-      const text = area.value;
-      const hasText = text.trim().length > 0;
-      if (hasText) {
-        notes[a.id] = { text, updated: Date.now() };
-        savedLabel.textContent = "Saved just now";
-        dot.hidden = false;
-      } else {
-        delete notes[a.id];
-        savedLabel.textContent = "";
-        dot.hidden = true;
-      }
-      saveNotes();
-      updateStats();
+      persistNote(a.id, area.value);
+      const saved = notes[a.id];
+      savedLabel.textContent = saved ? "Saved just now" : "";
+      dot.hidden = !saved;
+      updateSnippet(snippet, saved);
     }, 600);
   });
 
   clearBtn.addEventListener("click", () => {
-    delete notes[a.id];
-    saveNotes();
+    persistNote(a.id, "");
     area.value = "";
     savedLabel.textContent = "";
     dot.hidden = true;
-    updateStats();
+    updateSnippet(snippet, null);
     showToast("Notes cleared for “" + a.title + "”");
   });
 
@@ -304,6 +391,7 @@ function setRating(a, value) {
     showToast("Rated “" + a.title + "” " + value + "/5");
   }
   saveRatings();
+  notifyNotesChanged(a.id);
   render();
 }
 
@@ -379,49 +467,7 @@ function wireToolbar() {
     }
   });
 
-  // Export backup
-  $("#exportBtn").addEventListener("click", () => {
-    const payload = {
-      app: "EDU AI Hub",
-      exportedAt: new Date().toISOString(),
-      notes,
-      ratings,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = el("a");
-    link.href = url;
-    link.download = "edu-ai-hub-backup.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    showToast("Backup downloaded");
-  });
-
-  // Import backup
-  const fileInput = $("#importFile");
-  $("#importBtn").addEventListener("click", () => fileInput.click());
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files && fileInput.files[0];
-    if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      if (typeof data !== "object" || data === null) throw new Error("bad file");
-      if (data.notes && typeof data.notes === "object") {
-        notes = { ...notes, ...data.notes };
-        saveNotes();
-      }
-      if (data.ratings && typeof data.ratings === "object") {
-        ratings = { ...ratings, ...data.ratings };
-        saveRatings();
-      }
-      showToast("Backup imported — notes and ratings restored");
-      render();
-    } catch {
-      showToast("Could not read that file — expected a hub backup JSON");
-    } finally {
-      fileInput.value = "";
-    }
-  });
+  // Export/import of personal data lives in the My Notes pane (assets/notes.js).
 }
 
 /* ---------- Boot ---------- */
@@ -455,11 +501,22 @@ async function boot() {
   }
 }
 
-/* Public hook used by assets/editor.js (Curator Mode) */
+/* Public hooks: assets/editor.js (Curator Mode) and assets/notes.js (My Notes pane) */
 window.EDUHub = {
   refreshCatalog,
   onCatalogReady,
   getPublished: () => publishedArtifacts.map((a) => ({ ...a })),
+  getArtifacts: () => state.artifacts.map((a) => ({ ...a })),
+  getNotes: () => JSON.parse(JSON.stringify(notes)),
+  getRatings: () => JSON.parse(JSON.stringify(ratings)),
+  setNote: (id, text) => {
+    const updated = persistNote(id, text);
+    updateCardNoteView(id);
+    return updated;
+  },
+  importData,
+  openCardNotes,
+  onNotesChanged,
   showToast,
 };
 

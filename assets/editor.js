@@ -217,6 +217,9 @@
   function built() { return drawerEl !== undefined; }
 
   function openDrawer() {
+    try {
+      if (window.EDUHubNotesPane && window.EDUHubNotesPane.isOpen()) window.EDUHubNotesPane.close();
+    } catch { /* noop */ }
     buildDrawer();
     root.hidden = false;
     renderDrawer();

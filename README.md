@@ -23,8 +23,9 @@ dependencies**, which makes it ideal for GitHub Pages.
 | Ratings | 1–5 star rating per card; click the active star again to clear it |
 | Search & filters | Free-text search, type filter (pages/links), topic tag chips |
 | Sorting | Recently added, Title A–Z, Highest rated |
-| Data portability | **Export my data / Import** buttons back up and restore notes + ratings as JSON |
+| Data portability | **My Notes pane** exports notes & ratings as readable **Markdown / HTML / plain-text** documents; JSON backup/import moves data between browsers |
 | Collection stats | Header shows total resources, your note count, and your average rating |
+| My Notes pane | Visible **“My notes”** button opens a reader pane: every noted/rated card in one scrollable view with inline editing, jump-to-card, and document exports |
 | Curator Mode | Hidden local card editor (add/edit/delete drafts with export for repo publishing — see below) |
 
 ### Where are notes and ratings stored?
@@ -58,9 +59,10 @@ edu-hub/
 ├── index.html              # The hub app (shell + card template)
 ├── assets/
 │   ├── styles.css          # All styling; design tokens in :root
-│   ├── app.js              # Rendering, filters, localStorage, export/import
-│   ├── editor.css          # Curator Mode drawer styling
-│   └── editor.js           # Curator Mode: local card draft editor + change-set export
+│   ├── app.js              # Rendering, filters, localStorage, note persistence
+│   ├── editor.css          # Drawer design system (Curator + My Notes panes)
+│   ├── editor.js           # Curator Mode: local card draft editor + change-set export
+│   └── notes.js            # My Notes pane: reader, inline editor, document exports
 ├── data/
 │   ├── artifacts.json      # ★ THE MANIFEST — single source of truth for cards
 │   └── schema.json         # JSON Schema for validating manifest entries
@@ -127,7 +129,7 @@ Same as above, but set `"type": "link"` and use the full URL:
   will do this automatically via the `$schema` reference), or just run:
   `python -c "import json;json.load(open('data/artifacts.json'))"`.
 - **Retiring content** — delete its manifest entry (and file, if a page). Old notes on a
-  visitor's device are simply ignored.
+  visitor's device are simply ignored (they key to ids that no longer render).
 
 ---
 
@@ -156,6 +158,34 @@ python -m http.server 8080
 ```
 
 (or `npx serve`, VS Code Live Server, etc.)
+
+---
+
+## My Notes pane (reading, editing & exporting your notes)
+
+The **“✎ My notes”** button in the toolbar (shortcut **Alt+N**) opens a drawer that
+aggregates everything the visitor has noted or rated:
+
+- **Read** — every noted/rated card in one place, sorted by last-updated, with star
+  ratings, timestamps, tags, and links to open the original resource.
+- **Edit inline** — notes can be rewritten right in the pane; card faces, snippets, and
+  the header stats stay in sync (autosave, same `localStorage` store as the cards).
+- **Jump to card** — “Open on card ↧” closes the pane, scrolls to the card, and focuses
+  its notes panel.
+- **Export as documents** (filenames date-stamped, e.g. `edu-ai-hub-notes-2026-01-10`):
+
+  | Format | File | Best for |
+  | --- | --- | --- |
+  | **Markdown** | `.md` | Pasting into Notion/Obsidian/GitHub, long-term notes |
+  | **HTML** | `.html` | A standalone, styled, printable document (opens in any browser) |
+  | **Plain text** | `.txt` | Universal fallback, email-friendly |
+
+  JSON no longer appears in the export flow — it survives only as a small
+  **Download JSON backup / Import JSON backup** pair inside the pane, for moving notes
+  between browsers (exports above are for humans; JSON is for machines).
+
+On the cards themselves, taking notes got lighter too: a saved note shows a two-line
+**gold-edged snippet** on the card face — click it to jump straight back into the note.
 
 ---
 
