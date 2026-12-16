@@ -144,10 +144,8 @@ function buildCard(a) {
   const titleLink = $(".card-link", card);
   titleLink.textContent = a.title;
   titleLink.href = a.url;
-  if (a.type === "link") {
-    titleLink.target = "_blank";
-    titleLink.rel = "noopener";
-  }
+  titleLink.target = "_blank";
+  titleLink.rel = "noopener";
 
   $(".card-desc", card).textContent = a.description || "";
 
@@ -161,10 +159,8 @@ function buildCard(a) {
   // Open button mirrors the title link
   const openBtn = $(".open-btn", card);
   openBtn.href = a.url;
-  if (a.type === "link") {
-    openBtn.target = "_blank";
-    openBtn.rel = "noopener";
-  }
+  openBtn.target = "_blank";
+  openBtn.rel = "noopener";
 
   // Rating stars
   const ratingWrap = $(".rating", card);
