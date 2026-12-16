@@ -164,11 +164,35 @@ Backups land in `C:\Users\toddw\OneDrive\Dev_Projects\beelink-dev-proj-backups` 
 
 ### Cache busting
 
-Static assets are loaded with version query strings (`assets/app.js?v=4`, etc.). When
+Static assets are loaded with version query strings (e.g. `assets/app.js?v=13`). When
 you modify any JS/CSS, bump every `?v=` value in `index.html` (and the matching
 `DATA_URL` in `assets/app.js`) so returning visitors' browsers fetch the fresh files
 instead of serving stale cached copies, which can otherwise cause version mismatches
 between the HTML and the scripts.
+
+---
+
+## Migration & local setup (December 2026)
+
+This project began as the **EDU AI Hub** (`edu-hub`), built for United States University
+staff, and was rebranded to the **Applied AI Labs - Showcase Hub** (`showcase-hub`) as
+its scope broadened to a general PCU demonstration environment for client engagements.
+
+- **Primary working copy:** `C:\beelink-local-dev-projects\showcase-hub` — a native
+  git clone, deliberately located **outside OneDrive** so `.git` is never touched by a
+  sync engine.
+- **Backups:** run `tools/backup-to-onedrive.ps1` (see above) to snapshot the whole
+  repository, including history, into OneDrive as dated zips.
+- **Former OneDrive home** (`...\OneDrive\Projects and Orgs\Applied AI\Client_Content\
+  USU stuff\Staff Explainers`) is retired and kept only as a frozen archive. Its git
+  remote still points at the old `edu-hub` URL — GitHub redirects git traffic, but do
+  not push from that folder.
+- **URL changes from the rename:** repository web links (`github.com/toddwmac/edu-hub`)
+  redirect automatically; the old Pages URL (`toddwmac.github.io/edu-hub/`) does **not**
+  — update any bookmarks or shared links to the new `showcase-hub/` address.
+- **Internal identifiers unchanged on purpose:** `edu-hub.*` localStorage keys and the
+  `edu-hub-review` export marker keep existing reviewer notes/ratings working across
+  the rename. New code should not add further `edu-hub` identifiers.
 
 ### Local preview
 
