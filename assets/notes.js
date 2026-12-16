@@ -52,6 +52,11 @@
     return "★".repeat(r) + "☆".repeat(5 - r);
   }
   const typeLabel = (t) => (t === "link" ? "External Link" : "Internal Link");
+  const mtOf = (a) => {
+    const parts = [a.model, a.tool].filter(Boolean).join(" · ");
+    return parts || a.source || "";
+  };
+  const mtLine = (a) => (mtOf(a) ? "Model & Tool: " + mtOf(a) : "Model & Tool: unknown");
 
   /* ---------- entries ---------- */
 
@@ -89,7 +94,7 @@
     const s = summarize(entries);
     const reviewer = reviewerName();
     const lines = [];
-    lines.push("# EDU AI Hub — Design Review", "");
+    lines.push("# Applied AI Labs - Showcase Hub — Design Review", "");
     lines.push("**Reviewer:** " + (reviewer || "_(name not set)_"));
     lines.push("", "_Generated " + new Date().toLocaleString(undefined,
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) +
@@ -101,7 +106,8 @@
       const a = e.artifact;
       lines.push("## " + (i + 1) + ". " + a.title, "");
       lines.push("- **Resource:** [" + a.title + "](" + absoluteUrl(a.url) + ") (" + typeLabel(a.type) +
-        (a.source ? " · " + a.source : "") + ")");
+        (mtOf(a) ? " · " + mtOf(a) : "") + ")");
+      lines.push("- Model & Tool: " + (mtOf(a) || "unknown"));
       lines.push("- **My rating:** " + (e.rating > 0 ? starsOf(e.rating) + " (" + e.rating + "/5)" : "Not rated"));
       if (e.note && e.note.updated) lines.push("- **Last updated:** " + formatStamp(e.note.updated));
       lines.push("");
@@ -111,7 +117,7 @@
       }
       lines.push("---", "");
     });
-    lines.push("_From the [EDU AI Hub](https://toddwmac.github.io/edu-hub/) — a project by " +
+    lines.push("_From the [Applied AI Labs - Showcase Hub](https://toddwmac.github.io/edu-hub/) — a project by " +
       "[Center For Applied AI](https://www.centerforappliedai.com). © 2025 Center For Applied AI._", "");
 
     // Machine-readable appendix — parsed by tools/aggregate-reviews.py
@@ -137,7 +143,7 @@
     const reviewer = reviewerName();
     const divider = "-".repeat(64);
     const out = [];
-    out.push("EDU AI HUB - DESIGN REVIEW");
+    out.push("APPLIED AI LABS - SHOWCASE HUB - DESIGN REVIEW");
     out.push("Reviewer: " + (reviewer || "(name not set)"));
     out.push("Generated " + new Date().toLocaleString(undefined,
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }));
@@ -146,7 +152,8 @@
     entries.forEach((e, i) => {
       const a = e.artifact;
       out.push((i + 1) + ") " + a.title);
-      out.push("   Resource: " + absoluteUrl(a.url) + " (" + typeLabel(a.type) + (a.source ? " | " + a.source : "") + ")");
+      out.push("   Resource: " + absoluteUrl(a.url) + " (" + typeLabel(a.type) + (mtOf(a) ? " | " + mtOf(a) : "") + ")");
+      out.push("   Model & Tool: " + (mtOf(a) || "unknown"));
       out.push("   My rating: " + (e.rating > 0 ? e.rating + "/5 " + starsOf(e.rating) : "not rated"));
       if (e.note && e.note.updated) out.push("   Last updated: " + formatStamp(e.note.updated));
       if (e.note && e.note.text.trim()) {
@@ -156,7 +163,7 @@
       out.push("", divider, "");
     });
     out.push("(c) 2025 Center For Applied AI - www.centerforappliedai.com");
-    out.push("Generated from the EDU AI Hub: https://toddwmac.github.io/edu-hub/");
+    out.push("Generated from the Applied AI Labs - Showcase Hub: https://toddwmac.github.io/edu-hub/");
     return out.join("\n");
   }
 
@@ -167,7 +174,7 @@
       { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
     const items = entries.map((e) => {
       const a = e.artifact;
-      const meta = [typeLabel(a.type), a.source ? "Source: " + escapeHtml(a.source) : null,
+      const meta = [typeLabel(a.type), mtOf(a) ? "Model & Tool: " + escapeHtml(mtOf(a)) : null,
         e.note && e.note.updated ? "Updated: " + escapeHtml(formatStamp(e.note.updated)) : null]
         .filter(Boolean).join(" · ");
       const rating = e.rating > 0
@@ -186,7 +193,7 @@
     return (
       "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n" +
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n" +
-      "<title>EDU AI Hub — My Notes &amp; Ratings</title>\n<style>\n" +
+      "<title>Applied AI Labs - Showcase Hub — Design Review</title>\n<style>\n" +
       "body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#16283a;background:#f2f5f8;margin:0;padding:2rem 1rem;line-height:1.55}\n" +
       ".wrap{max-width:760px;margin:0 auto}\n" +
       "header h1{font-family:Georgia,'Times New Roman',serif;color:#12304e;margin:0 0 .3rem;font-size:1.7rem}\n" +
@@ -202,11 +209,11 @@
       "footer{text-align:center;color:#5b7080;font-size:.8rem;margin-top:2rem}\n" +
       "@media print{body{background:#fff;padding:0}article{border:none;page-break-inside:avoid}}\n" +
       "</style>\n</head>\n<body>\n<div class=\"wrap\">\n" +
-      "<header><h1>EDU AI Hub — My Notes &amp; Ratings</h1>" +
+      "<header><h1>Applied AI Labs - Showcase Hub — Design Review</h1>" +
       '<p class="meta">Reviewer: ' + escapeHtml(reviewer || "(name not set)") + " · Generated " + escapeHtml(gen) + " · " + s.noteCount + " note(s) · " +
       s.ratedCount + " rated" + (s.avg ? " · average " + s.avg + "/5" : "") + "</p></header>\n" +
       items + "\n" +
-      "<footer>© 2025 Center For Applied AI · www.centerforappliedai.com · Generated from the EDU AI Hub</footer>\n" +
+      "<footer>© 2025 Center For Applied AI · www.centerforappliedai.com · Generated from the Applied AI Labs - Showcase Hub</footer>\n" +
       "</div>\n</body>\n</html>"
     );
   }
@@ -229,11 +236,11 @@
     const h = hub();
     const stamp = todaySlug();
     if (format === "md") {
-      download("edu-ai-hub-notes-" + stamp + ".md", buildMarkdown(entries), "text/markdown;charset=utf-8");
+      download("showcase-hub-review-" + stamp + ".md", buildMarkdown(entries), "text/markdown;charset=utf-8");
     } else if (format === "html") {
-      download("edu-ai-hub-notes-" + stamp + ".html", buildHtml(entries), "text/html;charset=utf-8");
+      download("showcase-hub-review-" + stamp + ".html", buildHtml(entries), "text/html;charset=utf-8");
     } else if (format === "txt") {
-      download("edu-ai-hub-notes-" + stamp + ".txt", buildText(entries), "text/plain;charset=utf-8");
+      download("showcase-hub-review-" + stamp + ".txt", buildText(entries), "text/plain;charset=utf-8");
     }
     if (h) h.showToast("My notes: " + format.toUpperCase() + " downloaded");
   }
@@ -356,7 +363,8 @@
       entry.append(title);
 
       entry.append(ce("div", "notes-entry-meta",
-        typeLabel(a.type) + (a.source ? " · Source: " + a.source : "") +
+        typeLabel(a.type) +
+        (mtOf(a) ? " · Model & Tool: " + mtOf(a) : "") +
         (a.tags && a.tags.length ? " · " + a.tags.join(", ") : "")));
 
       const area = ce("textarea", "notes-entry-text");
@@ -414,14 +422,14 @@
     const h = hub();
     if (!h) return;
     const payload = {
-      app: "EDU AI Hub",
+      app: "Applied AI Labs - Showcase Hub",
       type: "edu-hub-backup",
       reviewer: reviewerName() || null,
       exportedAt: new Date().toISOString(),
       notes: h.getNotes(),
       ratings: h.getRatings(),
     };
-    download("edu-ai-hub-backup.json", JSON.stringify(payload, null, 2), "application/json");
+    download("showcase-hub-backup.json", JSON.stringify(payload, null, 2), "application/json");
     h.showToast("My notes: JSON backup downloaded");
   }
 

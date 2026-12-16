@@ -415,12 +415,12 @@ body {
   white-space: nowrap;
 }
 
-.card-meta {
+.card-model {
   font-size: .78rem;
   color: var(--muted);
-  padding-top: .7rem;
+  margin-top: .7rem;
+  padding-top: .6rem;
   border-top: 1px dashed var(--line);
-  margin-bottom: .75rem;
 }
 
 /* ---------- Card actions ---------- */

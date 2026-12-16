@@ -154,7 +154,8 @@ def main():
                 "id": aid,
                 "title": meta.get("title", aid),
                 "url": meta.get("url", ""),
-                "source": meta.get("source", ""),
+                "model": meta.get("model", ""),
+                "tool": meta.get("tool", ""),
                 "brief": briefs.get(meta.get("briefId", ""), {}).get("title"),
                 "avg": avg,
                 "votes": len(votes),
@@ -166,7 +167,7 @@ def main():
 
     now = datetime.now().strftime("%B %d, %Y at %H:%M")
     lines = []
-    lines.append("# EDU AI Hub — Review Aggregation")
+    lines.append("# Applied AI Labs - Showcase Hub — Review Aggregation")
     lines.append("")
     lines.append(
         f"*Generated {now} · {len(reviews)} reviewer(s) · "
@@ -185,7 +186,8 @@ def main():
     lines.append("## Reviewer detail")
     lines.append("")
     for r in rows:
-        meta_bits = [r["source"]] if r["source"] else []
+        mt = " · ".join(x for x in [r.get("model"), r.get("tool")] if x)
+        meta_bits = [mt] if mt else ([r["source"]] if r["source"] else [])
         if r["brief"]:
             meta_bits.append(f"brief: {r['brief']}")
         lines.append(f"### {r['title']}")

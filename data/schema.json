@@ -50,6 +50,8 @@
           "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
           "added": { "type": "string", "format": "date", "description": "ISO date (YYYY-MM-DD) used for 'Recently added' sorting." },
           "briefId": { "type": "string", "description": "Groups artifacts produced for the same client brief (see top-level briefs)." },
+          "model": { "type": "string", "description": "AI model that produced this artifact (shown on the card as part of Model & Tool)." },
+          "tool": { "type": "string", "description": "Tool/agent/pipeline used alongside the model. Optional — only shown when present." },
           "reviewStatus": {
             "type": "string",
             "enum": ["draft", "under-review", "shortlisted", "selected", "rejected"],

@@ -1,4 +1,4 @@
-# EDU AI Hub
+# Applied AI Labs - Showcase Hub
 
 **A Project by [Center For Applied AI](https://www.centerforappliedai.com)**
 
@@ -184,7 +184,7 @@ aggregates everything the visitor has noted or rated:
   the header stats stay in sync (autosave, same `localStorage` store as the cards).
 - **Jump to card** — “Open on card ↧” closes the pane, scrolls to the card, and focuses
   its notes panel.
-- **Export as documents** (filenames date-stamped, e.g. `edu-ai-hub-notes-2026-01-10`):
+- **Export as documents** (filenames date-stamped, e.g. `showcase-hub-review-2026-01-10`):
 
   | Format | File | Best for |
   | --- | --- | --- |
@@ -315,7 +315,7 @@ flagged with `"conflictWarning": true` and the drawer shows a review banner.
 ### Separation from visitor notes
 
 Curator Mode uses its own storage key and export file type
-(`edu-hub-catalog-changes.json`, distinct from the visitor `edu-ai-hub-backup.json`).
+(`edu-hub-catalog-changes.json`, distinct from the visitor `showcase-hub-backup.json`).
 Only the low-level download/toast helpers are shared.
 
 ---

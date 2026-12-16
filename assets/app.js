@@ -6,7 +6,7 @@
 
 "use strict";
 
-const DATA_URL = "data/artifacts.json?v=11";
+const DATA_URL = "data/artifacts.json?v=12";
 const NOTES_KEY = "edu-hub.notes.v1";
 const RATINGS_KEY = "edu-hub.ratings.v1";
 
@@ -301,8 +301,14 @@ function buildCard(a) {
     tagWrap.after(briefChip);
   }
 
-  // Meta
-  $(".card-source", card).textContent = a.source ? "Source: " + a.source : "";
+  // Model & Tool line (bottom of card; hidden when no data)
+  const mtParts = [a.model, a.tool].filter(Boolean);
+  const mtLabel = mtParts.length ? mtParts.join(" · ") : (a.source || "");
+  const modelLine = $(".card-model", card);
+  if (mtLabel) {
+    modelLine.hidden = false;
+    modelLine.textContent = "Model & Tool: " + mtLabel;
+  }
 
   // Open button mirrors the title link
   const openBtn = $(".open-btn", card);
